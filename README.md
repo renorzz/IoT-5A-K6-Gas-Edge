@@ -13,10 +13,11 @@ cd dok && pdflatex -interaction=nonstopmode -no-shell-escape laporan.tex && bibt
 ```
 
 ## 3. Daftar Versi Alat & Pustaka
-- **Python & Pustaka**: lihat `hasil/lingkungan.txt`
-- **Rust & ESP-IDF**: lihat `firmware/Cargo.lock` (`[ISI VERSI RUST/ESP-IDF]`)
-- **gnuplot**: `[ISI VERSI]`
-- **Distribusi TeX**: `[ISI VERSI]`
+- **Target Perangkat Keras**: `ESP32-S3-N16R8` (16 MB Flash, 8 MB PSRAM — *datasheet* resmi: `[ISI REVISI & TANGGAL UNDUH]`)
+- **Python & Pustaka**: `Python 3.15.2` (rincian lihat `hasil/lingkungan.txt`)
+- **Rust & ESP-IDF**: `rustc 1.96.0`, `cargo 1.96.0`, `espup 0.17.1`, `espflash 4.4.0` (lihat `firmware/Cargo.lock`)
+- **gnuplot**: `gnuplot 6.0 patchlevel 4`
+- **Distribusi TeX**: `TeX Live 2026` (`pdflatex` / `bibtex`)
 
 ## 4. Peta Berkas Keluaran ke Angka di Laporan
 | Tabel / Gambar di Laporan | Berkas Sumber (`.csv`, `.json`, `.dat`, `.gp`) |

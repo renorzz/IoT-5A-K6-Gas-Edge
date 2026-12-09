@@ -13,6 +13,7 @@ data/*.dat
 data/*.zip
 
 # Artefak build Python, Rust, dan LaTeX sementara
+.DS_Store
 __pycache__/
 *.pyc
 .venv/

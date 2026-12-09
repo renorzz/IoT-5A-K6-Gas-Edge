@@ -1,6 +1,6 @@
 # Contoh konfigurasi (aman untuk di-commit; salin ke konfigurasi.yaml untuk penggunaan lokal)
 dataset:
-  nama: "D1" # Pilihan: D1 | D2 | D3
+  nama: "D3" # Pilihan: D1 | D2 | D3
   seed: 20262027
 
 mqtt:

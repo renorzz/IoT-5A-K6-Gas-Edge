@@ -2,10 +2,12 @@
 
 ## 1. Identitas Kelompok
 - **Kelas**: 5A
-- **Nomor Kelompok**: `[ISI NOMOR KELOMPOK]`
+- **Tugas Dataset**: **P3 / D3** (*Gas Sensor Array Under Dynamic Gas Mixtures*, DOI: `10.24432/C5WP4C`)
+- **Jalur Firmware**: **Jalur B (`std` di atas ESP-IDF)** pada `ESP32-S3-N16R8`
+- **Nomor Kelompok**: `6`
 - **Anggota & Pembagian Kerja Sebenarnya**:
-  1. Moreno Rizkihakiki (`2042241088`) — `[ISI PERAN]`
-  2. `[ISI ANGGOTA 2]` — `[ISI PERAN]`
+  1. Moreno Rizkihakiki (`2042241088`) — *Firmware* *embedded* Rust (`ESP32-S3`), akuisisi sensor, inferensi *edge*, MQTT & OTA
+  2. Muhammad Alif Al Ayyubi (`2042241070`) — Dokumentasi teknis ($\LaTeX$ & `gnuplot`), kurasi data, kerapian repositori, dan verifikasi pengujian
 
 ## 2. Perintah Kompilasi Laporan (Tunggal)
 ```bash
@@ -22,10 +24,12 @@ cd dok && pdflatex -interaction=nonstopmode -no-shell-escape laporan.tex && bibt
 ## 4. Peta Berkas Keluaran ke Angka di Laporan
 | Tabel / Gambar di Laporan | Berkas Sumber (`.csv`, `.json`, `.dat`, `.gp`) |
 | :--- | :--- |
-| `[ISI]` | `[ISI]` |
+| Audit dataset D3 (`T-DAT-01` s.d. `T-DAT-03`) | `data/checksums.sha256`, `data/kartu_data_D3.md` |
+| Versi alat & lingkungan | `hasil/lingkungan.txt` |
 
 ## 5. Daftar Butir yang Belum Selesai (Status Terbuka)
-- Proyek baru diinisialisasi (`M1` dalam persiapan).
+- **M1**: Lengkapi nomor kelompok, anggota ke-2, revisi *datasheet* `ESP32-S3-N16R8`, tetapkan `tenant` & `device_id`, serta inisialisasi `firmware/` Jalur B + uji flash awal.
+- **M2–M8**: Kontrak bersama 5A–5C, pipeline Python P3/D3 (`src/`), ekspor `model.rs`, telemetri MQTT, OTA 10-state, mode `replay`/`live`, dan laporan $\LaTeX$ + `gnuplot`.
 
 ## 6. Daftar Pernyataan `[PERLU VERIFIKASI]`
 - Belum ada (akan diisi sesuai hasil verifikasi perangkat & gnuplot).

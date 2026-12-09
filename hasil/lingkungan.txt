@@ -1,0 +1,21 @@
+=== Tanggal Perekaman ===
+2026-12-09T14:59:36Z
+
+=== Sistem & Arsitektur ===
+Darwin Morenos-MacBook-Pro-412.local 24.6.0 Darwin Kernel Version 24.6.0: Wed Nov  5 21:30:23 PST 2025; root:xnu-11417.140.69.705.2~1/RELEASE_X86_64 x86_64
+
+=== Python ===
+Python 3.15.2
+pip tidak tersedia
+
+=== Rust & ESP Toolchain ===
+rustc 1.96.0 (ac68faa20 2026-05-25)
+cargo 1.96.0 (30a34c682 2026-05-25)
+espup 0.17.1
+espflash 4.4.0
+
+=== gnuplot & LaTeX ===
+gnuplot 6.0 patchlevel 4
+pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026)
+kpathsea version 6.4.2
+BibTeX 0.99e (TeX Live 2026)

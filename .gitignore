@@ -18,6 +18,7 @@ __pycache__/
 *.pyc
 .venv/
 firmware/target/
+firmware/.embuild/
 dok/*.aux
 dok/*.bbl
 dok/*.blg

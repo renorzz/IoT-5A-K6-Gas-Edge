@@ -28,11 +28,11 @@ cd dok && pdflatex -interaction=nonstopmode -no-shell-escape laporan.tex && bibt
 | Versi alat & lingkungan | `hasil/lingkungan.txt` |
 
 ## 5. Daftar Butir yang Belum Selesai (Status Terbuka)
-- **M1**: Lengkapi nomor kelompok, anggota ke-2, revisi *datasheet* `ESP32-S3-N16R8`, tetapkan `tenant` & `device_id`, serta inisialisasi `firmware/` Jalur B + uji flash awal.
+- **M1**: Lengkapi revisi *datasheet* `ESP32-S3-N16R8`, tetapkan `tenant` & `device_id` bersama 5C, serta lakukan uji *flash* awal ke papan fisik (`firmware/` Jalur B sudah berhasil dikompilasi `cargo build` dengan `ESP-IDF v5.3.3` & `partisi.csv`, tinggal uji *flash* ke perangkat keras).
 - **M2–M8**: Kontrak bersama 5A–5C, pipeline Python P3/D3 (`src/`), ekspor `model.rs`, telemetri MQTT, OTA 10-state, mode `replay`/`live`, dan laporan $\LaTeX$ + `gnuplot`.
 
 ## 6. Daftar Pernyataan `[PERLU VERIFIKASI]`
-- Belum ada (akan diisi sesuai hasil verifikasi perangkat & gnuplot).
+- Uji *flash* fisik ke `ESP32-S3-N16R8` dan konfigurasi Octal PSRAM pada varian modul yang dipegang (**`[PERLU VERIFIKASI]`**: papan fisik belum dihubungkan/di-*flash* pada sesi ini; kompilasi offline `cargo build` sudah terverifikasi lulus).
 
 ## 7. Pernyataan Bebas Kredensial
 Arsip dan repositori ini tidak memuat kata sandi, token, kunci privat, maupun sertifikat klien. Kredensial lokal disuntikkan melalui berkas yang diabaikan oleh `.gitignore` (lihat `src/konfigurasi.contoh.yaml`).

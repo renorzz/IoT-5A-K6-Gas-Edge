@@ -1,0 +1,177 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,graphicx,booktabs,tabularx,longtable}
+\usepackage[table]{xcolor}\usepackage{caption}\usepackage{enumitem}
+\usepackage{listings}\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}\usepackage{url}
+
+% Angka hasil TIDAK diketik langsung di berkas ini. Seluruhnya dibangkitkan ke nilai.tex.
+\input{nilai}
+
+\title{Laporan Penugasan Teknologi IoT\\
+\large Kelas 5A (Sisi Tepi / \emph{Edge}) --- Kelompok 6 (Tugas P3 / D3)}
+\author{Moreno Rizkihakiki (2042241088) \and Muhammad Alif Al Ayyubi (2042241070)}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{Ringkasan}
+Dokumen ini melaporkan perancangan dan hasil bertahap sisi tepi (\emph{edge}) untuk tugas \textbf{P3 / D3} (\emph{Gas Sensor Array Under Dynamic Gas Mixtures}) \cite{fonollosa2015reservoir,uci_d3_dataset} pada papan \texttt{ESP32-S3-N16R8}. Hingga tahap ini, penyiapan dan audit dataset (\textbf{M1}), draf kontrak MQTT/OTA v1.0 beserta penerbit tiruan Python (\textbf{M2}), pelatihan dan evaluasi model regresi Python bebas kebocoran data beserta pembuktian determinisme dua jalan (\textbf{M3}), serta kuantisasi \texttt{int8} dan pembangkitan otomatis \texttt{firmware/src/model.rs} dengan \jumlahVektorAcuan{} vektor uji acuan (\textbf{M4} sisi kompilasi) telah diselesaikan. Pengujian pada papan fisik, integrasi broker Kelas 5C, kampanye OTA langsung, dan mode \texttt{live} masih berstatus terbuka menunggu jadwal perangkat keras dan sinkronisasi lintas kelas.
+
+\section{Data dan Pembagiannya}
+Himpunan data D3 (\emph{Gas Sensor Array Under Dynamic Gas Mixtures}, donor Jordi Fonollosa, 2015-03-19, DOI \texttt{10.24432/C5WP4C}, lisensi CC BY 4.0, diunduh 2026-12-08) \cite{uci_d3_dataset,uci_repo} diverifikasi integritasnya menggunakan SHA-256 pada \texttt{data/checksums.sha256} (awalan hash arsip: \texttt{\shaArsipDtigaPendek}).
+
+Hasil pembacaan bertahap (\emph{chunked}) langsung oleh \texttt{src/muat.py} menunjukkan adanya selisih terhadap angka ringkasan laman UCI yang kerap mencantumkan \barisEthyleneMethane{} baris (Tabel~\ref{tbl:kartudata}).
+
+\begin{table}[htbp]
+\centering
+\caption{Ringkasan hitungan sendiri dataset D3 (\texttt{data/kartu\_data\_D3.md}, \texttt{hasil/manifes\_uji.json}).}
+\label{tbl:kartudata}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Berkas Kampanye & Baris Valid & Dibuang NaN & Jendela Dev & Jendela Uji & Buang Jeda \\
+\midrule
+\texttt{ethylene\_CO.txt} & \barisEthyleneCO{} & 0 & \jendelaDevCO{} & \jendelaUjiCO{} & \jendelaBuangCO{} \\
+\texttt{ethylene\_methane.txt} & \barisEthyleneMethane{} & 0 & \jendelaDevChEmpat{} & \jendelaUjiChEmpat{} & \jendelaBuangChEmpat{} \\
+\midrule
+\textbf{Total Gabungan} & \barisGabunganDtiga{} & \textbf{0} & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Selisih gabungan sebesar +\selisihMetadataDtiga{} baris terjadi karena angka 4.178.504 pada metadata merujuk tepat pada \texttt{ethylene\_methane.txt} saja, sedangkan \texttt{ethylene\_CO.txt} memuat \barisEthyleneCO{} baris terpisah. Audit langsung juga menemukan nilai bacaan sensor mentah $S_i \le 0$ pada kanal \texttt{S01}--\texttt{S08} (terutama \texttt{S02} pada \texttt{ethylene\_CO.txt} sebanyak 834.334 baris), sehingga konversi $k\Omega = 40000 / S_i$ wajib diberi penjagaan.
+
+Kedua kampanye diproses secara terpisah tanpa digabung. Pembagian data memakai protokol \textbf{blok waktu dengan jeda} selebar \jedaSampel{} cuplikan ($\ge 1$ panjang jendela penuh \panjangJendelaSampel{} cuplikan @ 100 Hz) untuk memisahkan 80\% blok pengembangan dan 20\% blok uji akhir. Himpunan uji akhir dibekukan pada \texttt{hasil/manifes\_uji.json} (awalan SHA-256: \texttt{\shaManifesPendek}) dalam riwayat \emph{commit} Git sebelum penyetelan model dimulai.
+
+\section{Metode}
+\subsection{Pra-pemrosesan dan Validasi Silang Bersarang}
+Skrip \texttt{src/praproses.py} mengklip bacaan mentah $S_i$ pada batas bawah $1{,}0$ sebelum menghitung $R\,(\text{k}\Omega) = 40000 / \max(S_i, 1{,}0)$, lalu mengekstrak 80 fitur per jendela (\panjangJendelaSampel{} sampel, langkah \langkahJendelaSampel{} sampel) berupa rata-rata, simpangan baku, minimum, maksimum, dan selisih transien 20\% akhir terhadap 20\% awal untuk tiap dari 16 sensor. Seluruh parameter penskalaan (\emph{mean} dan \emph{std}) dihitung hanya di dalam lipatan latih (\texttt{PenskalaDariLipatan}).
+
+Pelatihan pada \texttt{src/latih.py} (\emph{seed} = \seedPelatihan{}) menerapkan validasi silang blok waktu bersarang (\emph{Nested CV}: 4 lipatan luar $\times$ 3 lipatan dalam dengan jeda di kedua sisi blok validasi). Model garis dasar adalah regresi linier berregularisasi (\emph{Ridge}), dibandingkan terhadap model utama berupa jaringan saraf ringkas (\emph{MLP} satu lapis tersembunyi 32 neuron ReLU) per pasangan kampanye--target.
+
+\subsection{Arsitektur Firmware Rust Jalur B dan Kuantisasi}
+Implementasi papan target \texttt{ESP32-S3-N16R8} memilih \textbf{Jalur B (\texttt{std} di atas ESP-IDF v5.3.3)} \cite{rust_esp_book,espidf_ota,espidf_partitions} karena dukungan bawaan terhadap partisi ganda A/B (\texttt{firmware/partisi.csv}, \texttt{ota\_0} dan \texttt{ota\_1} masing-masing 4 MiB), mekanisme \emph{rollback} otomatis pada \emph{bootloader}, serta tumpukan Wi-Fi/TLS/MQTT \cite{mqtt_v5}. Kode dipecah menjadi modul terpisah: \texttt{akuisisi.rs}, \texttt{inferensi.rs} (tanpa ketergantungan jaringan), \texttt{model.rs} (hasil bangkitan \texttt{tools/ekspor\_bobot.py}), \texttt{telemetri.rs}, \texttt{ota.rs} (10 keadaan), \texttt{jaringan.rs}, dan \texttt{diagnostik.rs}.
+
+Skrip \texttt{tools/ekspor\_bobot.py} mengkuantisasi keempat model MLP ke representasi \texttt{int8} simetris per neuron dengan total ukuran bobot \bobotAktualByte{}~B (di bawah anggaran \anggaranBobotByte{}~B) dan penyangga kerja \penyanggaKerjaByte{}~B.
+
+\section{Hasil}
+\subsection{Kinerja Model Python (Nested CV dan Uji Akhir Beku)}
+Perbandingan garis dasar \emph{Ridge} dan model utama \emph{MLP} tersaji pada Tabel~\ref{tbl:metrikp3} serta Gambar~\ref{gbr:lipatanmae} dan Gambar~\ref{gbr:sebarp3} yang dibangkitkan dengan \texttt{gnuplot} \cite{gnuplot_doc}.
+
+\begin{table}[htbp]
+\centering
+\caption{Perbandingan metrik regresi P3/D3 (\texttt{hasil/metrik\_P3.json}, \texttt{hasil/skor\_per\_lipatan.csv}).}
+\label{tbl:metrikp3}
+\begin{tabular}{@{}lllrrrr@{}}
+\toprule
+Kampanye & Target & Model & CV MAE ($\mu \pm \sigma$) & Uji MAE & Uji RMSE & Uji $R^2$ \\
+\midrule
+\texttt{ethylene\_CO} & \texttt{co\_ppm} & Baseline (Ridge) & \coBaseCvMae{} $\pm$ \coBaseCvStd{} & \coBaseUjiMae{} & \coBaseUjiRmse{} & \coBaseUjiRdua{} \\
+\texttt{ethylene\_CO} & \texttt{co\_ppm} & Utama (MLP 32) & \coMlpCvMae{} $\pm$ \coMlpCvStd{} & \coMlpUjiMae{} & \coMlpUjiRmse{} & \coMlpUjiRdua{} \\
+\texttt{ethylene\_CO} & \texttt{ethylene\_ppm} & Baseline (Ridge) & \ethCoBaseCvMae{} $\pm$ \ethCoBaseCvStd{} & \ethCoBaseUjiMae{} & \ethCoBaseUjiRmse{} & \ethCoBaseUjiRdua{} \\
+\texttt{ethylene\_CO} & \texttt{ethylene\_ppm} & Utama (MLP 32) & \ethCoMlpCvMae{} $\pm$ \ethCoMlpCvStd{} & \ethCoMlpUjiMae{} & \ethCoMlpUjiRmse{} & \ethCoMlpUjiRdua{} \\
+\midrule
+\texttt{ethylene\_methane} & \texttt{methane\_ppm} & Baseline (Ridge) & \chEmpatBaseCvMae{} $\pm$ \chEmpatBaseCvStd{} & \chEmpatBaseUjiMae{} & \chEmpatBaseUjiRmse{} & \chEmpatBaseUjiRdua{} \\
+\texttt{ethylene\_methane} & \texttt{methane\_ppm} & Utama (MLP 32) & \chEmpatMlpCvMae{} $\pm$ \chEmpatMlpCvStd{} & \chEmpatMlpUjiMae{} & \chEmpatMlpUjiRmse{} & \chEmpatMlpUjiRdua{} \\
+\texttt{ethylene\_methane} & \texttt{ethylene\_ppm} & Baseline (Ridge) & \ethChEmpatBaseCvMae{} $\pm$ \ethChEmpatBaseCvStd{} & \ethChEmpatBaseUjiMae{} & \ethChEmpatBaseUjiRmse{} & \ethChEmpatBaseUjiRdua{} \\
+\texttt{ethylene\_methane} & \texttt{ethylene\_ppm} & Utama (MLP 32) & \ethChEmpatMlpCvMae{} $\pm$ \ethChEmpatMlpCvStd{} & \ethChEmpatMlpUjiMae{} & \ethChEmpatMlpUjiRmse{} & \ethChEmpatMlpUjiRdua{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{gbr/lipatan_mae_P3.pdf}
+\caption[MAE per lipatan validasi silang P3/D3]{MAE per lipatan validasi silang blok waktu pada kampanye \texttt{ethylene\_CO} dan \texttt{ethylene\_methane} (skala sumbu-y logaritmik untuk menampilkan lonjakan garis dasar pada lipatan ke-1 \texttt{ethylene\_CO}). Sumber data: \texttt{dat/p3\_lipatan\_ringkas.dat}; skrip: \texttt{gnuplot/lipatan\_mae\_P3.gp}.}
+\label{gbr:lipatanmae}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{gbr/sebar_prediksi_P3.pdf}
+\caption[Diagram sebar prediksi terhadap acuan P3/D3]{Diagram sebar prediksi model utama MLP terhadap nilai acuan pada blok uji akhir beku untuk CO dan Metana. Sumber data: \texttt{dat/p3\_sebar\_co.dat}, \texttt{dat/p3\_sebar\_ch4.dat}; skrip: \texttt{gnuplot/sebar\_prediksi\_P3.gp}.}
+\label{gbr:sebarp3}
+\end{figure}
+
+\subsection{Dampak Kuantisasi (\texttt{f32} vs Simulasi \texttt{int8} vs Papan)}
+Tabel~\ref{tbl:kuantisasi} merangkum perbandingan model presisi penuh terhadap simulasi \texttt{int8} dari \texttt{hasil/dampak\_kuantisasi\_M4.json} (awalan SHA-256 \texttt{model.rs}: \texttt{\shaModelRsPendek}). Pengukuran langsung di papan fisik (\emph{Papan int8}) berstatus terbuka.
+
+\begin{table}[htbp]
+\centering
+\caption{Dampak kuantisasi pada blok uji akhir (\texttt{hasil/dampak\_kuantisasi\_M4.json}).}
+\label{tbl:kuantisasi}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Pasangan Target & Python \texttt{f32} MAE (ppm) & Simulasi \texttt{int8} MAE (ppm) & Papan \texttt{int8} \\
+\midrule
+\texttt{ethylene\_CO / co\_ppm} & \coMlpUjiMae{} & \qCoIntDelapanMae{} ($\Delta_{\max}=\qCoSelisihMaks{}$) & \emph{[BELUM]} \\
+\texttt{ethylene\_CO / ethylene\_ppm} & \ethCoMlpUjiMae{} & \qEthCoIntDelapanMae{} ($\Delta_{\max}=\qEthCoSelisihMaks{}$) & \emph{[BELUM]} \\
+\texttt{ethylene\_methane / methane\_ppm} & \chEmpatMlpUjiMae{} & \qChEmpatIntDelapanMae{} ($\Delta_{\max}=\qChEmpatSelisihMaks{}$) & \emph{[BELUM]} \\
+\texttt{ethylene\_methane / ethylene\_ppm} & \ethChEmpatMlpUjiMae{} & \qEthChEmpatIntDelapanMae{} ($\Delta_{\max}=\qEthChEmpatSelisihMaks{}$) & \emph{[BELUM]} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Pengujian dan Bukti}
+Status uji mengacu pada matriks Lampiran C dirangkum pada Tabel~\ref{tbl:matriks}.
+
+\begin{longtable}{@{}p{2.0cm}p{5.5cm}p{4.8cm}p{1.8cm}@{}}
+\caption{Matriks pengujian Kelas 5A dan status keterlacakan bukti.}
+\label{tbl:matriks} \\
+\toprule
+Kode & Butir Uji & Berkas Bukti & Status \\
+\midrule
+\endfirsthead
+\toprule
+Kode & Butir Uji & Berkas Bukti & Status \\
+\midrule
+\endhead
+\texttt{T-DAT-01..03} & Integritas SHA-256, hitungan sendiri, distribusi D3 & \texttt{data/checksums.sha256}, \texttt{data/kartu\_data\_D3.md} & LULUS \\
+\texttt{T-VAL-01..02} & Blok waktu berjeda \& pembekuan manifes pra-tuning & \texttt{hasil/manifes\_uji.json}, riwayat \texttt{git} & LULUS \\
+\texttt{T-VAL-03} & Penskalaan hanya dari lipatan latih & \texttt{src/praproses.py --uji-unit} & LULUS \\
+\texttt{T-VAL-04} & Determinisme 2 jalan dengan \emph{seed} sama & \texttt{hasil/verifikasi\_ulang\_T-VAL-04.log} & LULUS \\
+\texttt{T-MOD-01..03} & Baseline vs utama, skor per lipatan, anggaran bobot & \texttt{hasil/skor\_per\_lipatan.csv}, \texttt{dampak\_kuantisasi\_M4.json} & LULUS \\
+\texttt{T-INF-01..03} & \jumlahVektorAcuan{} vektor acuan di papan \& 1000$\times$ waktu inferensi & \texttt{hasil/vektor\_acuan.csv} (papan: \emph{belum}) & BELUM \\
+\texttt{T-RPL-01}, \texttt{T-LIV-01} & Mode \texttt{replay} dan mode \texttt{live} pada papan & \texttt{hasil/replay\_hasil.csv}, \texttt{live\_rekaman.csv} & BELUM \\
+\texttt{T-MQTT-01..06} & Validasi skema 5C, rate limit, LWT, sesi 30 mnt & \texttt{kontrak/kontrak\_mqtt\_v1.0.md} (draf) & BELUM \\
+\texttt{T-OTA-01..07} & Tujuh skenario OTA (termasuk 2 \emph{rollback}) & \texttt{kontrak/kontrak\_ota\_v1.0.md} (draf) & BELUM \\
+\texttt{I1..I6} & Uji integrasi lintas kelas 5A--5C & Berita acara integrasi & BELUM \\
+\bottomrule
+\end{longtable}
+
+\section{Keterbatasan dan Butir Belum Selesai}
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Butir Belum Selesai}: Uji \emph{flash} dan eksekusi di papan fisik \texttt{ESP32-S3-N16R8} (M1/M4), penandatanganan kontrak bersama Kelas 5C (M2), sesi telemetri kontinu 30 menit (M5), uji 7 skenario OTA (M6), serta akuisisi sensor gas nyata mode \texttt{live} (M7).
+  \item \textbf{Daftar \texttt{[PERLU VERIFIKASI]}}:
+  \begin{itemize}
+    \item Uji \emph{flash} fisik ke \texttt{ESP32-S3-N16R8} dan konfigurasi mode Octal PSRAM pada modul fisik yang dipegang (\emph{alasan: papan fisik belum terhubung pada tahap kompilasi}).
+    \item Keluaran papan \texttt{uji\_acuan\_papan.csv} dan \texttt{waktu\_inferensi.csv} (\emph{alasan: menunggu eksekusi serial di perangkat keras}).
+    \item Revisi resmi dan tanggal unduh lembar data papan di \texttt{README.md} (\emph{alasan: menunggu konfirmasi modul fisik yang diterima kelompok}).
+  \end{itemize}
+\end{enumerate}
+
+\section{Pernyataan Integritas}
+Kami, seluruh anggota Kelompok 6 Kelas 5A, menyatakan dengan sesungguhnya bahwa:
+\begin{enumerate}[leftmargin=*]
+  \item Pembagian kerja yang sebenarnya adalah: Moreno Rizkihakiki (\texttt{2042241088}) berfokus pada pengembangan \emph{firmware} \emph{embedded} Rust, akuisisi, inferensi tepi, MQTT, dan OTA; Muhammad Alif Al Ayyubi (\texttt{2042241070}) berfokus pada dokumentasi teknis (\LaTeX{} dan \texttt{gnuplot}), kurasi data, kerapian repositori, serta verifikasi pengujian.
+  \item Seluruh angka kinerja pada laporan ini berasal dari pengujian yang tercatat, dengan berkas sumbernya tercantum eksplisit pada \texttt{README.md} dan setiap keterangan tabel/gambar.
+  \item Seluruh pekerjaan yang belum dijalankan (uji papan fisik, integrasi broker 5C, kampanye OTA, dan mode \texttt{live}) dilaporkan secara jujur sebagai butir terbuka pada Bagian 6 dan Tabel~\ref{tbl:matriks}.
+  \item Seluruh pernyataan yang belum dapat diverifikasi ditandai eksplisit sebagai \texttt{[PERLU VERIFIKASI]} beserta alasannya.
+  \item Arsip dan riwayat \emph{commit} repositori ini tidak memuat kata sandi, token, maupun kunci privat; tidak ada rahasia yang pernah ter-\emph{commit}.
+\end{enumerate}
+
+\vspace{1.2cm}
+\noindent
+\begin{tabularx}{\textwidth}{@{}XX@{}}
+Surabaya, \today & Surabaya, \today \\
+\\[1.4cm]
+\underline{Moreno Rizkihakiki} & \underline{Muhammad Alif Al Ayyubi} \\
+NRP 2042241088 & NRP 2042241070 \\
+\end{tabularx}
+
+\bibliographystyle{ieeetr}
+\bibliography{referensi}
+\end{document}

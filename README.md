@@ -11,7 +11,7 @@
 
 ## 2. Perintah Kompilasi Laporan (Tunggal)
 ```bash
-cd dok && pdflatex -interaction=nonstopmode -no-shell-escape laporan.tex && bibtex laporan && pdflatex -interaction=nonstopmode -no-shell-escape laporan.tex && pdflatex -interaction=nonstopmode -no-shell-escape laporan.tex
+/Users/moreno/miniconda3/envs/datamining/bin/python tools/bangkit_nilai_laporan.py && cd dok && gnuplot gnuplot/lipatan_mae_P3.gp && gnuplot gnuplot/sebar_prediksi_P3.gp && pdflatex -interaction=nonstopmode -no-shell-escape laporan.tex && bibtex laporan && pdflatex -interaction=nonstopmode -no-shell-escape laporan.tex && pdflatex -interaction=nonstopmode -no-shell-escape laporan.tex
 ```
 
 ## 3. Daftar Versi Alat & Pustaka
@@ -32,6 +32,7 @@ cd dok && pdflatex -interaction=nonstopmode -no-shell-escape laporan.tex && bibt
 | Dampak kuantisasi `f32` vs `int8` (`T-MOD-03`, Tabel 7.2) | `hasil/dampak_kuantisasi_M4.json`, `hasil/model_rs.sha256` |
 | 120 vektor acuan & kasus batas (`T-INF-02`) | `hasil/vektor_acuan.csv`, `firmware/src/vektor_acuan.rs` |
 | Bukti determinisme 2 jalan (`T-VAL-04`) | `hasil/verifikasi_ulang_T-VAL-04.log` |
+| Gambar 1 MAE per lipatan & Gambar 2 sebar prediksi | `dok/dat/p3_lipatan_ringkas.dat`, `dok/dat/p3_sebar_*.dat`, `dok/gnuplot/*.gp`, `dok/nilai.tex` |
 
 ## 5. Daftar Butir yang Belum Selesai (Status Terbuka)
 - **M1**: Lengkapi revisi *datasheet* `ESP32-S3-N16R8`, tetapkan `tenant` & `device_id` bersama 5C, serta lakukan uji *flash* awal ke papan fisik (`firmware/` Jalur B sudah berhasil dikompilasi `cargo build` dengan `ESP-IDF v5.3.3` & `partisi.csv`, tinggal uji *flash* ke perangkat keras).

@@ -1,0 +1,712 @@
+{
+  "schema_version": "1.0",
+  "dataset": "D3",
+  "seed": 20262027,
+  "manifes_sha256": "416d1264b2d1fb5829af6862392296384f94390767887598e9dc17603e83eb51",
+  "anggaran_bobot_byte": 65536,
+  "protokol": "blok-waktu-dengan-jeda",
+  "hasil": {
+    "ethylene_CO": {
+      "co_ppm": {
+        "baseline": {
+          "jenis": "ridge",
+          "alpha_per_lipatan": [
+            10.0,
+            10.0,
+            100.0,
+            10.0
+          ],
+          "alpha_final": 100.0,
+          "ukuran_bobot_estimasi_byte": 977,
+          "cv_luar_rerata": {
+            "mae": 287.72387080797034,
+            "rmse": 9679.842328380491,
+            "bias": 232.01348591125097,
+            "r2": -12810.504852270578
+          },
+          "cv_luar_std": {
+            "mae": 410.27698913903987,
+            "rmse": 16627.182178751344,
+            "bias": 404.4413568497745,
+            "r2": 22189.725059312757
+          },
+          "uji_akhir": {
+            "mae": 43.835710153001386,
+            "rmse": 78.2431840223836,
+            "bias": -6.0828064223673906,
+            "r2": 0.6903698829764802
+          },
+          "berkas_model": "hasil/model_ethylene_CO_co_ppm_baseline.joblib"
+        },
+        "utama": {
+          "jenis": "mlp_compact",
+          "alpha_per_lipatan": [
+            0.01,
+            0.01,
+            0.01,
+            0.1
+          ],
+          "alpha_final": 0.001,
+          "ukuran_bobot_estimasi_byte": 3521,
+          "cv_luar_rerata": {
+            "mae": 46.414592430773965,
+            "rmse": 88.75884465000323,
+            "bias": -16.957216915935653,
+            "r2": 0.6794261394044091
+          },
+          "cv_luar_std": {
+            "mae": 13.191333444372985,
+            "rmse": 29.1031875535049,
+            "bias": 20.147477576269548,
+            "r2": 0.1758999594673545
+          },
+          "uji_akhir": {
+            "mae": 35.38399717325121,
+            "rmse": 70.80359844727923,
+            "bias": 0.4100629280140794,
+            "r2": 0.7464516275681798
+          },
+          "berkas_model": "hasil/model_ethylene_CO_co_ppm_utama.joblib"
+        }
+      },
+      "ethylene_ppm": {
+        "baseline": {
+          "jenis": "ridge",
+          "alpha_per_lipatan": [
+            0.1,
+            0.01,
+            100.0,
+            1.0
+          ],
+          "alpha_final": 10.0,
+          "ukuran_bobot_estimasi_byte": 977,
+          "cv_luar_rerata": {
+            "mae": 3.5530448543352464,
+            "rmse": 5.006362486547788,
+            "bias": 1.3260968939896054,
+            "r2": -0.1462997345057938
+          },
+          "cv_luar_std": {
+            "mae": 1.6995100587274257,
+            "rmse": 2.4154971638775655,
+            "bias": 2.65616941258515,
+            "r2": 1.2537868808908146
+          },
+          "uji_akhir": {
+            "mae": 2.01845247705116,
+            "rmse": 3.0165249909357996,
+            "bias": 0.05719186062620029,
+            "r2": 0.6586741217084398
+          },
+          "berkas_model": "hasil/model_ethylene_CO_ethylene_ppm_baseline.joblib"
+        },
+        "utama": {
+          "jenis": "mlp_compact",
+          "alpha_per_lipatan": [
+            0.001,
+            0.1,
+            0.001,
+            0.1
+          ],
+          "alpha_final": 0.1,
+          "ukuran_bobot_estimasi_byte": 3521,
+          "cv_luar_rerata": {
+            "mae": 3.4380019454794155,
+            "rmse": 5.449437884097302,
+            "bias": 1.7163467991013268,
+            "r2": -0.7653317165784802
+          },
+          "cv_luar_std": {
+            "mae": 2.362541901677127,
+            "rmse": 4.026019637251417,
+            "bias": 2.708574209794774,
+            "r2": 2.5103524846161576
+          },
+          "uji_akhir": {
+            "mae": 1.83009272813797,
+            "rmse": 2.5700108715621304,
+            "bias": -0.5696196172665472,
+            "r2": 0.7522433717377442
+          },
+          "berkas_model": "hasil/model_ethylene_CO_ethylene_ppm_utama.joblib"
+        }
+      }
+    },
+    "ethylene_methane": {
+      "methane_ppm": {
+        "baseline": {
+          "jenis": "ridge",
+          "alpha_per_lipatan": [
+            0.01,
+            0.1,
+            100.0,
+            0.01
+          ],
+          "alpha_final": 0.01,
+          "ukuran_bobot_estimasi_byte": 977,
+          "cv_luar_rerata": {
+            "mae": 26.237853226156915,
+            "rmse": 42.77173639065011,
+            "bias": 1.4416872296325323,
+            "r2": 0.6925285808119435
+          },
+          "cv_luar_std": {
+            "mae": 5.547662431093318,
+            "rmse": 8.118794386349517,
+            "bias": 6.420357212578766,
+            "r2": 0.052220007398461894
+          },
+          "uji_akhir": {
+            "mae": 17.248196199572014,
+            "rmse": 29.994608318314754,
+            "bias": 5.389149586758214,
+            "r2": 0.7387890878151184
+          },
+          "berkas_model": "hasil/model_ethylene_methane_methane_ppm_baseline.joblib"
+        },
+        "utama": {
+          "jenis": "mlp_compact",
+          "alpha_per_lipatan": [
+            0.1,
+            0.01,
+            0.0001,
+            0.01
+          ],
+          "alpha_final": 0.01,
+          "ukuran_bobot_estimasi_byte": 3521,
+          "cv_luar_rerata": {
+            "mae": 20.717813694520224,
+            "rmse": 38.53478168402758,
+            "bias": 2.88478492536875,
+            "r2": 0.7457085697736875
+          },
+          "cv_luar_std": {
+            "mae": 2.1301412955851498,
+            "rmse": 4.344541205338876,
+            "bias": 5.481716457707514,
+            "r2": 0.02982438009334028
+          },
+          "uji_akhir": {
+            "mae": 13.504794381068137,
+            "rmse": 27.537694842326736,
+            "bias": 2.456772920917608,
+            "r2": 0.7798290118494118
+          },
+          "berkas_model": "hasil/model_ethylene_methane_methane_ppm_utama.joblib"
+        }
+      },
+      "ethylene_ppm": {
+        "baseline": {
+          "jenis": "ridge",
+          "alpha_per_lipatan": [
+            0.01,
+            0.01,
+            0.01,
+            0.01
+          ],
+          "alpha_final": 0.1,
+          "ukuran_bobot_estimasi_byte": 977,
+          "cv_luar_rerata": {
+            "mae": 1.5616094088786228,
+            "rmse": 2.7142327573294884,
+            "bias": 0.14776300142618945,
+            "r2": 0.720565614925597
+          },
+          "cv_luar_std": {
+            "mae": 0.18579159182846344,
+            "rmse": 0.20604684149945746,
+            "bias": 0.16289569290657122,
+            "r2": 0.017119922973745434
+          },
+          "uji_akhir": {
+            "mae": 1.9163349514169072,
+            "rmse": 3.085703654420642,
+            "bias": 0.6026645905890329,
+            "r2": 0.7338295763821839
+          },
+          "berkas_model": "hasil/model_ethylene_methane_ethylene_ppm_baseline.joblib"
+        },
+        "utama": {
+          "jenis": "mlp_compact",
+          "alpha_per_lipatan": [
+            0.1,
+            0.01,
+            0.1,
+            0.1
+          ],
+          "alpha_final": 0.0001,
+          "ukuran_bobot_estimasi_byte": 3521,
+          "cv_luar_rerata": {
+            "mae": 1.5214491371130499,
+            "rmse": 2.6526061569570922,
+            "bias": 0.19603096999281927,
+            "r2": 0.7315572435779052
+          },
+          "cv_luar_std": {
+            "mae": 0.10439951060430842,
+            "rmse": 0.16181320873428492,
+            "bias": 0.2742186952632437,
+            "r2": 0.028846844992623796
+          },
+          "uji_akhir": {
+            "mae": 1.81688870416653,
+            "rmse": 3.083150266861311,
+            "bias": -0.4602316229977829,
+            "r2": 0.7342699006183784
+          },
+          "berkas_model": "hasil/model_ethylene_methane_ethylene_ppm_utama.joblib"
+        }
+      }
+    }
+  },
+  "lipatan_per_model": [
+    {
+      "kampanye": "ethylene_CO",
+      "target": "co_ppm",
+      "peran": "baseline",
+      "model": "ridge",
+      "lipatan": 1,
+      "alpha": 10.0,
+      "n_latih": 5046,
+      "n_val": 1682,
+      "mae": 998.3299535426459,
+      "rmse": 38478.95889059409,
+      "bias": 932.3031947309423,
+      "r2": -51244.23606088176
+    },
+    {
+      "kampanye": "ethylene_CO",
+      "target": "co_ppm",
+      "peran": "baseline",
+      "model": "ridge",
+      "lipatan": 2,
+      "alpha": 10.0,
+      "n_latih": 5044,
+      "n_val": 1682,
+      "mae": 47.2799609481367,
+      "rmse": 73.99648501489258,
+      "bias": 3.1871372142388052,
+      "r2": 0.7738252247086519
+    },
+    {
+      "kampanye": "ethylene_CO",
+      "target": "co_ppm",
+      "peran": "baseline",
+      "model": "ridge",
+      "lipatan": 3,
+      "alpha": 100.0,
+      "n_latih": 5044,
+      "n_val": 1682,
+      "mae": 50.603390026319325,
+      "rmse": 66.78674390757733,
+      "bias": 10.160213829362577,
+      "r2": 0.7873953441896753
+    },
+    {
+      "kampanye": "ethylene_CO",
+      "target": "co_ppm",
+      "peran": "baseline",
+      "model": "ridge",
+      "lipatan": 4,
+      "alpha": 10.0,
+      "n_latih": 5044,
+      "n_val": 1684,
+      "mae": 54.68217871477938,
+      "rmse": 99.62719400540317,
+      "bias": -17.596602129539797,
+      "r2": 0.6554312305491714
+    },
+    {
+      "kampanye": "ethylene_CO",
+      "target": "co_ppm",
+      "peran": "utama",
+      "model": "mlp_compact",
+      "lipatan": 1,
+      "alpha": 0.01,
+      "n_latih": 5046,
+      "n_val": 1682,
+      "mae": 67.45711361777201,
+      "rmse": 132.0594482591362,
+      "bias": -46.668621301969935,
+      "r2": 0.3964047283722525
+    },
+    {
+      "kampanye": "ethylene_CO",
+      "target": "co_ppm",
+      "peran": "utama",
+      "model": "mlp_compact",
+      "lipatan": 2,
+      "alpha": 0.01,
+      "n_latih": 5044,
+      "n_val": 1682,
+      "mae": 36.27799670594909,
+      "rmse": 70.44604369171898,
+      "bias": -2.3645888002108735,
+      "r2": 0.7950088072493818
+    },
+    {
+      "kampanye": "ethylene_CO",
+      "target": "co_ppm",
+      "peran": "utama",
+      "model": "mlp_compact",
+      "lipatan": 3,
+      "alpha": 0.01,
+      "n_latih": 5044,
+      "n_val": 1682,
+      "mae": 34.21488099103167,
+      "rmse": 55.46246738316682,
+      "bias": 4.984145473037691,
+      "r2": 0.8533808820938794
+    },
+    {
+      "kampanye": "ethylene_CO",
+      "target": "co_ppm",
+      "peran": "utama",
+      "model": "mlp_compact",
+      "lipatan": 4,
+      "alpha": 0.1,
+      "n_latih": 5044,
+      "n_val": 1684,
+      "mae": 47.708378408343094,
+      "rmse": 97.06741926599088,
+      "bias": -23.77980303459949,
+      "r2": 0.6729101399021226
+    },
+    {
+      "kampanye": "ethylene_CO",
+      "target": "ethylene_ppm",
+      "peran": "baseline",
+      "model": "ridge",
+      "lipatan": 1,
+      "alpha": 0.1,
+      "n_latih": 5046,
+      "n_val": 1682,
+      "mae": 6.404678942828343,
+      "rmse": 9.131895317462174,
+      "bias": 5.702572443618856,
+      "r2": -2.316141006578899
+    },
+    {
+      "kampanye": "ethylene_CO",
+      "target": "ethylene_ppm",
+      "peran": "baseline",
+      "model": "ridge",
+      "lipatan": 2,
+      "alpha": 0.01,
+      "n_latih": 5044,
+      "n_val": 1682,
+      "mae": 2.0925953051387625,
+      "rmse": 2.9784211446052193,
+      "bias": -0.913502213699072,
+      "r2": 0.6597290338059745
+    },
+    {
+      "kampanye": "ethylene_CO",
+      "target": "ethylene_ppm",
+      "peran": "baseline",
+      "model": "ridge",
+      "lipatan": 3,
+      "alpha": 100.0,
+      "n_latih": 5044,
+      "n_val": 1682,
+      "mae": 3.258021359849061,
+      "rmse": 4.012311340820399,
+      "bias": -0.68268193805969,
+      "r2": 0.531113370940047
+    },
+    {
+      "kampanye": "ethylene_CO",
+      "target": "ethylene_ppm",
+      "peran": "baseline",
+      "model": "ridge",
+      "lipatan": 4,
+      "alpha": 1.0,
+      "n_latih": 5044,
+      "n_val": 1684,
+      "mae": 2.4568838095248204,
+      "rmse": 3.9028221433033616,
+      "bias": 1.1979992840983273,
+      "r2": 0.5400996638097024
+    },
+    {
+      "kampanye": "ethylene_CO",
+      "target": "ethylene_ppm",
+      "peran": "utama",
+      "model": "mlp_compact",
+      "lipatan": 1,
+      "alpha": 0.001,
+      "n_latih": 5046,
+      "n_val": 1682,
+      "mae": 7.495714122892383,
+      "rmse": 12.398268215110075,
+      "bias": 6.300944415495845,
+      "r2": -5.112701590885541
+    },
+    {
+      "kampanye": "ethylene_CO",
+      "target": "ethylene_ppm",
+      "peran": "utama",
+      "model": "mlp_compact",
+      "lipatan": 2,
+      "alpha": 0.1,
+      "n_latih": 5044,
+      "n_val": 1682,
+      "mae": 1.5869131682221373,
+      "rmse": 2.632394152668342,
+      "bias": -0.5308865637924881,
+      "r2": 0.7342002816961504
+    },
+    {
+      "kampanye": "ethylene_CO",
+      "target": "ethylene_ppm",
+      "peran": "utama",
+      "model": "mlp_compact",
+      "lipatan": 3,
+      "alpha": 0.001,
+      "n_latih": 5044,
+      "n_val": 1682,
+      "mae": 2.3231629376054945,
+      "rmse": 3.186658993289144,
+      "bias": 0.0255209749185798,
+      "r2": 0.7042329556826625
+    },
+    {
+      "kampanye": "ethylene_CO",
+      "target": "ethylene_ppm",
+      "peran": "utama",
+      "model": "mlp_compact",
+      "lipatan": 4,
+      "alpha": 0.1,
+      "n_latih": 5044,
+      "n_val": 1684,
+      "mae": 2.3462175531976475,
+      "rmse": 3.5804301753216468,
+      "bias": 1.0698083697833705,
+      "r2": 0.6129414871928072
+    },
+    {
+      "kampanye": "ethylene_methane",
+      "target": "methane_ppm",
+      "peran": "baseline",
+      "model": "ridge",
+      "lipatan": 1,
+      "alpha": 0.01,
+      "n_latih": 5010,
+      "n_val": 1670,
+      "mae": 17.802900271929666,
+      "rmse": 31.207265194537655,
+      "bias": 2.836771427228779,
+      "r2": 0.7589382321645055
+    },
+    {
+      "kampanye": "ethylene_methane",
+      "target": "methane_ppm",
+      "peran": "baseline",
+      "model": "ridge",
+      "lipatan": 2,
+      "alpha": 0.1,
+      "n_latih": 5008,
+      "n_val": 1670,
+      "mae": 30.4773325376168,
+      "rmse": 50.978499099392785,
+      "bias": -3.9808628586238015,
+      "r2": 0.7050792238173129
+    },
+    {
+      "kampanye": "ethylene_methane",
+      "target": "methane_ppm",
+      "peran": "baseline",
+      "model": "ridge",
+      "lipatan": 3,
+      "alpha": 100.0,
+      "n_latih": 5008,
+      "n_val": 1670,
+      "mae": 31.884083959156882,
+      "rmse": 49.78604927464326,
+      "bias": -4.4636516399726185,
+      "r2": 0.6129074806322143
+    },
+    {
+      "kampanye": "ethylene_methane",
+      "target": "methane_ppm",
+      "peran": "baseline",
+      "model": "ridge",
+      "lipatan": 4,
+      "alpha": 0.01,
+      "n_latih": 5008,
+      "n_val": 1672,
+      "mae": 24.78709613592431,
+      "rmse": 39.11513199402673,
+      "bias": 11.37449198989777,
+      "r2": 0.6931893866337415
+    },
+    {
+      "kampanye": "ethylene_methane",
+      "target": "methane_ppm",
+      "peran": "utama",
+      "model": "mlp_compact",
+      "lipatan": 1,
+      "alpha": 0.1,
+      "n_latih": 5010,
+      "n_val": 1670,
+      "mae": 18.911216784665683,
+      "rmse": 32.55598866542075,
+      "bias": 9.283170666095026,
+      "r2": 0.7376514360491134
+    },
+    {
+      "kampanye": "ethylene_methane",
+      "target": "methane_ppm",
+      "peran": "utama",
+      "model": "mlp_compact",
+      "lipatan": 2,
+      "alpha": 0.01,
+      "n_latih": 5008,
+      "n_val": 1670,
+      "mae": 23.92391023293227,
+      "rmse": 42.543660446957375,
+      "bias": -1.668108091525689,
+      "r2": 0.7945997414277575
+    },
+    {
+      "kampanye": "ethylene_methane",
+      "target": "methane_ppm",
+      "peran": "utama",
+      "model": "mlp_compact",
+      "lipatan": 3,
+      "alpha": 0.0001,
+      "n_latih": 5008,
+      "n_val": 1670,
+      "mae": 21.364886203925767,
+      "rmse": 42.81691921009868,
+      "bias": -3.368335001482935,
+      "r2": 0.7136941115348807
+    },
+    {
+      "kampanye": "ethylene_methane",
+      "target": "methane_ppm",
+      "peran": "utama",
+      "model": "mlp_compact",
+      "lipatan": 4,
+      "alpha": 0.01,
+      "n_latih": 5008,
+      "n_val": 1672,
+      "mae": 18.67124155655717,
+      "rmse": 36.22255841363351,
+      "bias": 7.292412128388596,
+      "r2": 0.7368889900829981
+    },
+    {
+      "kampanye": "ethylene_methane",
+      "target": "ethylene_ppm",
+      "peran": "baseline",
+      "model": "ridge",
+      "lipatan": 1,
+      "alpha": 0.01,
+      "n_latih": 5010,
+      "n_val": 1670,
+      "mae": 1.3827451890992548,
+      "rmse": 2.49729196777277,
+      "bias": -0.04276798262210663,
+      "r2": 0.7043820074477871
+    },
+    {
+      "kampanye": "ethylene_methane",
+      "target": "ethylene_ppm",
+      "peran": "baseline",
+      "model": "ridge",
+      "lipatan": 2,
+      "alpha": 0.01,
+      "n_latih": 5008,
+      "n_val": 1670,
+      "mae": 1.528447062598017,
+      "rmse": 2.766076774859881,
+      "bias": 0.015529849750553062,
+      "r2": 0.7473259044974574
+    },
+    {
+      "kampanye": "ethylene_methane",
+      "target": "ethylene_ppm",
+      "peran": "baseline",
+      "model": "ridge",
+      "lipatan": 3,
+      "alpha": 0.01,
+      "n_latih": 5008,
+      "n_val": 1670,
+      "mae": 1.8707289198915402,
+      "rmse": 3.027477505660818,
+      "bias": 0.2976554842052346,
+      "r2": 0.7235962792122324
+    },
+    {
+      "kampanye": "ethylene_methane",
+      "target": "ethylene_ppm",
+      "peran": "baseline",
+      "model": "ridge",
+      "lipatan": 4,
+      "alpha": 0.01,
+      "n_latih": 5008,
+      "n_val": 1672,
+      "mae": 1.4645164639256787,
+      "rmse": 2.566084781024484,
+      "bias": 0.3206346543710768,
+      "r2": 0.7069582685449107
+    },
+    {
+      "kampanye": "ethylene_methane",
+      "target": "ethylene_ppm",
+      "peran": "utama",
+      "model": "mlp_compact",
+      "lipatan": 1,
+      "alpha": 0.1,
+      "n_latih": 5010,
+      "n_val": 1670,
+      "mae": 1.498658508545312,
+      "rmse": 2.561513975770563,
+      "bias": -0.26713702426944486,
+      "r2": 0.6889818867956155
+    },
+    {
+      "kampanye": "ethylene_methane",
+      "target": "ethylene_ppm",
+      "peran": "utama",
+      "model": "mlp_compact",
+      "lipatan": 2,
+      "alpha": 0.01,
+      "n_latih": 5008,
+      "n_val": 1670,
+      "mae": 1.61803862680932,
+      "rmse": 2.6509485482903163,
+      "bias": 0.4111727813403763,
+      "r2": 0.7679215278078244
+    },
+    {
+      "kampanye": "ethylene_methane",
+      "target": "ethylene_ppm",
+      "peran": "utama",
+      "model": "mlp_compact",
+      "lipatan": 3,
+      "alpha": 0.1,
+      "n_latih": 5008,
+      "n_val": 1670,
+      "mae": 1.609098799350465,
+      "rmse": 2.913611272478158,
+      "bias": 0.2521673801706401,
+      "r2": 0.7439968834611552
+    },
+    {
+      "kampanye": "ethylene_methane",
+      "target": "ethylene_ppm",
+      "peran": "utama",
+      "model": "mlp_compact",
+      "lipatan": 4,
+      "alpha": 0.1,
+      "n_latih": 5008,
+      "n_val": 1672,
+      "mae": 1.3600006137471021,
+      "rmse": 2.4843508312893308,
+      "bias": 0.3879207427297055,
+      "r2": 0.7253286762470259
+    }
+  ]
+}

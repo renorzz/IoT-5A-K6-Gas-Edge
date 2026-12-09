@@ -26,6 +26,7 @@ impl ModeOperasi {
 #[derive(Debug, Clone)]
 pub struct SampelAkuisisi {
     pub mode: ModeOperasi,
+    pub kode_kampanye: u8,
     pub nilai_adc: Vec<i32>,
     pub resistansi_kohm: Vec<f32>,
     pub vektor_fitur: [f32; model::JUMLAH_FITUR],
@@ -52,15 +53,21 @@ pub fn konversi_kohm_aman(pembacaan_si: f32) -> f32 {
     40_000.0 / aman
 }
 
-/// Membaca satu cuplikan mode `replay` (kerangka M1 — cuplikan D3 aktual akan disematkan di M4–M5).
+/// Membaca satu cuplikan mode `replay` (mengambil vektor acuan tertanam dari D3).
 pub fn baca_cuplikan_replay(indeks: usize) -> SampelAkuisisi {
-    let fitur = [1.0_f32; model::JUMLAH_FITUR];
+    let daftar = &crate::vektor_acuan::VEKTOR_UJI;
+    let idx = indeks % daftar.len();
+    let fitur = daftar[idx].fitur;
     SampelAkuisisi {
         mode: ModeOperasi::Replay,
+        kode_kampanye: daftar[idx].kode_kampanye,
         nilai_adc: vec![0; 16],
-        resistansi_kohm: fitur.to_vec(),
+        resistansi_kohm: fitur[..16].to_vec(),
         vektor_fitur: fitur,
-        sumber_cuplikan: Some(format!("D3:cuplikan_m1:baris{indeks:05}")),
+        sumber_cuplikan: Some(format!(
+            "D3:vektor_acuan:id{:03}:kamp{}",
+            daftar[idx].id, daftar[idx].kode_kampanye
+        )),
         valid_rentang: true,
     }
 }
@@ -81,6 +88,7 @@ pub fn baca_sensor_live_kerangka() -> SampelAkuisisi {
 
     SampelAkuisisi {
         mode: ModeOperasi::Live,
+        kode_kampanye: 0,
         nilai_adc: adc_mentah,
         resistansi_kohm: kohm,
         vektor_fitur: fitur,

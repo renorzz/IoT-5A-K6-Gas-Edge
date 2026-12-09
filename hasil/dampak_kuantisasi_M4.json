@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "sha256_sumber_model": "7801c6df79cafe7504bc378fb8531eecaa3cd5a2b64146d6d51a208e8a104e88",
+  "sha256_model_rs": "dab8c5f85bb81e06443d1f9e1ce69dd0b07d1f6ded60b490741a180fa22319a0",
+  "ukuran_bobot_aktual_byte": 12704,
+  "anggaran_bobot_byte": 65536,
+  "penyangga_kerja_aktual_byte": 448,
+  "perbandingan_kuantisasi": {
+    "ethylene_CO__co_ppm": {
+      "sumber_model": "hasil/model_ethylene_CO_co_ppm_utama.joblib",
+      "python_f32": {
+        "mae": 35.38399786156368,
+        "rmse": 70.8035988264638,
+        "bias": 0.4100646360718648,
+        "r2": 0.7464516248524526
+      },
+      "simulasi_int8": {
+        "mae": 35.21373256342873,
+        "rmse": 70.72692427136505,
+        "bias": -0.2540549075277467,
+        "r2": 0.7470004721660639
+      },
+      "selisih_kuantisasi_maks_ppm": 2.827183712799439,
+      "selisih_kuantisasi_rerata_ppm": 0.6752855549284249
+    },
+    "ethylene_CO__ethylene_ppm": {
+      "sumber_model": "hasil/model_ethylene_CO_ethylene_ppm_utama.joblib",
+      "python_f32": {
+        "mae": 1.8300926798908554,
+        "rmse": 2.5700108580394025,
+        "bias": -0.569619583003103,
+        "r2": 0.7522433743450059
+      },
+      "simulasi_int8": {
+        "mae": 1.838764675792116,
+        "rmse": 2.5741966344038807,
+        "bias": -0.5725145314207719,
+        "r2": 0.7514356747593929
+      },
+      "selisih_kuantisasi_maks_ppm": 0.3053821556595313,
+      "selisih_kuantisasi_rerata_ppm": 0.020120496787530272
+    },
+    "ethylene_methane__methane_ppm": {
+      "sumber_model": "hasil/model_ethylene_methane_methane_ppm_utama.joblib",
+      "python_f32": {
+        "mae": 13.504794636648027,
+        "rmse": 27.537694958275882,
+        "bias": 2.4567733400093323,
+        "r2": 0.779829009995325
+      },
+      "simulasi_int8": {
+        "mae": 13.600261893333075,
+        "rmse": 27.53517647342215,
+        "bias": 2.488118868620096,
+        "r2": 0.7798692800287008
+      },
+      "selisih_kuantisasi_maks_ppm": 1.9753794843317252,
+      "selisih_kuantisasi_rerata_ppm": 0.2587230174636216
+    },
+    "ethylene_methane__ethylene_ppm": {
+      "sumber_model": "hasil/model_ethylene_methane_ethylene_ppm_utama.joblib",
+      "python_f32": {
+        "mae": 1.8168887276409478,
+        "rmse": 3.083150329108225,
+        "bias": -0.4602318210014678,
+        "r2": 0.7342698898885227
+      },
+      "simulasi_int8": {
+        "mae": 1.7910167857246129,
+        "rmse": 3.073528546220551,
+        "bias": -0.44252918627180027,
+        "r2": 0.7359258635347756
+      },
+      "selisih_kuantisasi_maks_ppm": 0.2666686137684948,
+      "selisih_kuantisasi_rerata_ppm": 0.0510235687769597
+    }
+  }
+}

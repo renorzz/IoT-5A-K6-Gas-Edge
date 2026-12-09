@@ -10,9 +10,11 @@ mod jaringan;
 mod model;
 mod ota;
 mod telemetri;
+mod vektor_acuan;
 
 use crate::akuisisi::ModeOperasi;
 use crate::diagnostik::PenghitungDiagnostik;
+use crate::inferensi::KampanyeD3;
 use crate::ota::{ManifesOta, OtaAlasan, OtaState, PengelolaOta, PotonganOta};
 use crate::telemetri::{
     bangun_topik, susun_muatan_health, susun_muatan_inferensi, susun_muatan_raw,
@@ -60,6 +62,16 @@ fn jalankan_uji_bench_lokal(ctx: &KonteksTelemetri, slot_aktif: &str) {
     );
 
     let sampel = akuisisi::baca_cuplikan_replay(0);
+    let ringkas_acuan = inferensi::jalankan_uji_vektor_acuan(true);
+    info!(
+        "Uji vektor acuan ({} vektor): selisih_maks={:.6} ppm, selisih_rerata={:.6} ppm, melebihi_ambang={}, lulus={}",
+        ringkas_acuan.jumlah_vektor,
+        ringkas_acuan.selisih_maks_ppm,
+        ringkas_acuan.selisih_rerata_ppm,
+        ringkas_acuan.jumlah_melebihi_ambang,
+        ringkas_acuan.lulus
+    );
+
     let stat_waktu = inferensi::ukur_waktu_inferensi(&sampel.vektor_fitur, 50);
     info!(
         "Benchmark inferensi lokal ({}x, cache_panas={}): median={} us, p95={} us, maks={} us",
@@ -73,7 +85,12 @@ fn jalankan_uji_bench_lokal(ctx: &KonteksTelemetri, slot_aktif: &str) {
     let mut idx = 0_usize;
     loop {
         let s = akuisisi::baca_cuplikan_replay(idx);
-        let h = inferensi::jalankan_inferensi(&s.vektor_fitur);
+        let kamp = if s.kode_kampanye == 0 {
+            KampanyeD3::EthyleneCo
+        } else {
+            KampanyeD3::EthyleneMethane
+        };
+        let h = inferensi::jalankan_inferensi(&s.vektor_fitur, kamp);
         info!(
             "[replay #{idx}] sumber={:?}, co={:.3} ppm, ch4={:.3} ppm, c2h4={:.3} ppm, latensi={} us",
             s.sumber_cuplikan, h.nilai_ppm[0], h.nilai_ppm[1], h.nilai_ppm[2], h.latensi_us
@@ -300,7 +317,12 @@ fn main() -> anyhow::Result<()> {
             }
 
             if limit_inf.boleh_terbit() {
-                let hasil = inferensi::jalankan_inferensi(&sampel.vektor_fitur);
+                let kamp = if sampel.kode_kampanye == 0 {
+                    KampanyeD3::EthyleneCo
+                } else {
+                    KampanyeD3::EthyleneMethane
+                };
+                let hasil = inferensi::jalankan_inferensi(&sampel.vektor_fitur, kamp);
                 let inf_msg = susun_muatan_inferensi(&ctx, sampel.mode, &hasil, sampel.sumber_cuplikan);
                 terbitkan_json(&mut mqtt_client, &topik_inf, QoS::AtLeastOnce, false, &inf_msg, &diag);
             }

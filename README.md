@@ -31,11 +31,12 @@ cd dok && pdflatex -interaction=nonstopmode -no-shell-escape laporan.tex && bibt
 | Sebaran prediksi & residu P3 (Tabel 5.2) | `hasil/residu_P3.csv`, `dok/dat/residu_P3.dat` |
 | Dampak kuantisasi `f32` vs `int8` (`T-MOD-03`, Tabel 7.2) | `hasil/dampak_kuantisasi_M4.json`, `hasil/model_rs.sha256` |
 | 120 vektor acuan & kasus batas (`T-INF-02`) | `hasil/vektor_acuan.csv`, `firmware/src/vektor_acuan.rs` |
+| Bukti determinisme 2 jalan (`T-VAL-04`) | `hasil/verifikasi_ulang_T-VAL-04.log` |
 
 ## 5. Daftar Butir yang Belum Selesai (Status Terbuka)
 - **M1**: Lengkapi revisi *datasheet* `ESP32-S3-N16R8`, tetapkan `tenant` & `device_id` bersama 5C, serta lakukan uji *flash* awal ke papan fisik (`firmware/` Jalur B sudah berhasil dikompilasi `cargo build` dengan `ESP-IDF v5.3.3` & `partisi.csv`, tinggal uji *flash* ke perangkat keras).
 - **M2**: Draf `kontrak/kontrak_mqtt_v1.0.md`, `kontrak/kontrak_ota_v1.0.md`, dan `tools/penerbit_tiruan.py` sudah siap; menunggu pemeriksaan silang, pengesahan tanda tangan dengan pasangan Kelas 5C, dan penerimaan broker uji 5C.
-- **M3**: Pelatihan Nested CV (`Ridge` baseline & `MLP` ringkas) + evaluasi selesai; tersisa pembuktian 2 kali jalan (`T-VAL-04`: `python src/latih.py --verifikasi-ulang`).
+- **M3**: **Selesai penuh** (termasuk pembuktian 2 kali jalan `T-VAL-04` dengan SHA-256 identik `41af1d93...`).
 - **M4**: `firmware/src/model.rs` (12.704 B / 65.536 B) & `120` vektor acuan sudah dibangkitkan dan dikompilasi bersih; tersisa eksekusi di papan fisik untuk merekam `hasil/uji_acuan_papan.csv` (`T-INF-01`) dan `hasil/waktu_inferensi.csv` (`T-INF-03`).
 - **M5–M8**: Telemetri MQTT kontinu, OTA 10-state, mode `replay`/`live`, dan laporan akhir $\LaTeX$ + `gnuplot`.
 

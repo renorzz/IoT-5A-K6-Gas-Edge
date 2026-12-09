@@ -1,0 +1,8 @@
+Uji Reproduktibilitas T-VAL-04 (2 kali eksekusi independen src/latih.py dengan seed=20262027)
+Tanggal UTC : 2026-12-09T17:56:07Z
+Jalan ke-1  : commit 713ddf4 (hasil/metrik_P3.json)
+  SHA-256   : 41af1d93a5467f9b8356bd9f82c520c6f0c718e6aa41f1d3c7dd70f151310efb
+Jalan ke-2  : eksekusi ulang penuh src/latih.py (durasi 8m38s)
+  SHA-256   : 41af1d93a5467f9b8356bd9f82c520c6f0c718e6aa41f1d3c7dd70f151310efb
+Selisih byte: 0 (diff exit code 0)
+Status      : LULUS

@@ -1,7 +1,43 @@
 # Contoh konfigurasi (aman untuk di-commit; salin ke konfigurasi.yaml untuk penggunaan lokal)
 dataset:
   nama: "D3" # Pilihan: D1 | D2 | D3
+  doi: "10.24432/C5WP4C"
+  arsip: "data/D3_dynamic_mixtures.zip"
+  checksums: "data/checksums.sha256"
+  kampanye:
+    - nama: "ethylene_CO"
+      berkas: "ethylene_CO.txt"
+      target_kolom: ["co_ppm", "ethylene_ppm"]
+    - nama: "ethylene_methane"
+      berkas: "ethylene_methane.txt"
+      target_kolom: ["methane_ppm", "ethylene_ppm"]
+  chunk_size_baris: 200000
   seed: 20262027
+
+praproses:
+  frekuensi_cuplik_hz: 100
+  panjang_jendela_sampel: 1000 # 10,0 detik @ 100 Hz
+  langkah_jendela_sampel: 500  # 5,0 detik antar-jendela di dalam blok yang sama
+  jeda_sampel: 1000            # >= 1 panjang jendela penuh dibuang di tiap batas blok
+  min_si_klip: 1.0             # Klip nilai S_i <= 0 (temuan kartu_data_D3.md) sebelum 40000/S_i
+  fitur_per_sensor: ["mean", "std", "min", "max", "delta_ujung"]
+
+pembagian:
+  protokol: "blok-waktu-dengan-jeda"
+  fraksi_uji_akhir: 0.20       # 20% blok waktu akhir dibekukan di manifes_uji.json
+  n_lipatan_luar: 4            # Validasi silang blok waktu pada 80% blok pengembangan
+  n_lipatan_dalam: 3           # Lingkar dalam Nested CV untuk penyetelan hiperparameter
+
+model:
+  anggaran_bobot_byte: 65536
+  baseline:
+    nama: "ridge"
+    alpha_grid: [0.01, 0.1, 1.0, 10.0, 100.0, 1000.0]
+  utama:
+    nama: "mlp_compact"
+    hidden_layer_sizes: [32]
+    alpha_grid: [0.0001, 0.001, 0.01, 0.1]
+    max_iter: 300
 
 mqtt:
   broker_host: ""

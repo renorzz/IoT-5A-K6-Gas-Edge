@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0",
+  "dataset": "D3",
+  "dataset_doi": "10.24432/C5WP4C",
+  "arsip_sha256": "8b6323b801363e11343ba1a5a7718e76666b715e753b3a40dbdfd1838d953fe7",
+  "protokol": "blok-waktu-dengan-jeda",
+  "panjang_jendela_sampel": 1000,
+  "langkah_jendela_sampel": 500,
+  "jeda_sampel": 1000,
+  "min_si_klip": 1.0,
+  "seed": 20262027,
+  "dibekukan_pada": "2026-12-09T17:08:04Z",
+  "kampanye": {
+    "ethylene_CO": {
+      "berkas": "ethylene_CO.txt",
+      "target_kolom": [
+        "co_ppm",
+        "ethylene_ppm"
+      ],
+      "total_baris_valid": 4208261,
+      "total_baris_dibuang_nan": 0,
+      "blok_pengembangan_baris": [
+        0,
+        3365609
+      ],
+      "blok_jeda_dibuang_baris": [
+        3365609,
+        3366609
+      ],
+      "blok_uji_akhir_baris": [
+        3366609,
+        4208261
+      ],
+      "waktu_pengembangan_s": [
+        0.0,
+        33661.04
+      ],
+      "waktu_uji_akhir_s": [
+        33671.05,
+        42087.55
+      ],
+      "jumlah_jendela_pengembangan": 6730,
+      "jumlah_jendela_uji_akhir": 1682,
+      "jumlah_jendela_dibuang_karena_jeda": 3
+    },
+    "ethylene_methane": {
+      "berkas": "ethylene_methane.txt",
+      "target_kolom": [
+        "methane_ppm",
+        "ethylene_ppm"
+      ],
+      "total_baris_valid": 4178504,
+      "total_baris_dibuang_nan": 0,
+      "blok_pengembangan_baris": [
+        0,
+        3341804
+      ],
+      "blok_jeda_dibuang_baris": [
+        3341804,
+        3342804
+      ],
+      "blok_uji_akhir_baris": [
+        3342804,
+        4178504
+      ],
+      "waktu_pengembangan_s": [
+        0.0,
+        33422.81
+      ],
+      "waktu_uji_akhir_s": [
+        33432.82,
+        41790.19
+      ],
+      "jumlah_jendela_pengembangan": 6682,
+      "jumlah_jendela_uji_akhir": 1670,
+      "jumlah_jendela_dibuang_karena_jeda": 4
+    }
+  },
+  "catatan": "Himpunan uji akhir 20% blok waktu terakhir dibekukan sebelum penyetelan model. Jeda >= 1 panjang jendela penuh dibuang di batas blok."
+}

@@ -72,15 +72,18 @@ fn jalankan_uji_bench_lokal(ctx: &KonteksTelemetri, slot_aktif: &str) {
         ringkas_acuan.lulus
     );
 
-    let stat_waktu = inferensi::ukur_waktu_inferensi(&sampel.vektor_fitur, 50);
+    let cpu_mhz = unsafe { esp_idf_svc::sys::esp_rom_get_cpu_ticks_per_us() };
+    let stat_waktu = inferensi::ukur_waktu_inferensi(&sampel.vektor_fitur, 50, cpu_mhz, true);
     info!(
-        "Benchmark inferensi lokal ({}x, cache_panas={}): median={} us, p95={} us, maks={} us",
+        "Benchmark inferensi lokal ({}x, cache_panas={}, cpu={} MHz): median={} us, p95={} us, maks={} us",
         stat_waktu.jumlah_ulang,
         stat_waktu.cache_panas,
+        stat_waktu.cpu_mhz,
         stat_waktu.median_us,
         stat_waktu.p95_us,
         stat_waktu.maks_us
     );
+    info!("BENCH_M4_SELESAI");
 
     let mut idx = 0_usize;
     loop {

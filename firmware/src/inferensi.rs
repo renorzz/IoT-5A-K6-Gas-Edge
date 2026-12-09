@@ -34,6 +34,7 @@ pub struct StatistikWaktuInferensi {
     pub p95_us: u64,
     pub maks_us: u64,
     pub cache_panas: bool,
+    pub cpu_mhz: u32,
 }
 
 /// Hasil uji kesetaraan >= 100 vektor acuan pada papan terhadap simulasi int8 Python (T-INF-01).
@@ -196,9 +197,12 @@ pub fn jalankan_uji_vektor_acuan(cetak_baris_csv: bool) -> RingkasanUjiAcuan {
 }
 
 /// Mengukur sebaran waktu inferensi dari minimal 1000 pengulangan (T-INF-03).
+/// Mencetak setiap baris pengulangan ke serial bila `cetak_baris_csv = true` untuk `waktu_inferensi.csv`.
 pub fn ukur_waktu_inferensi(
     masukan: &[f32; model::JUMLAH_FITUR],
     pemanasan: usize,
+    cpu_mhz: u32,
+    cetak_baris_csv: bool,
 ) -> StatistikWaktuInferensi {
     const N_ULANG: usize = 1000;
     let mut sampel_us = [0_u64; N_ULANG];
@@ -210,9 +214,17 @@ pub fn ukur_waktu_inferensi(
         ));
     }
 
-    for slot in sampel_us.iter_mut() {
+    if cetak_baris_csv {
+        info!("WAKTU_INF_CSV_HEADER:iterasi,latensi_us,cache_panas,cpu_mhz");
+    }
+
+    let cache_panas = pemanasan > 0;
+    for (idx, slot) in sampel_us.iter_mut().enumerate() {
         let h = jalankan_inferensi(core::hint::black_box(masukan), KampanyeD3::EthyleneCo);
         *slot = h.latensi_us;
+        if cetak_baris_csv {
+            info!("WAKTU_INF_CSV:{},{},{},{}", idx, h.latensi_us, cache_panas, cpu_mhz);
+        }
     }
 
     sampel_us.sort_unstable();
@@ -226,7 +238,8 @@ pub fn ukur_waktu_inferensi(
         median_us,
         p95_us,
         maks_us,
-        cache_panas: pemanasan > 0,
+        cache_panas,
+        cpu_mhz,
     }
 }
 

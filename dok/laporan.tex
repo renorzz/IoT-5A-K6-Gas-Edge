@@ -57,6 +57,52 @@ Implementasi papan target \texttt{ESP32-S3-N16R8} (512~KB SRAM internal, 16~MB Q
 
 Berdasarkan kapasitas SRAM internal 512~KB pada \emph{datasheet} resmi \cite{esp32s3_datasheet}, anggaran rancangan inferensi ditetapkan sebesar maksimum \anggaranBobotByte{}~B untuk bobot, 16.384~B untuk penyangga kerja, dan batas latensi 10~ms. Skrip \texttt{tools/ekspor\_bobot.py} mengkuantisasi keempat model MLP ke representasi \texttt{int8} simetris per neuron dengan total ukuran bobot \bobotAktualByte{}~B dan penyangga kerja \penyanggaKerjaByte{}~B.
 
+Tata letak partisi \emph{flash} 16~MB pada \texttt{firmware/partisi.csv} menyediakan dua slot aplikasi simetris (\texttt{ota\_0} dan \texttt{ota\_1}, masing-masing 4~MiB) sehingga pembaruan OTA hanya menulis ke slot pasif tanpa menimpa slot aktif (Tabel~\ref{tbl:partisi}).
+
+\begin{table}[htbp]
+\centering
+\caption{Tata letak partisi \emph{flash} 16~MB ESP32-S3 (\texttt{firmware/partisi.csv}).}
+\label{tbl:partisi}
+\begin{tabular}{@{}llllr@{}}
+\toprule
+Nama & Tipe & Subtipe & Offset & Ukuran \\
+\midrule
+\texttt{nvs} & \texttt{data} & \texttt{nvs} & \texttt{0x9000} & 24~KiB (\texttt{0x6000}) \\
+\texttt{otadata} & \texttt{data} & \texttt{ota} & \texttt{0xf000} & 8~KiB (\texttt{0x2000}) \\
+\texttt{phy\_init} & \texttt{data} & \texttt{phy} & \texttt{0x11000} & 4~KiB (\texttt{0x1000}) \\
+\texttt{ota\_0} & \texttt{app} & \texttt{ota\_0} & \texttt{0x20000} & 4~MiB (\texttt{0x400000}) \\
+\texttt{ota\_1} & \texttt{app} & \texttt{ota\_1} & \texttt{0x420000} & 4~MiB (\texttt{0x400000}) \\
+\texttt{data\_uci} & \texttt{data} & \texttt{spiffs} & \texttt{0x820000} & 7~MiB (\texttt{0x700000}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Kontrak Telemetri MQTT v1.0 dan Mesin Keadaan OTA}
+Komunikasi Kelas 5A--5C dibekukan pada pola topik \texttt{iot5/\{tenant\}/\{device\_id\}/\{kategori\}/\{subtopik\}} (\texttt{kontrak/kontrak\_mqtt\_v1.0.md}) dengan sembilan subtopik baku (Tabel~\ref{tbl:mqtt}). Setiap muatan menyertakan sembilan medan wajib termasuk \texttt{msg\_id} monoton untuk deduplikasi QoS~1 dan penanda \texttt{synthetic}.
+
+\begin{table}[htbp]
+\centering
+\caption{Ringkasan sembilan subtopik kontrak MQTT v1.0 (\texttt{kontrak/kontrak\_mqtt\_v1.0.md}).}
+\label{tbl:mqtt}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Subtopik & Penerbit & QoS & Retained & Laju / Pemicu \\
+\midrule
+\texttt{telemetry/inference} & 5A & 1 & Tidak & Maks 1~pesan/detik \\
+\texttt{telemetry/raw} & 5A & 0 & Tidak & Maks 10~pesan/detik \\
+\texttt{telemetry/health} & 5A & 1 & Tidak & Berkala 1~pesan/menit \\
+\texttt{event/alarm} & 5A & 1 & Tidak & Kejadian, jeda $\ge$ 10~s/jenis \\
+\texttt{ota/status} & 5A & 1 & Tidak & Setiap transisi keadaan OTA \\
+\texttt{ota/ack} & 5A & 1 & Tidak & 1~konfirmasi per potongan \\
+\texttt{ota/offer} & 5C & 1 & Tidak & Manifes kampanye OTA baru \\
+\texttt{ota/chunk} & 5C & 1 & Tidak & Potongan 2048~B base64 ($\le$ 20/s) \\
+\texttt{state/online} & 5A & 1 & Ya & \texttt{boot}, \texttt{shutdown}, dan LWT \texttt{will} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Klien OTA di \texttt{firmware/src/ota.rs} mengimplementasikan sepuluh keadaan (\texttt{IDLE}, \texttt{OFFERED}, \texttt{DOWNLOADING}, \texttt{VERIFYING}, \texttt{READY\_TO\_BOOT}, \texttt{REBOOTING}, \texttt{SELF\_TEST}, \texttt{CONFIRMED}, \texttt{FAILED}, dan \texttt{ROLLED\_BACK}). Penulisan potongan memakai offset tetap \texttt{seq * chunk\_size\_byte} (\texttt{esp\_ota\_write\_with\_offset}) agar idempoten terhadap duplikasi QoS~1, dilanjutkan verifikasi SHA-256 seluruh biner dari partisi pasif sebelum menandai slot \emph{bootable}. Pasca-\emph{boot}, firmware wajib lulus tiga pemeriksaan \texttt{SELF\_TEST} (pembacaan ADC, inferensi vektor acuan, serta koneksi dan \texttt{PUBACK} MQTT dalam batas \texttt{timeout\_self\_test\_s} = 60~detik) sebelum memanggil \texttt{mark\_running\_slot\_valid()}.
+
 \section{Hasil}
 \subsection{Kinerja Model Python (Nested CV dan Uji Akhir Beku)}
 Perbandingan garis dasar \emph{Ridge} dan model utama \emph{MLP} tersaji pada Tabel~\ref{tbl:metrikp3} serta Gambar~\ref{gbr:lipatanmae}, Gambar~\ref{gbr:sebarp3}, dan Gambar~\ref{gbr:residup3} yang dibangkitkan dengan \texttt{gnuplot} \cite{gnuplot_doc}.

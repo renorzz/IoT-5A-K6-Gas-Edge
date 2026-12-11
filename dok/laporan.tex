@@ -19,7 +19,7 @@
 \maketitle
 
 \section{Ringkasan}
-Dokumen ini melaporkan perancangan dan hasil bertahap sisi tepi (\emph{edge}) untuk tugas \textbf{P3 / D3} (\emph{Gas Sensor Array Under Dynamic Gas Mixtures}) \cite{fonollosa2015reservoir,uci_d3_dataset} pada papan \texttt{ESP32-S3-N16R8}. Hingga tahap ini, penyiapan dan audit dataset (\textbf{M1}), draf kontrak MQTT/OTA v1.0 beserta penerbit tiruan Python (\textbf{M2}), pelatihan dan evaluasi model regresi Python bebas kebocoran data beserta pembuktian determinisme dua jalan (\textbf{M3}), serta kuantisasi \texttt{int8} dan pembangkitan otomatis \texttt{firmware/src/model.rs} dengan \jumlahVektorAcuan{} vektor uji acuan (\textbf{M4} sisi kompilasi) telah diselesaikan. Pengujian pada papan fisik, integrasi broker Kelas 5C, kampanye OTA langsung, dan mode \texttt{live} masih berstatus terbuka menunggu jadwal perangkat keras dan sinkronisasi lintas kelas.
+Dokumen ini melaporkan perancangan dan hasil bertahap sisi tepi (\emph{edge}) untuk tugas \textbf{P3 / D3} (\emph{Gas Sensor Array Under Dynamic Gas Mixtures}) \cite{fonollosa2015reservoir,uci_d3_dataset} pada papan \texttt{ESP32-S3} (\emph{chip revision} v0.2, \emph{flash} 16~MB, CPU 160~MHz). Hingga tahap ini, penyiapan dan audit dataset serta verifikasi \emph{flash} papan fisik (\textbf{M1}), draf kontrak MQTT/OTA v1.0 beserta penerbit tiruan Python (\textbf{M2}), pelatihan dan evaluasi model regresi Python bebas kebocoran data beserta pembuktian determinisme dua jalan (\textbf{M3}), serta kuantisasi \texttt{int8}, pembangkitan otomatis \texttt{firmware/src/model.rs}, dan verifikasi eksekusi \jumlahVektorAcuan{} vektor acuan serta \papanWaktuJumlah{} kali waktu inferensi di papan fisik (\textbf{M4}) telah diselesaikan. Integrasi broker Kelas 5C, kampanye OTA langsung, dan mode \texttt{live} masih berstatus terbuka menunggu jadwal sinkronisasi lintas kelas.
 
 \section{Data dan Pembagiannya}
 Himpunan data D3 (\emph{Gas Sensor Array Under Dynamic Gas Mixtures}, donor Jordi Fonollosa, 2015-03-19, DOI \texttt{10.24432/C5WP4C}, lisensi CC BY 4.0, diunduh 2026-12-08) \cite{uci_d3_dataset,uci_repo} diverifikasi integritasnya menggunakan SHA-256 pada \texttt{data/checksums.sha256} (awalan hash arsip: \texttt{\shaArsipDtigaPendek}).
@@ -53,9 +53,9 @@ Skrip \texttt{src/praproses.py} mengklip bacaan mentah $S_i$ pada batas bawah $1
 Pelatihan pada \texttt{src/latih.py} (\emph{seed} = \seedPelatihan{}) menerapkan validasi silang blok waktu bersarang (\emph{Nested CV}: 4 lipatan luar $\times$ 3 lipatan dalam dengan jeda di kedua sisi blok validasi). Model garis dasar adalah regresi linier berregularisasi (\emph{Ridge}), dibandingkan terhadap model utama berupa jaringan saraf ringkas (\emph{MLP} satu lapis tersembunyi 32 neuron ReLU) per pasangan kampanye--target.
 
 \subsection{Arsitektur Firmware Rust Jalur B dan Kuantisasi}
-Implementasi papan target \texttt{ESP32-S3-N16R8} memilih \textbf{Jalur B (\texttt{std} di atas ESP-IDF v5.3.3)} \cite{rust_esp_book,espidf_ota,espidf_partitions} karena dukungan bawaan terhadap partisi ganda A/B (\texttt{firmware/partisi.csv}, \texttt{ota\_0} dan \texttt{ota\_1} masing-masing 4 MiB), mekanisme \emph{rollback} otomatis pada \emph{bootloader}, serta tumpukan Wi-Fi/TLS/MQTT \cite{mqtt_v5}. Kode dipecah menjadi modul terpisah: \texttt{akuisisi.rs}, \texttt{inferensi.rs} (tanpa ketergantungan jaringan), \texttt{model.rs} (hasil bangkitan \texttt{tools/ekspor\_bobot.py}), \texttt{telemetri.rs}, \texttt{ota.rs} (10 keadaan), \texttt{jaringan.rs}, dan \texttt{diagnostik.rs}.
+Implementasi papan target \texttt{ESP32-S3-N16R8} (512~KB SRAM internal, 16~MB Quad SPI Flash, 8~MB Octal SPI PSRAM \cite{esp32s3_datasheet,esp32s3_wroom1_datasheet}) memilih \textbf{Jalur B (\texttt{std} di atas ESP-IDF v5.3.3)} \cite{rust_esp_book,espidf_ota,espidf_partitions} karena dukungan bawaan terhadap partisi ganda A/B (\texttt{firmware/partisi.csv}, \texttt{ota\_0} dan \texttt{ota\_1} masing-masing 4 MiB), mekanisme \emph{rollback} otomatis pada \emph{bootloader}, serta tumpukan Wi-Fi/TLS/MQTT \cite{mqtt_v5}. Kode dipecah menjadi modul terpisah: \texttt{akuisisi.rs}, \texttt{inferensi.rs} (tanpa ketergantungan jaringan), \texttt{model.rs} (hasil bangkitan \texttt{tools/ekspor\_bobot.py}), \texttt{telemetri.rs}, \texttt{ota.rs} (10 keadaan), \texttt{jaringan.rs}, dan \texttt{diagnostik.rs}.
 
-Skrip \texttt{tools/ekspor\_bobot.py} mengkuantisasi keempat model MLP ke representasi \texttt{int8} simetris per neuron dengan total ukuran bobot \bobotAktualByte{}~B (di bawah anggaran \anggaranBobotByte{}~B) dan penyangga kerja \penyanggaKerjaByte{}~B.
+Berdasarkan kapasitas SRAM internal 512~KB pada \emph{datasheet} resmi \cite{esp32s3_datasheet}, anggaran rancangan inferensi ditetapkan sebesar maksimum \anggaranBobotByte{}~B untuk bobot, 16.384~B untuk penyangga kerja, dan batas latensi 10~ms. Skrip \texttt{tools/ekspor\_bobot.py} mengkuantisasi keempat model MLP ke representasi \texttt{int8} simetris per neuron dengan total ukuran bobot \bobotAktualByte{}~B dan penyangga kerja \penyanggaKerjaByte{}~B.
 
 \section{Hasil}
 \subsection{Kinerja Model Python (Nested CV dan Uji Akhir Beku)}
@@ -96,24 +96,33 @@ Kampanye & Target & Model & CV MAE ($\mu \pm \sigma$) & Uji MAE & Uji RMSE & Uji
 \label{gbr:sebarp3}
 \end{figure}
 
-\subsection{Dampak Kuantisasi (\texttt{f32} vs Simulasi \texttt{int8} vs Papan)}
-Tabel~\ref{tbl:kuantisasi} merangkum perbandingan model presisi penuh terhadap simulasi \texttt{int8} dari \texttt{hasil/dampak\_kuantisasi\_M4.json} (awalan SHA-256 \texttt{model.rs}: \texttt{\shaModelRsPendek}). Pengukuran langsung di papan fisik (\emph{Papan int8}) berstatus terbuka.
+\subsection{Dampak Kuantisasi (\texttt{f32} vs Simulasi \texttt{int8} vs Papan) dan Waktu Inferensi}
+Tabel~\ref{tbl:kuantisasi} merangkum perbandingan model presisi penuh terhadap simulasi \texttt{int8} dari \texttt{hasil/dampak\_kuantisasi\_M4.json} (awalan SHA-256 \texttt{model.rs}: \texttt{\shaModelRsPendek}; awalan SHA-256 biner firmware: \texttt{\shaFirmwarePendek}). Pengukuran papan (\texttt{hasil/uji\_acuan\_papan.csv}, \texttt{hasil/waktu\_inferensi.csv}) tercatat sebanyak \papanJumlahVektor{} vektor acuan dan \papanWaktuJumlah{} ulangan waktu inferensi (median \papanWaktuMedianUs{}~$\mu$s, p95 \papanWaktuPsembilanlimaUs{}~$\mu$s, maks \papanWaktuMaksUs{}~$\mu$s pada \papanCpuMhz{}~MHz, \emph{cache} panas: \texttt{\papanCachePanas}).
 
 \begin{table}[htbp]
 \centering
-\caption{Dampak kuantisasi pada blok uji akhir (\texttt{hasil/dampak\_kuantisasi\_M4.json}).}
+\caption{Dampak kuantisasi pada blok uji akhir (\texttt{hasil/dampak\_kuantisasi\_M4.json}, \texttt{hasil/uji\_acuan\_papan.csv}).}
 \label{tbl:kuantisasi}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
 Pasangan Target & Python \texttt{f32} MAE (ppm) & Simulasi \texttt{int8} MAE (ppm) & Papan \texttt{int8} \\
 \midrule
-\texttt{ethylene\_CO / co\_ppm} & \coMlpUjiMae{} & \qCoIntDelapanMae{} ($\Delta_{\max}=\qCoSelisihMaks{}$) & \emph{[BELUM]} \\
-\texttt{ethylene\_CO / ethylene\_ppm} & \ethCoMlpUjiMae{} & \qEthCoIntDelapanMae{} ($\Delta_{\max}=\qEthCoSelisihMaks{}$) & \emph{[BELUM]} \\
-\texttt{ethylene\_methane / methane\_ppm} & \chEmpatMlpUjiMae{} & \qChEmpatIntDelapanMae{} ($\Delta_{\max}=\qChEmpatSelisihMaks{}$) & \emph{[BELUM]} \\
-\texttt{ethylene\_methane / ethylene\_ppm} & \ethChEmpatMlpUjiMae{} & \qEthChEmpatIntDelapanMae{} ($\Delta_{\max}=\qEthChEmpatSelisihMaks{}$) & \emph{[BELUM]} \\
+\texttt{ethylene\_CO / co\_ppm} & \coMlpUjiMae{} & \qCoIntDelapanMae{} ($\Delta_{\max}=\qCoSelisihMaks{}$) & \papanCoSel{} \\
+\texttt{ethylene\_CO / ethylene\_ppm} & \ethCoMlpUjiMae{} & \qEthCoIntDelapanMae{} ($\Delta_{\max}=\qEthCoSelisihMaks{}$) & \papanEthCoSel{} \\
+\texttt{ethylene\_methane / methane\_ppm} & \chEmpatMlpUjiMae{} & \qChEmpatIntDelapanMae{} ($\Delta_{\max}=\qChEmpatSelisihMaks{}$) & \papanChEmpatSel{} \\
+\texttt{ethylene\_methane / ethylene\_ppm} & \ethChEmpatMlpUjiMae{} & \qEthChEmpatIntDelapanMae{} ($\Delta_{\max}=\qEthChEmpatSelisihMaks{}$) & \papanEthChEmpatSel{} \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\IfFileExists{gbr/latensi_cdf.pdf}{%
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\textwidth]{gbr/latensi_cdf.pdf}
+\caption[Distribusi kumulatif waktu inferensi ESP32-S3]{Distribusi kumulatif waktu inferensi pada ESP32-S3 (\papanWaktuJumlah{} pengulangan, \papanCpuMhz{}~MHz, \emph{cache} panas). Sumbu-x dipotong ke rentang terukur 490--503~$\mu$s untuk keterbacaan sebaran. Sumber data: \texttt{dat/latensi\_cdf.dat}; skrip: \texttt{gnuplot/latensi\_cdf.gp}.}
+\label{gbr:latensicdf}
+\end{figure}
+}{}
 
 \section{Pengujian dan Bukti}
 Status uji mengacu pada matriks Lampiran C dirangkum pada Tabel~\ref{tbl:matriks}.
@@ -134,7 +143,7 @@ Kode & Butir Uji & Berkas Bukti & Status \\
 \texttt{T-VAL-03} & Penskalaan hanya dari lipatan latih & \texttt{src/praproses.py --uji-unit} & LULUS \\
 \texttt{T-VAL-04} & Determinisme 2 jalan dengan \emph{seed} sama & \texttt{hasil/verifikasi\_ulang\_T-VAL-04.log} & LULUS \\
 \texttt{T-MOD-01..03} & Baseline vs utama, skor per lipatan, anggaran bobot & \texttt{hasil/skor\_per\_lipatan.csv}, \texttt{dampak\_kuantisasi\_M4.json} & LULUS \\
-\texttt{T-INF-01..03} & \jumlahVektorAcuan{} vektor acuan di papan \& 1000$\times$ waktu inferensi & \texttt{hasil/vektor\_acuan.csv} (papan: \emph{belum}) & BELUM \\
+\texttt{T-INF-01..03} & \jumlahVektorAcuan{} vektor acuan di papan \& 1000$\times$ waktu inferensi & \texttt{hasil/vektor\_acuan.csv}, \texttt{uji\_acuan\_papan.csv}, \texttt{waktu\_inferensi.csv} & \statusTInf{} \\
 \texttt{T-RPL-01}, \texttt{T-LIV-01} & Mode \texttt{replay} dan mode \texttt{live} pada papan & \texttt{hasil/replay\_hasil.csv}, \texttt{live\_rekaman.csv} & BELUM \\
 \texttt{T-MQTT-01..06} & Validasi skema 5C, rate limit, LWT, sesi 30 mnt & \texttt{kontrak/kontrak\_mqtt\_v1.0.md} (draf) & BELUM \\
 \texttt{T-OTA-01..07} & Tujuh skenario OTA (termasuk 2 \emph{rollback}) & \texttt{kontrak/kontrak\_ota\_v1.0.md} (draf) & BELUM \\
@@ -144,12 +153,11 @@ Kode & Butir Uji & Berkas Bukti & Status \\
 
 \section{Keterbatasan dan Butir Belum Selesai}
 \begin{enumerate}[leftmargin=*]
-  \item \textbf{Butir Belum Selesai}: Uji \emph{flash} dan eksekusi di papan fisik \texttt{ESP32-S3-N16R8} (M1/M4), penandatanganan kontrak bersama Kelas 5C (M2), sesi telemetri kontinu 30 menit (M5), uji 7 skenario OTA (M6), serta akuisisi sensor gas nyata mode \texttt{live} (M7).
+  \item \textbf{Butir Belum Selesai}: Penandatanganan kontrak dan penetapan akhir \texttt{tenant}/\texttt{device\_id} bersama Kelas 5C (M2), sesi telemetri kontinu 30 menit (M5), uji 7 skenario OTA (M6), serta akuisisi sensor gas nyata mode \texttt{live} (M7).
   \item \textbf{Daftar \texttt{[PERLU VERIFIKASI]}}:
   \begin{itemize}
-    \item Uji \emph{flash} fisik ke \texttt{ESP32-S3-N16R8} dan konfigurasi mode Octal PSRAM pada modul fisik yang dipegang (\emph{alasan: papan fisik belum terhubung pada tahap kompilasi}).
-    \item Keluaran papan \texttt{uji\_acuan\_papan.csv} dan \texttt{waktu\_inferensi.csv} (\emph{alasan: menunggu eksekusi serial di perangkat keras}).
-    \item Revisi resmi dan tanggal unduh lembar data papan di \texttt{README.md} (\emph{alasan: menunggu konfirmasi modul fisik yang diterima kelompok}).
+    \item Kapasitas Octal PSRAM 8~MB pada modul fisik (\emph{alasan: konfigurasi \texttt{sdkconfig.defaults} saat ini belum mengaktifkan driver SPIRAM karena SRAM internal 512~KB sudah mencukupi untuk bobot 12.704~B dan penyangga 448~B}).
+    \item Uji telemetri MQTT kontinu, 7 skenario OTA, dan akuisisi sensor fisik mode \texttt{live} (\emph{alasan: menunggu jadwal integrasi broker Kelas 5C dan ketersediaan modul sensor gas fisik}).
   \end{itemize}
 \end{enumerate}
 
@@ -158,7 +166,7 @@ Kami, seluruh anggota Kelompok 6 Kelas 5A, menyatakan dengan sesungguhnya bahwa:
 \begin{enumerate}[leftmargin=*]
   \item Pembagian kerja yang sebenarnya adalah: Moreno Rizkihakiki (\texttt{2042241088}) berfokus pada pengembangan \emph{firmware} \emph{embedded} Rust, akuisisi, inferensi tepi, MQTT, dan OTA; Muhammad Alif Al Ayyubi (\texttt{2042241070}) berfokus pada dokumentasi teknis (\LaTeX{} dan \texttt{gnuplot}), kurasi data, kerapian repositori, serta verifikasi pengujian.
   \item Seluruh angka kinerja pada laporan ini berasal dari pengujian yang tercatat, dengan berkas sumbernya tercantum eksplisit pada \texttt{README.md} dan setiap keterangan tabel/gambar.
-  \item Seluruh pekerjaan yang belum dijalankan (uji papan fisik, integrasi broker 5C, kampanye OTA, dan mode \texttt{live}) dilaporkan secara jujur sebagai butir terbuka pada Bagian 6 dan Tabel~\ref{tbl:matriks}.
+  \item Seluruh pekerjaan yang belum dijalankan (integrasi broker 5C, kampanye OTA, dan mode \texttt{live}) dilaporkan secara jujur sebagai butir terbuka pada Bagian 6 dan Tabel~\ref{tbl:matriks}.
   \item Seluruh pernyataan yang belum dapat diverifikasi ditandai eksplisit sebagai \texttt{[PERLU VERIFIKASI]} beserta alasannya.
   \item Arsip dan riwayat \emph{commit} repositori ini tidak memuat kata sandi, token, maupun kunci privat; tidak ada rahasia yang pernah ter-\emph{commit}.
 \end{enumerate}

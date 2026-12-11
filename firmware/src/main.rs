@@ -50,10 +50,12 @@ fn terbitkan_json<T: serde::Serialize>(
 }
 
 fn jalankan_uji_bench_lokal(ctx: &KonteksTelemetri, slot_aktif: &str) {
-    info!("=== MODE BENCH LOKAL M1 (tanpa kredensial Wi-Fi/MQTT di .env) ===");
+    // Tunggu enumerasi USB-Serial/JTAG setelah reset agar tangkapan serial awal tidak terpotong.
+    std::thread::sleep(Duration::from_secs(2));
+    info!("=== MODE BENCH LOKAL M1/M4 (tanpa kredensial Wi-Fi/MQTT di .env) ===");
     info!(
-        "Perangkat: tenant={}, device_id={}, fw={}, slot_aktif={}",
-        ctx.tenant, ctx.device_id, ctx.fw_version, slot_aktif
+        "Perangkat: tenant={}, device_id={}, fw={}, slot_aktif={}, model_sha256={}",
+        ctx.tenant, ctx.device_id, ctx.fw_version, slot_aktif, model::MODEL_SHA256
     );
     info!(
         "Ukuran bobot terkompilasi: {} byte (batas anggaran: {} byte)",

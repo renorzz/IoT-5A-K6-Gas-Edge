@@ -33,6 +33,21 @@ def main() -> None:
     lipatan_rows = list(csv.DictReader((hasil_dir / "skor_per_lipatan.csv").open(encoding="utf-8")))
     residu_rows = list(csv.DictReader((hasil_dir / "residu_P3.csv").open(encoding="utf-8")))
 
+    uji_papan_path = hasil_dir / "uji_acuan_papan.csv"
+    waktu_papan_path = hasil_dir / "waktu_inferensi.csv"
+    fw_sha_path = hasil_dir / "firmware_bin_M4.sha256"
+
+    uji_papan_rows = (
+        list(csv.DictReader(uji_papan_path.open(encoding="utf-8")))
+        if uji_papan_path.is_file()
+        else []
+    )
+    waktu_papan_rows = (
+        list(csv.DictReader(waktu_papan_path.open(encoding="utf-8")))
+        if waktu_papan_path.is_file()
+        else []
+    )
+
     # 1. Susun dok/dat/p3_lipatan_ringkas.dat (kolom numerik per lipatan 1..4)
     peta_lip: dict[int, dict[str, float]] = {k: {} for k in (1, 2, 3, 4)}
     for r in lipatan_rows:
@@ -168,6 +183,88 @@ def main() -> None:
         ("qEthChEmpatIntDelapanMae", fmt_id(q_eth_ch4["simulasi_int8"]["mae"])),
         ("qEthChEmpatSelisihMaks", fmt_id(q_eth_ch4["selisih_kuantisasi_maks_ppm"], 3)),
     ]
+
+    if uji_papan_rows:
+        d_co = [
+            abs(float(r["papan_gas1"]) - float(r["py_gas1"]))
+            for r in uji_papan_rows
+            if r["kampanye"] == "0"
+        ]
+        d_eth_co = [
+            abs(float(r["papan_eth"]) - float(r["py_eth"]))
+            for r in uji_papan_rows
+            if r["kampanye"] == "0"
+        ]
+        d_ch4 = [
+            abs(float(r["papan_gas1"]) - float(r["py_gas1"]))
+            for r in uji_papan_rows
+            if r["kampanye"] == "1"
+        ]
+        d_eth_ch4 = [
+            abs(float(r["papan_eth"]) - float(r["py_eth"]))
+            for r in uji_papan_rows
+            if r["kampanye"] == "1"
+        ]
+        d_semua = [float(r["selisih_maks_baris"]) for r in uji_papan_rows]
+        perintah.extend(
+            [
+                ("papanJumlahVektor", str(len(uji_papan_rows))),
+                ("papanSelisihMaks", fmt_id(max(d_semua), 4)),
+                ("papanSelisihRerata", fmt_id(sum(d_semua) / len(d_semua), 4)),
+                ("papanCoSel", f"$\\Delta_{{\\max}}={fmt_id(max(d_co), 4)}\\,\\text{{ppm}}$"),
+                ("papanEthCoSel", f"$\\Delta_{{\\max}}={fmt_id(max(d_eth_co), 4)}\\,\\text{{ppm}}$"),
+                ("papanChEmpatSel", f"$\\Delta_{{\\max}}={fmt_id(max(d_ch4), 4)}\\,\\text{{ppm}}$"),
+                ("papanEthChEmpatSel", f"$\\Delta_{{\\max}}={fmt_id(max(d_eth_ch4), 4)}\\,\\text{{ppm}}$"),
+                ("statusTInf", "LULUS"),
+            ]
+        )
+    else:
+        perintah.extend(
+            [
+                ("papanJumlahVektor", "0"),
+                ("papanSelisihMaks", "\\emph{[BELUM]}"),
+                ("papanSelisihRerata", "\\emph{[BELUM]}"),
+                ("papanCoSel", "\\emph{[BELUM]}"),
+                ("papanEthCoSel", "\\emph{[BELUM]}"),
+                ("papanChEmpatSel", "\\emph{[BELUM]}"),
+                ("papanEthChEmpatSel", "\\emph{[BELUM]}"),
+                ("statusTInf", "BELUM"),
+            ]
+        )
+
+    if waktu_papan_rows:
+        lat = sorted(float(r["latensi_us"]) for r in waktu_papan_rows)
+        n_lat = len(lat)
+        med = lat[n_lat // 2] if n_lat % 2 == 1 else 0.5 * (lat[n_lat // 2 - 1] + lat[n_lat // 2])
+        p95 = lat[min(int(0.95 * (n_lat - 1)), n_lat - 1)]
+        maks = lat[-1]
+        perintah.extend(
+            [
+                ("papanWaktuJumlah", str(n_lat)),
+                ("papanWaktuMedianUs", fmt_id(med, 1)),
+                ("papanWaktuPsembilanlimaUs", fmt_id(p95, 1)),
+                ("papanWaktuMaksUs", fmt_id(maks, 1)),
+                ("papanCpuMhz", str(waktu_papan_rows[0]["cpu_mhz"])),
+                ("papanCachePanas", str(waktu_papan_rows[0]["cache_panas"])),
+            ]
+        )
+    else:
+        perintah.extend(
+            [
+                ("papanWaktuJumlah", "0"),
+                ("papanWaktuMedianUs", "\\emph{[BELUM]}"),
+                ("papanWaktuPsembilanlimaUs", "\\emph{[BELUM]}"),
+                ("papanWaktuMaksUs", "\\emph{[BELUM]}"),
+                ("papanCpuMhz", "\\emph{[BELUM]}"),
+                ("papanCachePanas", "\\emph{[BELUM]}"),
+            ]
+        )
+
+    if fw_sha_path.is_file():
+        fw_sha = fw_sha_path.read_text(encoding="utf-8").strip().split()[0][:16]
+        perintah.append(("shaFirmwarePendek", fw_sha))
+    else:
+        perintah.append(("shaFirmwarePendek", "\\emph{[BELUM]}"))
 
     nilai_lines = [
         "% DIBANGKITKAN OTOMATIS OLEH tools/bangkit_nilai_laporan.py -- JANGAN DIEDIT MANUAL.",

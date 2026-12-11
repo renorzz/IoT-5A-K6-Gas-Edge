@@ -181,6 +181,9 @@ pub fn jalankan_uji_vektor_acuan(cetak_baris_csv: bool) -> RingkasanUjiAcuan {
                 d_baris,
                 h.latensi_us
             );
+            if v.id % 20 == 19 {
+                std::thread::sleep(std::time::Duration::from_millis(10));
+            }
         }
     }
 
@@ -205,7 +208,12 @@ pub fn ukur_waktu_inferensi(
     cetak_baris_csv: bool,
 ) -> StatistikWaktuInferensi {
     const N_ULANG: usize = 1000;
-    let mut sampel_us = [0_u64; N_ULANG];
+    let mut sampel_us = vec![0_u64; N_ULANG];
+
+    let dingin = jalankan_inferensi(core::hint::black_box(masukan), KampanyeD3::EthyleneCo);
+    if cetak_baris_csv {
+        info!("BENCH_COLD_CACHE_US:{}", dingin.latensi_us);
+    }
 
     for _ in 0..pemanasan {
         let _ = core::hint::black_box(jalankan_inferensi(
@@ -214,16 +222,19 @@ pub fn ukur_waktu_inferensi(
         ));
     }
 
-    if cetak_baris_csv {
-        info!("WAKTU_INF_CSV_HEADER:iterasi,latensi_us,cache_panas,cpu_mhz");
-    }
-
     let cache_panas = pemanasan > 0;
-    for (idx, slot) in sampel_us.iter_mut().enumerate() {
+    for slot in sampel_us.iter_mut() {
         let h = jalankan_inferensi(core::hint::black_box(masukan), KampanyeD3::EthyleneCo);
         *slot = h.latensi_us;
-        if cetak_baris_csv {
-            info!("WAKTU_INF_CSV:{},{},{},{}", idx, h.latensi_us, cache_panas, cpu_mhz);
+    }
+
+    if cetak_baris_csv {
+        info!("WAKTU_INF_CSV_HEADER:iterasi,latensi_us,cache_panas,cpu_mhz");
+        for (idx, &us) in sampel_us.iter().enumerate() {
+            info!("WAKTU_INF_CSV:{},{},{},{}", idx, us, cache_panas, cpu_mhz);
+            if idx % 25 == 24 {
+                std::thread::sleep(std::time::Duration::from_millis(10));
+            }
         }
     }
 

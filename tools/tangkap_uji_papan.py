@@ -22,6 +22,7 @@ import numpy as np
 ROOT_WS = Path(__file__).resolve().parent.parent
 AMBANG_SELISIH_PPM = 0.05
 
+RE_ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 RE_ACUAN = re.compile(r"UJI_ACUAN_CSV:([^\r\n]+)")
 RE_WAKTU = re.compile(r"WAKTU_INF_CSV:([^\r\n]+)")
 
@@ -32,17 +33,18 @@ def urai_baris_log(baris_iter: Iterable[str]) -> tuple[list[list[str]], list[lis
     baris_waktu: list[list[str]] = []
 
     for raw in baris_iter:
-        m_a = RE_ACUAN.search(raw)
+        bersih = RE_ANSI.sub("", raw)
+        m_a = RE_ACUAN.search(bersih)
         if m_a:
             kol = [k.strip() for k in m_a.group(1).split(",")]
             if len(kol) == 8:
                 baris_acuan.append(kol)
-        m_w = RE_WAKTU.search(raw)
+        m_w = RE_WAKTU.search(bersih)
         if m_w:
             kol = [k.strip() for k in m_w.group(1).split(",")]
             if len(kol) == 4:
                 baris_waktu.append(kol)
-        if "BENCH_M4_SELESAI" in raw:
+        if "BENCH_M4_SELESAI" in bersih:
             break
 
     return baris_acuan, baris_waktu
@@ -128,14 +130,16 @@ def jalankan_uji_unit() -> None:
     ]
     for i in range(105):
         sintetis_log.append(
-            f"I (1205) iot5_edge_5a: UJI_ACUAN_CSV:{i},0,10.000000,10.000100,2.000000,2.000050,0.000100,410"
+            f"\x1b[32mI (1205) iot5_edge_5a: UJI_ACUAN_CSV:{i},0,10.000000,10.000100,2.000000,2.000050,0.000100,410\x1b[0m"
         )
     sintetis_log.append("I (1300) iot5_edge_5a: WAKTU_INF_CSV_HEADER:iterasi,latensi_us,cache_panas,cpu_mhz")
     for i in range(1000):
-        sintetis_log.append(f"I (1305) iot5_edge_5a: WAKTU_INF_CSV:{i},{400 + (i % 25)},true,240")
+        sintetis_log.append(f"\x1b[32mI (1305) iot5_edge_5a: WAKTU_INF_CSV:{i},{400 + (i % 25)},true,240\x1b[0m")
     sintetis_log.append("I (1400) iot5_edge_5a: BENCH_M4_SELESAI")
 
     acuan, waktu = urai_baris_log(sintetis_log)
+    assert acuan[0][7] == "410"
+    assert waktu[0][3] == "240"
     with tempfile.TemporaryDirectory() as tmp:
         tmp_path = Path(tmp)
         ringkas = simpan_keluaran_m4(acuan, waktu, tmp_path / "hasil", tmp_path / "dat")

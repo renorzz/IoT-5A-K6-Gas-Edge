@@ -17,8 +17,9 @@ use crate::diagnostik::PenghitungDiagnostik;
 use crate::inferensi::KampanyeD3;
 use crate::ota::{ManifesOta, OtaAlasan, OtaState, PengelolaOta, PotonganOta};
 use crate::telemetri::{
-    bangun_topik, susun_muatan_health, susun_muatan_inferensi, susun_muatan_raw,
-    susun_muatan_state_online, KategoriTopik, KonteksTelemetri, PembatasLaju,
+    bangun_topik, susun_muatan_alarm, susun_muatan_health, susun_muatan_inferensi,
+    susun_muatan_raw, susun_muatan_state_online, KategoriTopik, KonteksTelemetri,
+    PembatasAlarm, PembatasLaju,
 };
 use esp_idf_svc::eventloop::EspSystemEventLoop;
 use esp_idf_svc::hal::peripherals::Peripherals;
@@ -27,7 +28,7 @@ use esp_idf_svc::nvs::EspDefaultNvsPartition;
 use esp_idf_svc::ota::EspOta;
 use log::{error, info, warn};
 use std::sync::{mpsc, Arc};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 fn terbitkan_json<T: serde::Serialize>(
     client: &mut EspMqttClient<'_>,
@@ -108,6 +109,7 @@ fn jalankan_uji_bench_lokal(ctx: &KonteksTelemetri, slot_aktif: &str) {
 enum PesanMasukOta {
     Terhubung,
     Terputus,
+    Published,
     Offer(Vec<u8>),
     Chunk(Vec<u8>),
 }
@@ -127,6 +129,9 @@ fn jalankan_loop_rx_mqtt(
             EventPayload::Disconnected => {
                 diag.catat_reconnect();
                 let _ = tx.send(PesanMasukOta::Terputus);
+            }
+            EventPayload::Published(_) => {
+                let _ = tx.send(PesanMasukOta::Published);
             }
             EventPayload::Received { topic: Some(t), data, .. } => {
                 if t == offer_topic {
@@ -164,12 +169,22 @@ fn main() -> anyhow::Result<()> {
 
     let ctx = KonteksTelemetri::new(jaringan::TENANT_DEFAULT, jaringan::DEVICE_ID_DEFAULT);
     let diag = Arc::new(PenghitungDiagnostik::new());
-    let mode_awal = ModeOperasi::Replay;
+    let mode_awal = if jaringan::MODE_DEFAULT.eq_ignore_ascii_case("live") {
+        ModeOperasi::Live
+    } else {
+        ModeOperasi::Replay
+    };
+
+    // Simulasi T-OTA-05 (-failtest): kegagalan boot sebelum konfirmasi OTA memicu rollback bootloader.
+    if pending_verify && cfg!(feature = "failtest") {
+        error!("Simulasi T-OTA-05 (-failtest): memicu panic pra-konfirmasi agar bootloader rollback.");
+        panic!("Simulasi T-OTA-05 boot gagal (-failtest)");
+    }
 
     // Langkah 1 & 2 uji mandiri OTA sebelum menyalakan jaringan bila boot dari slot baru.
     if pending_verify {
         info!("Slot aktif ({slot_aktif}) berstatus Unverified -> memulai SELF_TEST OTA.");
-        if !ota::jalankan_self_test_lokal() {
+        if cfg!(feature = "fail_selftest") || !ota::jalankan_self_test_lokal() {
             error!("SELF_TEST lokal gagal! Memicu rollback ke slot sebelumnya.");
             return Err(ota_hal.mark_running_slot_invalid_and_reboot().into());
         }
@@ -192,6 +207,7 @@ fn main() -> anyhow::Result<()> {
     let topik_inf = bangun_topik(&ctx.tenant, &ctx.device_id, KategoriTopik::Telemetry, "inference");
     let topik_raw = bangun_topik(&ctx.tenant, &ctx.device_id, KategoriTopik::Telemetry, "raw");
     let topik_health = bangun_topik(&ctx.tenant, &ctx.device_id, KategoriTopik::Telemetry, "health");
+    let topik_alarm = bangun_topik(&ctx.tenant, &ctx.device_id, KategoriTopik::Event, "alarm");
     let topik_ota_offer = bangun_topik(&ctx.tenant, &ctx.device_id, KategoriTopik::Ota, "offer");
     let topik_ota_chunk = bangun_topik(&ctx.tenant, &ctx.device_id, KategoriTopik::Ota, "chunk");
     let topik_ota_status = bangun_topik(&ctx.tenant, &ctx.device_id, KategoriTopik::Ota, "status");
@@ -217,16 +233,49 @@ fn main() -> anyhow::Result<()> {
                 );
             })?;
 
-        // Tunggu singkat hingga sesi MQTT siap sebelum subscribe & publish awal.
-        std::thread::sleep(Duration::from_secs(1));
+        // Tunggu EventPayload::Connected dari broker (maks 60 detik untuk timeout_self_test_s).
+        const TIMEOUT_SELF_TEST_S: u64 = 60;
+        let mulai_self_test = Instant::now();
+        let mut mqtt_terhubung = false;
+        let mut tertunda_offer: Vec<Vec<u8>> = Vec::new();
+        let mut tertunda_chunk: Vec<Vec<u8>> = Vec::new();
+
+        let batas_awal = if pending_verify {
+            Duration::from_secs(TIMEOUT_SELF_TEST_S)
+        } else {
+            Duration::from_secs(5)
+        };
+        while !mqtt_terhubung && mulai_self_test.elapsed() < batas_awal {
+            match rx_ota.recv_timeout(Duration::from_millis(250)) {
+                Ok(PesanMasukOta::Terhubung) => mqtt_terhubung = true,
+                Ok(PesanMasukOta::Offer(raw)) => tertunda_offer.push(raw),
+                Ok(PesanMasukOta::Chunk(raw)) => tertunda_chunk.push(raw),
+                _ => {}
+            }
+        }
+
         let _ = mqtt_client.subscribe(&topik_ota_offer, QoS::AtLeastOnce);
         let _ = mqtt_client.subscribe(&topik_ota_chunk, QoS::AtLeastOnce);
 
         // Terbitkan status online retained (Bagian 9.4 & Listing A.3).
         let online_msg = susun_muatan_state_online(&ctx, mode_awal, "online", "boot", &slot_aktif);
-        let terbit_awal_ok = terbitkan_json(&mut mqtt_client, &topik_state, QoS::AtLeastOnce, true, &online_msg, &diag);
+        let mut terbit_awal_ok = mqtt_terhubung
+            && terbitkan_json(&mut mqtt_client, &topik_state, QoS::AtLeastOnce, true, &online_msg, &diag);
 
-        // Langkah 3 uji mandiri OTA pasca-boot (Lampiran B.4): konfirmasi bila terbit berhasil.
+        if terbit_awal_ok && pending_verify {
+            let mut puback_ok = false;
+            while !puback_ok && mulai_self_test.elapsed() < Duration::from_secs(TIMEOUT_SELF_TEST_S) {
+                match rx_ota.recv_timeout(Duration::from_millis(250)) {
+                    Ok(PesanMasukOta::Published) => puback_ok = true,
+                    Ok(PesanMasukOta::Offer(raw)) => tertunda_offer.push(raw),
+                    Ok(PesanMasukOta::Chunk(raw)) => tertunda_chunk.push(raw),
+                    _ => {}
+                }
+            }
+            terbit_awal_ok = puback_ok;
+        }
+
+        // Langkah 3 uji mandiri OTA pasca-boot (Lampiran B.4): konfirmasi bila terbit + PUBACK berhasil.
         if pending_verify {
             if terbit_awal_ok {
                 pengelola_ota.state = OtaState::SELF_TEST;
@@ -244,9 +293,14 @@ fn main() -> anyhow::Result<()> {
                 let st_idle = pengelola_ota.susun_status(&ctx, Some(OtaAlasan::KampanyeSelesai));
                 let _ = terbitkan_json(&mut mqtt_client, &topik_ota_status, QoS::AtLeastOnce, false, &st_idle, &diag);
             } else {
+                let alasan_rb = if mulai_self_test.elapsed() >= Duration::from_secs(TIMEOUT_SELF_TEST_S) {
+                    OtaAlasan::SelfTestTimeout
+                } else {
+                    OtaAlasan::SelfTestGagal
+                };
                 pengelola_ota.state_sebelumnya = OtaState::SELF_TEST;
                 pengelola_ota.state = OtaState::ROLLED_BACK;
-                let st_rb = pengelola_ota.susun_status(&ctx, Some(OtaAlasan::SelfTestGagal));
+                let st_rb = pengelola_ota.susun_status(&ctx, Some(alasan_rb));
                 let _ = terbitkan_json(&mut mqtt_client, &topik_ota_status, QoS::AtLeastOnce, false, &st_rb, &diag);
                 std::thread::sleep(Duration::from_millis(500));
                 return Err(ota_hal.mark_running_slot_invalid_and_reboot().into());
@@ -259,8 +313,28 @@ fn main() -> anyhow::Result<()> {
         let mut limit_raw = PembatasLaju::per_detik(10);
         let mut limit_inf = PembatasLaju::per_detik(1);
         let mut limit_health = PembatasLaju::per_interval(Duration::from_secs(60));
+        let mut limit_alarm = PembatasAlarm::default();
         let kanal_str: Vec<String> = akuisisi::KANAL_SENSOR.iter().map(|s| (*s).to_string()).collect();
         let mut indeks_replay = 0_usize;
+
+        for raw in tertunda_offer {
+            if let Ok(manifes) = serde_json::from_slice::<ManifesOta>(&raw) {
+                for st in pengelola_ota.tangani_offer(&ctx, manifes) {
+                    terbitkan_json(&mut mqtt_client, &topik_ota_status, QoS::AtLeastOnce, false, &st, &diag);
+                }
+            }
+        }
+        for raw in tertunda_chunk {
+            if let Ok(potongan) = serde_json::from_slice::<PotonganOta>(&raw) {
+                let (ack_opt, status_list, _) = pengelola_ota.tangani_chunk(&ctx, potongan);
+                if let Some(ack) = ack_opt {
+                    terbitkan_json(&mut mqtt_client, &topik_ota_ack, QoS::AtLeastOnce, false, &ack, &diag);
+                }
+                for st in status_list {
+                    terbitkan_json(&mut mqtt_client, &topik_ota_status, QoS::AtLeastOnce, false, &st, &diag);
+                }
+            }
+        }
 
         loop {
             while let Ok(pesan) = rx_ota.try_recv() {
@@ -274,9 +348,23 @@ fn main() -> anyhow::Result<()> {
                     PesanMasukOta::Terputus => {
                         warn!("Sambungan MQTT terputus; klien menunggu reconnect otomatis.");
                     }
+                    PesanMasukOta::Published => {}
                     PesanMasukOta::Offer(raw) => match serde_json::from_slice::<ManifesOta>(&raw) {
                         Ok(manifes) => {
                             for st in pengelola_ota.tangani_offer(&ctx, manifes) {
+                                if st.state == OtaState::FAILED && limit_alarm.boleh_terbit("ota_gagal") {
+                                    let alasan_str = st.alasan.as_deref().unwrap_or("gagal");
+                                    let al = susun_muatan_alarm(
+                                        &ctx,
+                                        mode_awal,
+                                        "ota_gagal",
+                                        "peringatan",
+                                        0.0,
+                                        0.0,
+                                        &format!("OTA gagal pada tahap OFFERED: {alasan_str}"),
+                                    );
+                                    terbitkan_json(&mut mqtt_client, &topik_alarm, QoS::AtLeastOnce, false, &al, &diag);
+                                }
                                 terbitkan_json(&mut mqtt_client, &topik_ota_status, QoS::AtLeastOnce, false, &st, &diag);
                             }
                         }
@@ -290,6 +378,19 @@ fn main() -> anyhow::Result<()> {
                                 terbitkan_json(&mut mqtt_client, &topik_ota_ack, QoS::AtLeastOnce, false, &ack, &diag);
                             }
                             for st in status_list {
+                                if st.state == OtaState::FAILED && limit_alarm.boleh_terbit("ota_gagal") {
+                                    let alasan_str = st.alasan.as_deref().unwrap_or("gagal");
+                                    let al = susun_muatan_alarm(
+                                        &ctx,
+                                        mode_awal,
+                                        "ota_gagal",
+                                        "peringatan",
+                                        0.0,
+                                        0.0,
+                                        &format!("OTA gagal saat proses chunk/verifikasi: {alasan_str}"),
+                                    );
+                                    terbitkan_json(&mut mqtt_client, &topik_alarm, QoS::AtLeastOnce, false, &al, &diag);
+                                }
                                 terbitkan_json(&mut mqtt_client, &topik_ota_status, QoS::AtLeastOnce, false, &st, &diag);
                             }
                             if siap_reboot {
@@ -304,11 +405,42 @@ fn main() -> anyhow::Result<()> {
             }
 
             for st in pengelola_ota.periksa_timeout_unduh(&ctx) {
+                if st.state == OtaState::FAILED && limit_alarm.boleh_terbit("ota_gagal") {
+                    let al = susun_muatan_alarm(
+                        &ctx,
+                        mode_awal,
+                        "ota_gagal",
+                        "peringatan",
+                        0.0,
+                        0.0,
+                        "OTA timeout unduh potongan.",
+                    );
+                    terbitkan_json(&mut mqtt_client, &topik_alarm, QoS::AtLeastOnce, false, &al, &diag);
+                }
                 terbitkan_json(&mut mqtt_client, &topik_ota_status, QoS::AtLeastOnce, false, &st, &diag);
             }
 
-            let sampel = akuisisi::baca_cuplikan_replay(indeks_replay);
-            indeks_replay = indeks_replay.wrapping_add(1);
+            let sampel = match mode_awal {
+                ModeOperasi::Replay => {
+                    let s = akuisisi::baca_cuplikan_replay(indeks_replay);
+                    indeks_replay = indeks_replay.wrapping_add(1);
+                    s
+                }
+                ModeOperasi::Live => akuisisi::baca_sensor_live_kerangka(),
+            };
+
+            if !sampel.valid_rentang && limit_alarm.boleh_terbit("sensor_di_luar_rentang") {
+                let al = susun_muatan_alarm(
+                    &ctx,
+                    sampel.mode,
+                    "sensor_di_luar_rentang",
+                    "peringatan",
+                    0.0,
+                    32767.0,
+                    "Pembacaan ADC di luar rentang wajar.",
+                );
+                terbitkan_json(&mut mqtt_client, &topik_alarm, QoS::AtLeastOnce, false, &al, &diag);
+            }
 
             if limit_raw.boleh_terbit() {
                 let raw_msg = susun_muatan_raw(
@@ -328,12 +460,34 @@ fn main() -> anyhow::Result<()> {
                     KampanyeD3::EthyleneMethane
                 };
                 let hasil = inferensi::jalankan_inferensi(&sampel.vektor_fitur, kamp);
+                if (hasil.nilai_ppm[0] > 300.0 || hasil.nilai_ppm[1] > 300.0 || hasil.nilai_ppm[2] > 30.0)
+                    && limit_alarm.boleh_terbit("konsentrasi_tinggi")
+                {
+                    let (pemicu, ambang) = if hasil.nilai_ppm[2] > 30.0 {
+                        (hasil.nilai_ppm[2], 30.0)
+                    } else if hasil.nilai_ppm[0] > 300.0 {
+                        (hasil.nilai_ppm[0], 300.0)
+                    } else {
+                        (hasil.nilai_ppm[1], 300.0)
+                    };
+                    let al = susun_muatan_alarm(
+                        &ctx,
+                        sampel.mode,
+                        "konsentrasi_tinggi",
+                        "peringatan",
+                        pemicu,
+                        ambang,
+                        "Prediksi konsentrasi gas melampaui ambang peringatan.",
+                    );
+                    terbitkan_json(&mut mqtt_client, &topik_alarm, QoS::AtLeastOnce, false, &al, &diag);
+                }
                 let inf_msg = susun_muatan_inferensi(&ctx, sampel.mode, &hasil, sampel.sumber_cuplikan);
                 terbitkan_json(&mut mqtt_client, &topik_inf, QoS::AtLeastOnce, false, &inf_msg, &diag);
             }
 
             if limit_health.boleh_terbit() {
-                let snap = diag.snapshot(0, &slot_aktif);
+                let rssi = jaringan::baca_rssi_dbm();
+                let snap = diag.snapshot(rssi, &slot_aktif);
                 let h_msg = susun_muatan_health(&ctx, mode_awal, &snap);
                 terbitkan_json(&mut mqtt_client, &topik_health, QoS::AtLeastOnce, false, &h_msg, &diag);
             }

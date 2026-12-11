@@ -80,6 +80,25 @@ impl PembatasLaju {
     }
 }
 
+/// Pembatas laju khusus `event/alarm` (jeda minimum 10 detik per `jenis`, Tabel A.2).
+#[derive(Debug, Default)]
+pub struct PembatasAlarm {
+    terakhir_per_jenis: BTreeMap<&'static str, Instant>,
+}
+
+impl PembatasAlarm {
+    pub fn boleh_terbit(&mut self, jenis: &'static str) -> bool {
+        let sekarang = Instant::now();
+        match self.terakhir_per_jenis.get(jenis) {
+            Some(&lalu) if sekarang.duration_since(lalu) < Duration::from_secs(10) => false,
+            _ => {
+                self.terakhir_per_jenis.insert(jenis, sekarang);
+                true
+            }
+        }
+    }
+}
+
 /// Konteks identitas perangkat dan penghitung monoton `msg_id`.
 #[derive(Debug)]
 pub struct KonteksTelemetri {
@@ -190,7 +209,6 @@ pub struct MuatanHealth {
 
 /// Muatan `event/alarm` (Lampiran A.3.4).
 #[derive(Debug, Serialize)]
-#[allow(dead_code)]
 pub struct MuatanAlarm {
     #[serde(flatten)]
     pub header: HeaderMuatan,
@@ -284,6 +302,25 @@ pub fn susun_muatan_state_online(
         status: status.to_string(),
         alasan: alasan.to_string(),
         slot_aktif: slot_aktif.to_string(),
+    }
+}
+
+pub fn susun_muatan_alarm(
+    ctx: &KonteksTelemetri,
+    mode: ModeOperasi,
+    jenis: &str,
+    tingkat: &str,
+    nilai_pemicu: f32,
+    ambang: f32,
+    pesan: &str,
+) -> MuatanAlarm {
+    MuatanAlarm {
+        header: ctx.header_wajib(mode, false, Some("alarm")),
+        jenis: jenis.to_string(),
+        tingkat: tingkat.to_string(),
+        nilai_pemicu,
+        ambang,
+        pesan: pesan.to_string(),
     }
 }
 

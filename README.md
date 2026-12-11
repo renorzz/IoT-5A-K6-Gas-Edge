@@ -11,7 +11,7 @@
 
 ## 2. Perintah Kompilasi Laporan (Tunggal)
 ```bash
-/Users/moreno/miniconda3/envs/datamining/bin/python tools/bangkit_nilai_laporan.py && cd dok && gnuplot gnuplot/lipatan_mae_P3.gp && gnuplot gnuplot/sebar_prediksi_P3.gp && gnuplot gnuplot/latensi_cdf.gp && pdflatex -interaction=nonstopmode -no-shell-escape laporan.tex && bibtex laporan && pdflatex -interaction=nonstopmode -no-shell-escape laporan.tex && pdflatex -interaction=nonstopmode -no-shell-escape laporan.tex
+/Users/moreno/miniconda3/envs/datamining/bin/python tools/bangkit_nilai_laporan.py && cd dok && gnuplot gnuplot/lipatan_mae_P3.gp && gnuplot gnuplot/sebar_prediksi_P3.gp && gnuplot gnuplot/residu_P3.gp && gnuplot gnuplot/latensi_cdf.gp && pdflatex -interaction=nonstopmode -no-shell-escape laporan.tex && bibtex laporan && pdflatex -interaction=nonstopmode -no-shell-escape laporan.tex && pdflatex -interaction=nonstopmode -no-shell-escape laporan.tex
 ```
 
 ## 3. Daftar Versi Alat & Pustaka
@@ -33,14 +33,14 @@
 | 120 vektor acuan & hasil papan (`T-INF-01`, `T-INF-02`) | `hasil/vektor_acuan.csv`, `hasil/uji_acuan_papan.csv`, `firmware/src/vektor_acuan.rs` |
 | 1000$\times$ waktu inferensi papan (`T-INF-03`) & Gambar 3 CDF | `hasil/waktu_inferensi.csv`, `hasil/serial_M4.log`, `dok/dat/latensi_cdf.dat`, `dok/gnuplot/latensi_cdf.gp` |
 | Bukti determinisme 2 jalan (`T-VAL-04`) | `hasil/verifikasi_ulang_T-VAL-04.log` |
-| Gambar 1 MAE per lipatan & Gambar 2 sebar prediksi | `dok/dat/p3_lipatan_ringkas.dat`, `dok/dat/p3_sebar_*.dat`, `dok/gnuplot/*.gp`, `dok/nilai.tex` |
+| Gambar 1 MAE per lipatan, Gambar 2 sebar, & Gambar 3 residu P3 | `dok/dat/p3_lipatan_ringkas.dat`, `dok/dat/p3_sebar_*.dat`, `dok/gnuplot/*.gp`, `dok/nilai.tex` |
 
 ## 5. Daftar Butir yang Belum Selesai (Status Terbuka)
 - **M1**: **Selesai secara teknis di papan fisik** (dataset terverifikasi `checksums.sha256`, `kartu_data_D3.md` lengkap, firmware Jalur B berhasil di-*flash* ke `ESP32-S3` v0.2 dengan `partisi.csv` A/B 16 MB; konfirmasi akhir `tenant`/`device_id` disahkan bersama 5C pada M2).
 - **M2**: Draf `kontrak/kontrak_mqtt_v1.0.md`, `kontrak/kontrak_ota_v1.0.md`, dan `tools/penerbit_tiruan.py` sudah siap; menunggu pemeriksaan silang, pengesahan tanda tangan dengan pasangan Kelas 5C, dan penerimaan broker uji 5C.
 - **M3**: **Selesai penuh** (termasuk pembuktian 2 kali jalan `T-VAL-04` dengan SHA-256 identik `41af1d93...`).
 - **M4**: **Selesai penuh** (`model.rs` 12.704 B, `120` vektor acuan lulus `selisih_maks=0.000173 ppm <= 0.05 ppm`, `1000` uji waktu inferensi di papan pada `160 MHz` *cache* panas: `median=492 us`, `p95=493 us`, `maks=501 us`, CDF dirender ke `dok/gbr/latensi_cdf.pdf`).
-- **M5–M8**: Telemetri MQTT kontinu, OTA 10-state, mode `replay`/`live`, dan integrasi akhir.
+- **M5–M8**: Perangkat lunak sisi tepi telah disiapkan (RSSI aktual, pembatasan laju `event/alarm`, verifikasi `SELF_TEST` broker, *feature* `--features failtest` / `fail_selftest`, penangkap `T-RPL-01` di `tools/tangkap_uji_papan.py`, penguji `T-OTA-01..07` di `tools/uji_ota.py`, templat `firmware/.env.contoh`, `kontrak/berita_acara_integrasi_I1_I6.md`, dan `dok/catatan_kalibrasi.md`); menunggu sesi broker Kelas 5C dan perakitan sensor fisik M7.
 
 ### Perintah Uji Papan Fisik M1/M4 (Sudah Dijalankan pada `/dev/cu.usbmodem5AE60597251`)
 ```bash

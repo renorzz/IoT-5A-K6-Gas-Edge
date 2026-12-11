@@ -46,6 +46,10 @@ pub const DEVICE_ID_DEFAULT: &str = match option_env!("IOT5_DEVICE_ID") {
     Some(v) if !v.is_empty() => v,
     _ => "g06-b01",
 };
+pub const MODE_DEFAULT: &str = match option_env!("IOT5_MODE") {
+    Some(v) if !v.is_empty() => v,
+    _ => "replay",
+};
 
 /// Mengembalikan `true` jika konfigurasi Wi-Fi dan broker MQTT tersedia (bukan mode bench offline M1).
 pub fn jaringan_dikonfigurasi() -> bool {
@@ -132,4 +136,15 @@ pub fn buat_klien_mqtt(
     };
 
     EspMqttClient::new(MQTT_BROKER_URL, &config)
+}
+
+/// Membaca kekuatan sinyal Wi-Fi (RSSI dBm) saat ini untuk `telemetry/health`.
+pub fn baca_rssi_dbm() -> i32 {
+    let mut ap_info = esp_idf_svc::sys::wifi_ap_record_t::default();
+    let err = unsafe { esp_idf_svc::sys::esp_wifi_sta_get_ap_info(&mut ap_info) };
+    if err == esp_idf_svc::sys::ESP_OK {
+        ap_info.rssi as i32
+    } else {
+        0
+    }
 }

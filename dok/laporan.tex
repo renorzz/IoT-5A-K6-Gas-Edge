@@ -59,7 +59,7 @@ Berdasarkan kapasitas SRAM internal 512~KB pada \emph{datasheet} resmi \cite{esp
 
 \section{Hasil}
 \subsection{Kinerja Model Python (Nested CV dan Uji Akhir Beku)}
-Perbandingan garis dasar \emph{Ridge} dan model utama \emph{MLP} tersaji pada Tabel~\ref{tbl:metrikp3} serta Gambar~\ref{gbr:lipatanmae} dan Gambar~\ref{gbr:sebarp3} yang dibangkitkan dengan \texttt{gnuplot} \cite{gnuplot_doc}.
+Perbandingan garis dasar \emph{Ridge} dan model utama \emph{MLP} tersaji pada Tabel~\ref{tbl:metrikp3} serta Gambar~\ref{gbr:lipatanmae}, Gambar~\ref{gbr:sebarp3}, dan Gambar~\ref{gbr:residup3} yang dibangkitkan dengan \texttt{gnuplot} \cite{gnuplot_doc}.
 
 \begin{table}[htbp]
 \centering
@@ -94,6 +94,13 @@ Kampanye & Target & Model & CV MAE ($\mu \pm \sigma$) & Uji MAE & Uji RMSE & Uji
 \includegraphics[width=0.92\textwidth]{gbr/sebar_prediksi_P3.pdf}
 \caption[Diagram sebar prediksi terhadap acuan P3/D3]{Diagram sebar prediksi model utama MLP terhadap nilai acuan pada blok uji akhir beku untuk CO dan Metana. Sumber data: \texttt{dat/p3\_sebar\_co.dat}, \texttt{dat/p3\_sebar\_ch4.dat}; skrip: \texttt{gnuplot/sebar\_prediksi\_P3.gp}.}
 \label{gbr:sebarp3}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{gbr/residu_P3.pdf}
+\caption[Sebaran residu prediksi P3/D3]{Sebaran residu ($\hat{y} - y$) model utama MLP terhadap nilai acuan pada blok uji akhir beku untuk CO dan Metana. Sumber data: \texttt{dat/p3\_sebar\_co.dat}, \texttt{dat/p3\_sebar\_ch4.dat}; skrip: \texttt{gnuplot/residu\_P3.gp}.}
+\label{gbr:residup3}
 \end{figure}
 
 \subsection{Dampak Kuantisasi (\texttt{f32} vs Simulasi \texttt{int8} vs Papan) dan Waktu Inferensi}

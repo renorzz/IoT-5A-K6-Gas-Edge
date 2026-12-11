@@ -25,6 +25,11 @@ AMBANG_SELISIH_PPM = 0.05
 RE_ANSI = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 RE_ACUAN = re.compile(r"UJI_ACUAN_CSV:([^\r\n]+)")
 RE_WAKTU = re.compile(r"WAKTU_INF_CSV:([^\r\n]+)")
+RE_REPLAY = re.compile(
+    r"\[replay #(\d+)\]\s+sumber=Some\(\"([^\"]+)\"\),\s+"
+    r"co=([0-9eE.+-]+)\s+ppm,\s+ch4=([0-9eE.+-]+)\s+ppm,\s+"
+    r"c2h4=([0-9eE.+-]+)\s+ppm,\s+latensi=(\d+)\s+us"
+)
 
 
 def urai_baris_log(baris_iter: Iterable[str]) -> tuple[list[list[str]], list[list[str]]]:
@@ -48,6 +53,32 @@ def urai_baris_log(baris_iter: Iterable[str]) -> tuple[list[list[str]], list[lis
             break
 
     return baris_acuan, baris_waktu
+
+
+def urai_baris_replay(baris_iter: Iterable[str], batas_baris: int = 120) -> list[list[str]]:
+    """Mengurai baris log `[replay #...]` untuk T-RPL-01 menjadi baris CSV."""
+    baris_replay: list[list[str]] = []
+    for raw in baris_iter:
+        bersih = RE_ANSI.sub("", raw)
+        m = RE_REPLAY.search(bersih)
+        if m:
+            baris_replay.append(
+                [m.group(1), m.group(2), m.group(3), m.group(4), m.group(5), m.group(6)]
+            )
+            if len(baris_replay) >= batas_baris:
+                break
+    return baris_replay
+
+
+def simpan_keluaran_replay(baris_replay: list[list[str]], hasil_dir: Path) -> dict[str, int]:
+    """Menulis hasil/replay_hasil.csv untuk bukti T-RPL-01."""
+    hasil_dir.mkdir(parents=True, exist_ok=True)
+    path_replay = hasil_dir / "replay_hasil.csv"
+    with path_replay.open("w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["indeks", "sumber_cuplikan", "co_ppm", "methane_ppm", "ethylene_ppm", "latensi_us"])
+        w.writerows(baris_replay)
+    return {"jumlah_replay": len(baris_replay)}
 
 
 def simpan_keluaran_m4(
@@ -149,7 +180,17 @@ def jalankan_uji_unit() -> None:
         assert (tmp_path / "hasil" / "waktu_inferensi.csv").is_file()
         assert (tmp_path / "dat" / "latensi_cdf.dat").is_file()
 
-    print("UJI UNIT PARSER M4 LULUS (105 vektor acuan, 1000 sampel waktu, CDF terverifikasi).")
+        log_replay = [
+            'I (2000) iot5_edge_5a: [replay #0] sumber=Some("D3:vektor_acuan:id000:kamp0"), co=12.345 ppm, ch4=0.000 ppm, c2h4=1.234 ppm, latensi=492 us',
+            'I (7000) iot5_edge_5a: [replay #1] sumber=Some("D3:vektor_acuan:id001:kamp1"), co=0.000 ppm, ch4=45.678 ppm, c2h4=2.345 ppm, latensi=493 us',
+        ]
+        baris_rpl = urai_baris_replay(log_replay, batas_baris=10)
+        assert len(baris_rpl) == 2
+        ringkas_rpl = simpan_keluaran_replay(baris_rpl, tmp_path / "hasil")
+        assert ringkas_rpl["jumlah_replay"] == 2
+        assert (tmp_path / "hasil" / "replay_hasil.csv").is_file()
+
+    print("UJI UNIT PARSER M4 & REPLAY LULUS (105 vektor acuan, 1000 sampel waktu, replay CSV terverifikasi).")
 
 
 def baca_dari_serial(port: str, baud: int) -> Iterable[str]:
@@ -180,10 +221,38 @@ def main() -> None:
     sumber.add_argument("--serial", help="Baca langsung dari port serial (mis. /dev/cu.usbmodem101)")
     sumber.add_argument("--uji-unit", action="store_true", help="Jalankan uji unit parser di memori")
     parser.add_argument("--baud", type=int, default=115200, help="Baud rate serial (default: 115200)")
+    parser.add_argument(
+        "--mode",
+        choices=("m4", "replay"),
+        default="m4",
+        help="Mode tangkapan: m4 (uji acuan & latensi) atau replay (T-RPL-01)",
+    )
+    parser.add_argument(
+        "--jumlah-replay",
+        type=int,
+        default=120,
+        help="Jumlah baris [replay #...] yang ditangkap pada --mode replay (default: 120)",
+    )
     args = parser.parse_args()
 
     if args.uji_unit:
         jalankan_uji_unit()
+        return
+
+    if args.mode == "replay":
+        if args.log:
+            with args.log.open("r", encoding="utf-8", errors="replace") as f:
+                baris_rpl = urai_baris_replay(f, batas_baris=args.jumlah_replay)
+        elif args.stdin:
+            baris_rpl = urai_baris_replay(sys.stdin, batas_baris=args.jumlah_replay)
+        else:
+            baris_rpl = urai_baris_replay(
+                baca_dari_serial(args.serial, args.baud), batas_baris=args.jumlah_replay
+            )
+        ringkas_rpl = simpan_keluaran_replay(baris_rpl, ROOT_WS / "hasil")
+        print("=== RINGKASAN TANGKAPAN REPLAY T-RPL-01 ===")
+        for k, v in ringkas_rpl.items():
+            print(f"  {k}: {v}")
         return
 
     if args.log:

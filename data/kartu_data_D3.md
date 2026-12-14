@@ -9,9 +9,10 @@ Dokumen ini memenuhi uji **`T-DAT-01`**, **`T-DAT-02`**, dan **`T-DAT-03`** pada
 - **DOI**: `10.24432/C5WP4C`
 - **Lisensi**: Creative Commons Attribution 4.0 International (**CC BY 4.0**)
 - **Donor / Peneliti Asal**: Jordi Fonollosa, Sadique Sheik, Ramón Huerta, Santiago Marco (2015) — *Reservoir computing compensates slow response of chemosensor arrays exposed to fast varying gas concentrations in continuous monitoring*, Sensors and Actuators B: Chemical, 215, 618–629.
+- **Tanggal Unduh**: `2026-12-08` (diakses langsung dari repositori resmi UCI: `https://archive.ics.uci.edu/dataset/322/gas+sensor+array+under+dynamic+gas+mixtures`)
 - **Berkas Arsip & SHA-256 (`T-DAT-01`)**:
-  - `data/D3_dynamic_mixtures.zip` (`369 MB` / `352 MiB`)
-  - SHA-256 terverifikasi (`data/checksums.sha256`): `8b6323b801363e11343ba1a5a7718e76666b715e753b3a40dbdfd1838d953fe7`
+  - `data/D3_dynamic_mixtures.zip` (`369.001.314` byte / `352 MiB`)
+  - SHA-256 terverifikasi 2 kali (`data/checksums.sha256`): `8b6323b801363e11343ba1a5a7718e76666b715e753b3a40dbdfd1838d953fe7`
 
 ---
 
@@ -27,7 +28,10 @@ Metadata UCI sering mencantumkan jumlah instans sebesar **4.178.504 baris** pada
 
 **Catatan Penting**:
 - Angka `4.178.504` pada metadata UCI merujuk tepat pada berkas `ethylene_methane.txt` saja, sedangkan kampanye `ethylene_CO.txt` menambah `4.208.261` baris.
-- Kedua berkas berurutan monoton pada kolom waktu (`non_monotonic = 0`) dengan 19 kolom (`Time (seconds)`, 2 kolom target konsentrasi `ppm`, dan 16 kanal sensor).
+- Kedua berkas berurutan monoton pada kolom waktu (`non_monotonic = 0`) dengan 19 kolom:
+  - **Kolom 1 (Pengenal Waktu / Urutan Blok)**: `Time (seconds)` dalam satuan **detik (`s`)** pada pencuplikan `100 Hz` — menjadi dasar variabel pengelompokan **blok waktu berurutan dengan jeda** (`K4`, `K7`) karena deret sensor memiliki autokorelasi transien lambat sehingga pengacakan baris akan membocorkan tetangga waktu.
+  - **Kolom 2–3 (Target Regresi)**: `CO conc (ppm)` atau `Methane conc (ppm)` serta `Ethylene conc (ppm)` dalam satuan **`ppm`**.
+  - **Kolom 4–19 (Masukan Sensor)**: 16 kanal pembacaan konduktansi mentah `S01`–`S16` (4 tipe sensor Figaro $\times$ 4 unit: `TGS2600`, `TGS2602`, `TGS2610`, `TGS2620`, dikonversi ke resistansi $\text{k}\Omega = 40000 / \max(S_i, 1{,}0)$).
 - Sesuai aturan protokol P3, kedua berkas kampanye **tidak boleh digabung sembarangan** dan wajib dipecah menggunakan *time-block split* dengan jeda ($\ge 1$ panjang jendela penuh dibuang di antara blok latih dan uji).
 
 ---

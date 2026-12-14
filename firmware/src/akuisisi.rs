@@ -44,7 +44,7 @@ pub const KANAL_SENSOR: [&str; 16] = [
 /// Mengacu temuan `data/kartu_data_D3.md`: kanal S01–S08 pada D3 memiliki nilai <= 0,
 /// sehingga nilai <= ambang minimum diklip agar tidak memicu pembagian nol / NaN.
 pub fn konversi_kohm_aman(pembacaan_si: f32) -> f32 {
-    const AMBANG_MIN_SI: f32 = 1e-3;
+    const AMBANG_MIN_SI: f32 = 1.0; // Identik dengan min_si_klip = 1.0 di src/praproses.py & konfigurasi
     let aman = if pembacaan_si > AMBANG_MIN_SI {
         pembacaan_si
     } else {

@@ -18,7 +18,7 @@
 
 | Kode | Skenario Uji | Tanggal & Jam (UTC) | Bukti Keluaran 5A | Bukti Keluaran 5C | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **I1** | Pemeriksaan silang kontrak + 1 muatan contoh (`penerbit_tiruan.py`) | `[ISI]` | Log terbit stub (`synthetic: true`) | `hasil/penghitung_penerimaan.csv` | `[BELUM]` |
+| **I1** | Pemeriksaan silang kontrak + 15 muatan contoh (`penerbit_tiruan.py` via `broker.hivemq.com:1883`) | `2026-12-11 19:58:39` – `20:03:47 UTC` | `tools/penerbit_tiruan.py` (`synthetic: true`, 15 pesan) | `../4_Test_5C/laporan_I1.md`, `penghitung_penerimaan.csv` (15 valid, 0 ditolak, `resmi_valid=0`) | **LULUS** |
 | **I2** | Telemetri kontinu $\ge 30$ menit + rekonsiliasi jumlah pesan & deduplikasi | `[ISI]` | Log serial papan + `telemetry/health` | Ekspor DB & penghitung duplikat | `[BELUM]` |
 | **I3** | Kampanye OTA normal berhasil (`T-OTA-01`, `IDLE` $\rightarrow$ `CONFIRMED`) | `[ISI]` | `hasil/ota_status_T-OTA-01.log` | Log kampanye server OTA 5C | `[BELUM]` |
 | **I4** | Kampanye OTA gagal & rollback (`T-OTA-04` / `T-OTA-05` $\rightarrow$ `ROLLED_BACK`) | `[ISI]` | `hasil/ota_status_T-OTA-04.log`, `T-OTA-05.log` | Log kampanye & status 5C | `[BELUM]` |

@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import csv
 import json
+import statistics
+from collections import defaultdict
 from pathlib import Path
 
 ROOT_WS = Path(__file__).resolve().parent.parent
@@ -70,6 +72,7 @@ def main() -> None:
             )
 
     # 2. Susun dok/dat/p3_sebar_co.dat & p3_sebar_ch4.dat (model utama pada blok uji akhir)
+    sebar_pts: dict[str, list[tuple[float, float, float]]] = {"co": [], "ch4": []}
     with (dat_dir / "p3_sebar_co.dat").open("w", encoding="utf-8") as fco, (
         dat_dir / "p3_sebar_ch4.dat"
     ).open("w", encoding="utf-8") as fch4:
@@ -78,11 +81,63 @@ def main() -> None:
         for r in residu_rows:
             if r["peran"] != "utama":
                 continue
-            baris = f"{float(r['y_acuan']):.6f} {float(r['y_pred']):.6f} {float(r['residu']):.6f}\n"
+            ya, yp, res = float(r["y_acuan"]), float(r["y_pred"]), float(r["residu"])
+            baris = f"{ya:.6f} {yp:.6f} {res:.6f}\n"
             if r["kampanye"] == "ethylene_CO" and r["target"] == "co_ppm":
                 fco.write(baris)
+                sebar_pts["co"].append((ya, yp, res))
             elif r["kampanye"] == "ethylene_methane" and r["target"] == "methane_ppm":
                 fch4.write(baris)
+                sebar_pts["ch4"].append((ya, yp, res))
+
+    # 2b. Ringkasan metrik uji akhir & fit linier di dok/dat/p3_ringkas_uji.dat (agar .gp tidak memuat angka hasil)
+    h_co = metrik["hasil"]["ethylene_CO"]["co_ppm"]["utama"]["uji_akhir"]
+    h_ch4 = metrik["hasil"]["ethylene_methane"]["methane_ppm"]["utama"]["uji_akhir"]
+
+    def hitung_regresi_linier(pts: list[tuple[float, float, float]]) -> tuple[float, float, float]:
+        xs = [p[0] for p in pts]
+        ys = [p[1] for p in pts]
+        mx, my = statistics.mean(xs), statistics.mean(ys)
+        vx = sum((x - mx) ** 2 for x in xs)
+        vy = sum((y - my) ** 2 for y in ys)
+        cov = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+        slope = cov / vx if vx > 1e-12 else 0.0
+        intercept = my - slope * mx
+        r_corr = cov / ((vx * vy) ** 0.5) if vx > 1e-12 and vy > 1e-12 else 0.0
+        return slope, intercept, r_corr
+
+    sl_co, ic_co, r_co = hitung_regresi_linier(sebar_pts["co"])
+    sl_ch4, ic_ch4, r_ch4 = hitung_regresi_linier(sebar_pts["ch4"])
+    with (dat_dir / "p3_ringkas_uji.dat").open("w", encoding="utf-8") as fr:
+        fr.write("# kode mae rmse bias r2 r_corr slope intercept\n")
+        fr.write(
+            f"0 {h_co['mae']:.6f} {h_co['rmse']:.6f} {h_co['bias']:.6f} {h_co['r2']:.6f} {r_co:.6f} {sl_co:.6f} {ic_co:.6f}\n"
+        )
+        fr.write(
+            f"1 {h_ch4['mae']:.6f} {h_ch4['rmse']:.6f} {h_ch4['bias']:.6f} {h_ch4['r2']:.6f} {r_ch4:.6f} {sl_ch4:.6f} {ic_ch4:.6f}\n"
+        )
+
+    # 2c. Ringkasan per rentang konsentrasi (rerata +- SD) untuk grafik kalibrasi & residu
+    for kunci, lebar_bin, nama_berkas in (
+        ("co", 50.0, "p3_bin_co.dat"),
+        ("ch4", 30.0, "p3_bin_ch4.dat"),
+    ):
+        bins: dict[float, list[tuple[float, float, float]]] = defaultdict(list)
+        for ya, yp, res in sebar_pts[kunci]:
+            b = 0.0 if ya == 0.0 else (int((ya - 1e-9) // lebar_bin) + 0.5) * lebar_bin
+            bins[b].append((ya, yp, res))
+        with (dat_dir / nama_berkas).open("w", encoding="utf-8") as fb:
+            fb.write("# x_rerata y_pred_rerata y_pred_sd res_rerata res_sd n\n")
+            for b in sorted(bins):
+                pts = bins[b]
+                if len(pts) < 3:
+                    continue
+                mx = statistics.mean(p[0] for p in pts)
+                my = statistics.mean(p[1] for p in pts)
+                sy = statistics.stdev(p[1] for p in pts) if len(pts) > 1 else 0.0
+                mr = statistics.mean(p[2] for p in pts)
+                sr = statistics.stdev(p[2] for p in pts) if len(pts) > 1 else 0.0
+                fb.write(f"{mx:.6f} {my:.6f} {sy:.6f} {mr:.6f} {sr:.6f} {len(pts)}\n")
 
     # 3. Bangkitkan dok/nilai.tex dari seluruh berkas sumber terverifikasi
     co_k = manifes["kampanye"]["ethylene_CO"]
@@ -238,6 +293,9 @@ def main() -> None:
         med = lat[n_lat // 2] if n_lat % 2 == 1 else 0.5 * (lat[n_lat // 2 - 1] + lat[n_lat // 2])
         p95 = lat[min(int(0.95 * (n_lat - 1)), n_lat - 1)]
         maks = lat[-1]
+        with (dat_dir / "latensi_ringkas.dat").open("w", encoding="utf-8") as fl:
+            fl.write("# n median_us p95_us maks_us cpu_mhz\n")
+            fl.write(f"{n_lat} {med:.3f} {p95:.3f} {maks:.3f} {waktu_papan_rows[0]['cpu_mhz']}\n")
         perintah.extend(
             [
                 ("papanWaktuJumlah", str(n_lat)),

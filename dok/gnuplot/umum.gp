@@ -1,18 +1,18 @@
-# umum.gp -- pengaturan bersama seluruh grafik laporan (Lampiran D.2.1).
-set terminal pdfcairo enhanced font "Helvetica,10" size 14cm,8.5cm
+# umum.gp -- gaya grafik ilmiah terinspirasi ENOSE DATA (Times New Roman + panel berbingkai).
+set terminal pdfcairo enhanced font "Times New Roman,11" size 16.6cm,6.8cm
 set encoding utf8
 set datafile separator whitespace
 set datafile missing "NA"
 
-set border 3 lw 1 lc rgb "#6E6E6E"
-set xtics nomirror
-set ytics nomirror
-set grid ytics lc rgb "#D6DBE1" lw 1 lt 1
-set key top right reverse Left samplen 2 spacing 1.15
+# Bingkai penuh 4 sisi (#334155), skala mengarah ke luar, kisi halus.
+set border 15 lw 1.0 lc rgb "#334155"
+set tics nomirror out scale 0.50 textcolor rgb "#1E293B" font "Times New Roman,10"
+set grid xtics ytics lc rgb "#CBD5E1" lw 0.6 dt 3
+set key reverse Left samplen 2.0 spacing 1.15 opaque box lc rgb "#CBD5E1" lw 0.6
 
-# Deret dibedakan oleh warna DAN jenis garis/penanda (cetakan hitam putih tetap terbaca).
-set style line 1 lc rgb "#265C91" lw 2 pt 7 ps 0.7 dt 1
-set style line 2 lc rgb "#964B00" lw 2 pt 5 ps 0.7 dt 2
-set style line 3 lc rgb "#185636" lw 2 pt 9 ps 0.8 dt 4
-set style line 4 lc rgb "#462D6E" lw 2 pt 11 ps 0.8 dt 5
-set style line 9 lc rgb "#842020" lw 1.5 dt 3
+# Palet ilmiah kontras tinggi (aman cetak B/W melalui variasi dt & pt).
+set style line 1 lc rgb "#2563EB" lw 2.2 pt 7  ps 0.85 dt 1
+set style line 2 lc rgb "#DC2626" lw 2.0 pt 5  ps 0.80 dt 2
+set style line 3 lc rgb "#059669" lw 2.2 pt 9  ps 0.90 dt 4
+set style line 4 lc rgb "#D97706" lw 2.0 pt 11 ps 0.85 dt 5
+set style line 9 lc rgb "#334155" lw 1.3 dt 2

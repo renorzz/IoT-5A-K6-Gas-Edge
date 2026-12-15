@@ -1,0 +1,116 @@
+Chip type:         esp32s3 (revision v0.2)
+Crystal frequency: 40 MHz
+Flash size:        16MB
+Features:          WiFi, BLE, Embedded Flash
+MAC address:       98:c3:77:b4:7f:74
+App/part. size:    1,323,024/4,194,304 bytes, 31.54%
+Commands:
+    CTRL+R    Reset chip
+    CTRL+C    Exit
+
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOmode:DIO, clock div:2
+load:0x3fce2820,len:0x158c
+load:0x403c8700,len:0xd24
+load:0x403cb700,len:0x2f34
+entry 0x403c8924
+I (29) boot: ESP-IDF v5.5.1-838-gd66ebb86d2e 2nd stage bootloader
+I (30) boot: compile time Nov 26 2025 12:27:56
+I (30) boot: Multicore bootloader
+I (31) boot: chip revision: v0.2
+I (34) boot: efuse block revision: v1.4
+I (38) boot.esp32s3: Boot SPI Speed : 40MHz
+I (42) boot.esp32s3: SPI Mode       : DIO
+I (45) boot.esp32s3: SPI Flash Size : 16MB
+I (49) boot: Enabling RNG early entropy source...
+I (54) boot: Partition Table:
+I (56) boot: ## Label            Usage          Type ST Offset   Length
+I (63) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+I (69) boot:  1 otadata          OTA data         01 00 0000f000 00002000
+I (76) boot:  2 phy_init         RF data          01 01 00011000 00001000
+I (82) boot:  3 ota_0            OTA app          00 10 00020000 00400000
+I (89) boot:  4 ota_1            OTA app          00 11 00420000 00400000
+I (95) boot:  5 data_uci         Unknown data     01 82 00820000 00700000
+I (102) boot: End of partition table
+I (105) esp_image: segment 0: paddr=00420020 vaddr=3c060020 size=237b0h (145328) map
+I (148) esp_image: segment 1: paddr=004437d8 vaddr=3fc91a00 size=03034h ( 12340) load
+E (152) esp_image: invalid segment length 0xffffffff
+E (152) boot: OTA app partition slot 1 is not bootable
+I (154) esp_image: segment 0: paddr=00020020 vaddr=3c0e0020 size=4b96ch (309612) map
+I (238) esp_image: segment 1: paddr=0006b994 vaddr=3fc98200 size=04684h ( 18052) load
+I (243) esp_image: segment 2: paddr=00070020 vaddr=42000020 size=de5a0h (910752) map
+I (467) esp_image: segment 3: paddr=0014e5c8 vaddr=3fc9c884 size=00860h (  2144) load
+I (468) esp_image: segment 4: paddr=0014ee30 vaddr=40374000 size=141bch ( 82364) load
+I (502) boot: Loaded app from partition at offset 0x20000
+I (502) boot: Disabling RNG early entropy source...
+[0;32mI (512) cpu_start: Multicore app[0m
+[0;32mI (522) cpu_start: Pro cpu start user code[0m
+[0;32mI (522) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (522) app_init: Application information:[0m
+[0;32mI (525) app_init: Project name:     libespidf[0m
+[0;32mI (530) app_init: App version:      1[0m
+[0;32mI (534) app_init: Compile time:     Dec 15 2026 13:10:16[0m
+[0;32mI (540) app_init: ELF file SHA256:  33cb4e96c...[0m
+[0;32mI (546) app_init: ESP-IDF:          v5.3.3[0m
+[0;32mI (550) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (555) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (560) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (565) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (572) heap_init: At 3FCA1428 len 000482E8 (288 KiB): RAM[0m
+[0;32mI (578) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (584) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (591) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (598) spi_flash: detected chip: generic[0m
+[0;32mI (601) spi_flash: flash io: dio[0m
+[0;33mW (606) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (616) sleep: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (623) sleep: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (631) main_task: Started on CPU0[0m
+[0;32mI (651) main_task: Calling app_main()[0m
+[0;32mI (671) pp: pp rom version: e7ae62f[0m
+[0;32mI (671) net80211: net80211 rom version: e7ae62f[0m
+I (681) wifi:wifi driver task: 3fcad788, prio:23, stack:6656, core=0
+I (691) wifi:wifi firmware version: b0b320f
+I (691) wifi:wifi certification version: v7.0
+I (691) wifi:config NVS flash: enabled
+I (691) wifi:config nano formating: disabled
+I (691) wifi:Init data frame dynamic rx buffer num: 32
+I (701) wifi:Init static rx mgmt buffer num: 5
+I (701) wifi:Init management short buffer num: 32
+I (711) wifi:Init dynamic tx buffer num: 32
+I (711) wifi:Init static tx FG buffer num: 2
+I (711) wifi:Init static rx buffer size: 1600
+I (721) wifi:Init static rx buffer num: 10
+I (721) wifi:Init dynamic rx buffer num: 32
+[0;32mI (731) wifi_init: rx ba win: 6[0m
+[0;32mI (731) wifi_init: accept mbox: 6[0m
+[0;32mI (731) wifi_init: tcpip mbox: 32[0m
+[0;32mI (741) wifi_init: udp mbox: 6[0m
+[0;32mI (741) wifi_init: tcp mbox: 6[0m
+[0;32mI (741) wifi_init: tcp tx win: 5760[0m
+[0;32mI (751) wifi_init: tcp rx win: 5760[0m
+[0;32mI (751) wifi_init: tcp mss: 1440[0m
+[0;32mI (761) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (761) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (771) phy_init: phy_version 700,8582a7fd,Feb 10 2025,20:13:11[0m
+I (811) wifi:mode : sta (98:c3:77:b4:7f:74)
+I (811) wifi:enable tsf
+[0;32mI (821) iot5_edge_5a::jaringan: Wi-Fi dimulai, menghubungkan ke SSID 'hypomone'...[0m
+I (3231) wifi:new:<11,0>, old:<1,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0
+I (3231) wifi:state: init -> auth (0xb0)
+I (3251) wifi:state: auth -> assoc (0x0)
+I (3271) wifi:state: assoc -> run (0x10)
+I (3641) wifi:connected with hypomone, aid = 3, channel 11, BW20, bssid = 68:ff:7b:3d:58:0e
+I (3641) wifi:security: WPA2-PSK, phy: bgn, rssi: -72
+I (3641) wifi:pm start, type: 1
+
+I (3641) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us
+I (3651) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000
+I (3801) wifi:AP's beacon interval = 102400 us, DTIM period = 1
+I (3911) wifi:<ba-add>idx:0 (ifx:0, 68:ff:7b:3d:58:0e), tid:0, ssn:2, winSize:64
+[0;32mI (15161) esp_netif_handlers: sta ip: 192.168.0.110, mask: 255.255.255.0, gw: 192.168.0.1[0m
+[0;32mI (15161) iot5_edge_5a::jaringan: Wi-Fi terhubung dan antarmuka jaringan siap.[0m
+[0;32mI (15161) esp_idf_svc::sntp: Initializing[0m
+[0;32mI (15171) esp_idf_svc::sntp: Initialization complete[0m
+[0;32mI (15171) iot5_edge_5a::jaringan: Layanan SNTP aktif untuk sinkronisasi waktu UTC.[0m

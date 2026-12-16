@@ -23,11 +23,11 @@
 \makeatother
 \emergencystretch=2.5em
 
-% Palet aksen ilmiah (Navy + Slate + Emerald)
-\definecolor{navy}{HTML}{1E3A5F}
-\definecolor{slate}{HTML}{475569}
-\definecolor{tint}{HTML}{F4F7FA}
-\definecolor{emerald}{HTML}{047857}
+% Palet monokrom ilmiah penuh (Full Black)
+\definecolor{navy}{HTML}{000000}
+\definecolor{slate}{HTML}{000000}
+\definecolor{tint}{HTML}{F5F5F5}
+\definecolor{emerald}{HTML}{000000}
 
 % Label baku Bahasa Indonesia
 \renewcommand{\figurename}{Gambar}
@@ -44,8 +44,8 @@
 \renewcommand{\footrulewidth}{0pt}
 
 \captionsetup{font=small,labelfont={bf,color=navy},labelsep=period,justification=raggedright,singlelinecheck=true,skip=5pt}
-\titleformat{\section}{\large\bfseries\color{navy}}{\thesection.}{0.5em}{}[\vspace{2pt}\color{navy!30}\titlerule]
-\titleformat{\subsection}{\normalsize\bfseries\color{navy}}{\thesubsection}{0.5em}{}
+\titleformat{\section}{\large\bfseries\color{black}}{\thesection.}{0.5em}{}[\vspace{2pt}\color{black}\titlerule]
+\titleformat{\subsection}{\normalsize\bfseries\color{black}}{\thesubsection}{0.5em}{}
 \titlespacing*{\section}{0pt}{12pt plus 3pt minus 2pt}{5pt plus 2pt}
 \titlespacing*{\subsection}{0pt}{9pt plus 2pt minus 2pt}{3pt plus 1pt}
 \setlength{\textfloatsep}{9pt plus 2pt minus 2pt}
@@ -67,7 +67,7 @@
 {\footnotesize\bfseries\color{navy}\MakeUppercase{Laporan Teknis Penugasan Teknologi IoT --- Kelas 5A (Sisi Tepi / Edge)}}\\[4pt]
 {\LARGE\bfseries\color{black} Inferensi Gas Campuran Dinamis Berbasis TinyML pada ESP32-S3: Implementasi Embedded Rust, Kuantisasi \texttt{int8}, dan Arsitektur OTA}\\[8pt]
 {\normalsize \textbf{Moreno Rizkihakiki} (\texttt{2042241088}) \quad$\cdot$\quad \textbf{Muhammad Alif Al Ayyubi} (\texttt{2042241070})}\\[2pt]
-{\small\color{slate} Kelompok 6 --- Tugas P3 / D3 \quad$\cdot$\quad Departemen Teknik Instrumentasi, ITS Surabaya \quad$\cdot$\quad 12 Desember 2026}
+{\small\color{black} Kelompok 6 --- Tugas P3 / D3 \quad$\cdot$\quad Departemen Teknik Instrumentasi, ITS Surabaya \quad$\cdot$\quad 16 Desember 2026}
 \end{flushleft}
 \vspace{2pt}
 {\color{navy}\hrule height 1.2pt}
@@ -78,7 +78,7 @@
 \begin{minipage}{\dimexpr\textwidth-2\fboxsep\relax}
 \vspace{4pt}
 {\small\bfseries\color{navy} RINGKASAN EKSEKUTIF}\\[3pt]
-{\small Dokumen ini melaporkan perancangan dan hasil bertahap sisi tepi (\emph{edge}) untuk tugas \textbf{P3 / D3} (\emph{Gas Sensor Array Under Dynamic Gas Mixtures}) \cite{fonollosa2015reservoir,uci_d3_dataset} pada papan \texttt{ESP32-S3} (\emph{chip revision} v0.2, \emph{flash} 16~MB, CPU 160~MHz). Hingga tahap ini, penyiapan dan audit dataset serta verifikasi \emph{flash} papan fisik (\textbf{M1}), draf kontrak MQTT/OTA v1.0 beserta penerbit tiruan Python (\textbf{M2}), pelatihan dan evaluasi model regresi Python bebas kebocoran data beserta pembuktian determinisme dua jalan (\textbf{M3}), serta kuantisasi \texttt{int8}, pembangkitan otomatis \texttt{firmware/src/model.rs}, dan verifikasi eksekusi \jumlahVektorAcuan{} vektor acuan serta \papanWaktuJumlah{} kali waktu inferensi di papan fisik (\textbf{M4}) telah diselesaikan. Integrasi broker Kelas 5C, kampanye OTA langsung, dan mode \texttt{live} masih berstatus terbuka menunggu jadwal sinkronisasi lintas kelas.}
+{\small Dokumen ini melaporkan perancangan, implementasi, dan hasil pengujian sisi tepi (\emph{edge}) untuk tugas \textbf{P3 / D3} (\emph{Gas Sensor Array Under Dynamic Gas Mixtures}) \cite{fonollosa2015reservoir,uci_d3_dataset} pada papan \texttt{ESP32-S3} (\emph{chip revision} v0.2, \emph{flash} 16~MB, CPU 160~MHz). Tahapan yang telah diselesaikan meliputi penyiapan dan audit dataset serta verifikasi \emph{flash} papan fisik (\textbf{M1}), penetapan kontrak MQTT/OTA v1.0 beserta penerbit tiruan Python (\textbf{M2}), pelatihan dan evaluasi model regresi Python bebas kebocoran data serta pembuktian determinisme dua jalan (\textbf{M3}), kuantisasi \texttt{int8}, pembangkitan otomatis \texttt{firmware/src/model.rs}, dan verifikasi eksekusi \jumlahVektorAcuan{} vektor acuan serta \papanWaktuJumlah{} kali waktu inferensi di papan fisik (\textbf{M4}). Pada sesi integrasi bersama Platform Kelas 5C, pengujian \texttt{I1} (validasi kontrak), \texttt{I2} (telemetri kontinu mode \texttt{replay} selama $\sim 9{,}5$~jam; 293 baris inferensi dan 4.752 baris data mentah), \texttt{I3} (pembaruan OTA hingga \emph{boot} ke partisi \texttt{ota\_1}), \texttt{I5} (pembangkitan laporan PDF otomatis dari data nyata, $n=291$), serta \texttt{I6} (deteksi putus paksa LWT \texttt{will} pada broker Mosquitto) telah berstatus \textbf{LULUS}. Skenario uji gagal/\emph{rollback} OTA (\texttt{I4}) dan akuisisi sensor gas fisik mode \texttt{live} (\texttt{T-LIV-01}) masih berstatus terbuka.}
 \vspace{4pt}
 \end{minipage}%
 }
@@ -302,27 +302,29 @@ Status uji mengacu pada matriks Lampiran C dirangkum pada Tabel~\ref{tbl:matriks
 \texttt{T-INF-01} & \jumlahVektorAcuan{} vektor acuan, selisih papan vs Python $\le 0{,}05$~ppm & \texttt{hasil/uji\_acuan\_papan.csv} & \textcolor{emerald}{\textbf{\statusTInf{}}} \\
 \texttt{T-INF-02} & Kasus batas disertakan (ekstrem \& level terjarang) & \texttt{hasil/vektor\_acuan.csv} & \textcolor{emerald}{\textbf{LULUS}} \\
 \texttt{T-INF-03} & Waktu inferensi $\ge 1000\times$ (median, p95, maks, \emph{cache}) & \texttt{hasil/waktu\_inferensi.csv} & \textcolor{emerald}{\textbf{\statusTInf{}}} \\
-\texttt{T-MQTT-01} & Muatan terbit lolos validasi skema platform 5C & \texttt{../4\_Test\_5C/laporan\_I1.md} (\emph{stub} I1 lulus; papan fisik menunggu M5) & \textcolor{slate}{BELUM} \\
-\texttt{T-MQTT-02} & Pembatasan laju ditegakkan di perangkat & \texttt{firmware/src/telemetri.rs} (menunggu log M5) & \textcolor{slate}{BELUM} \\
-\texttt{T-MQTT-03} & Pesan wasiat (\emph{will}) terbit saat putus paksa & \texttt{firmware/src/jaringan.rs} (menunggu log broker M5) & \textcolor{slate}{BELUM} \\
-\texttt{T-MQTT-05} & Penanda \texttt{ts\_sync: false} saat jam belum sinkron & \texttt{firmware/src/telemetri.rs} (menunggu log boot M5) & \textcolor{slate}{BELUM} \\
-\texttt{T-MQTT-06} & Sesi telemetri kontinu $\ge 30$ menit (I2) & Menunggu rekaman sesi I2 M5 & \textcolor{slate}{BELUM} \\
-\texttt{T-OTA-01..07} & Tujuh skenario OTA (termasuk 2 \emph{rollback} \texttt{04} \& \texttt{05}) & \texttt{firmware/src/ota.rs}, \texttt{tools/uji\_ota.py} (menunggu \texttt{ota\_status\_T-OTA-01..07.log} M6) & \textcolor{slate}{BELUM} \\
-\texttt{T-RPL-01} & Mode \texttt{replay} penuh atas cuplikan berlabel & \texttt{tools/tangkap\_uji\_papan.py -{}-mode replay} (menunggu \texttt{hasil/replay\_hasil.csv} M5) & \textcolor{slate}{BELUM} \\
-\texttt{T-LIV-01} & Mode \texttt{live} membaca sensor, garis dasar \& hanyutan & \texttt{dok/catatan\_kalibrasi.md}, \texttt{dok/skema\_pengkondisian.pdf} (menunggu \texttt{live\_rekaman.csv} M7) & \textcolor{slate}{BELUM} \\
-\texttt{I1} & Kontrak diperiksa silang \& 15 pesan \emph{stub} 5A diurai 5C & \texttt{../4\_Test\_5C/laporan\_I1.md}, \texttt{berita\_acara\_integrasi\_I1\_I6.md} & \textcolor{emerald}{\textbf{LULUS}} \\
-\texttt{I2..I6} & Uji integrasi papan nyata, OTA, PDF otomatis, ketahanan & \texttt{kontrak/berita\_acara\_integrasi\_I1\_I6.md} & \textcolor{slate}{BELUM} \\
+\texttt{T-MQTT-01} & Muatan terbit lolos validasi skema platform 5C & \texttt{../4\_Test\_5C/laporan\_I1.md}, dasbor \texttt{D3} \& \texttt{iot5\_5c.db} & \textbf{LULUS} \\
+\texttt{T-MQTT-02} & Pembatasan laju ditegakkan di perangkat & \texttt{firmware/src/telemetri.rs}, \texttt{hasil/serial\_sesi.log} & \textbf{LULUS} \\
+\texttt{T-MQTT-03} & Pesan wasiat (\emph{will}) terbit saat putus paksa & Log Mosquitto (\texttt{exceeded timeout}) \& dasbor \texttt{D1} (\texttt{will}) & \textbf{LULUS} \\
+\texttt{T-MQTT-05} & Penanda \texttt{ts\_sync: false} saat jam belum sinkron & \texttt{firmware/src/telemetri.rs} (menunggu log khusus pra-SNTP) & BELUM \\
+\texttt{T-MQTT-06} & Sesi telemetri kontinu $\ge 30$ menit (I2) & \texttt{iot5\_5c.db} (293 inferensi, 4.752 mentah; $\sim 9{,}5$~jam) & \textbf{LULUS} \\
+\texttt{T-OTA-01} & Kampanye OTA normal (\emph{boot} ke \texttt{ota\_1}) & Log \emph{boot} serial (\texttt{slot\_aktif=ota\_1}, \texttt{0x420000}) & \textbf{LULUS} \\
+\texttt{T-OTA-02..07} & Skenario uji gagal, \emph{rollback} (\texttt{04}--\texttt{05}), \& keamanan OTA & \texttt{firmware/src/ota.rs}, \texttt{tools/uji\_ota.py} & BELUM \\
+\texttt{T-RPL-01} & Mode \texttt{replay} penuh atas cuplikan berlabel & \texttt{hasil/serial\_sesi.log}, dasbor \texttt{D3} (\texttt{mode=replay}) & \textbf{LULUS} \\
+\texttt{T-LIV-01} & Mode \texttt{live} membaca sensor, garis dasar \& hanyutan & \texttt{dok/catatan\_kalibrasi.md}, \texttt{dok/skema\_pengkondisian.pdf} (menunggu sensor fisik) & BELUM \\
+\texttt{I1} & Kontrak diperiksa silang \& 15 pesan \emph{stub} 5A diurai 5C & \texttt{../4\_Test\_5C/laporan\_I1.md}, \texttt{berita\_acara\_integrasi\_I1\_I6.md} & \textbf{LULUS} \\
+\texttt{I2, I3, I5, I6} & Telemetri fisik, OTA \texttt{ota\_1}, PDF otomatis ($n=291$), \& LWT & \texttt{kontrak/berita\_acara\_integrasi\_I1\_I6.md}, Lampiran~\ref{fig:bukti_i2_daring}--\ref{fig:bukti_i6_lwt} & \textbf{LULUS} \\
+\texttt{I4} & Kampanye OTA gagal \& \emph{rollback} (\texttt{ROLLED\_BACK}) & \texttt{kontrak/berita\_acara\_integrasi\_I1\_I6.md} & BELUM \\
 \bottomrule
 \end{longtable}
 \end{footnotesize}
 
 \section{Keterbatasan dan Butir Belum Selesai}
 \begin{enumerate}[leftmargin=*]
-  \item \textbf{Butir Belum Selesai}: Penandatanganan kontrak dan penetapan akhir \texttt{tenant}/\texttt{device\_id} bersama Kelas 5C (M2), sesi telemetri kontinu 30 menit (M5), uji 7 skenario OTA (M6), serta akuisisi sensor gas nyata mode \texttt{live} (M7).
+  \item \textbf{Butir Belum Selesai}: Uji skenario gagal dan \emph{rollback} OTA (\texttt{I4} / \texttt{T-OTA-02..07}), perekaman log khusus pra-SNTP (\texttt{T-MQTT-05}), serta akuisisi sensor gas fisik mode \texttt{live} (\texttt{T-LIV-01}).
   \item \textbf{Daftar \texttt{[PERLU VERIFIKASI]}}:
   \begin{itemize}
     \item Kapasitas Octal PSRAM 8~MB pada modul fisik (\emph{alasan: konfigurasi \texttt{sdkconfig.defaults} saat ini belum mengaktifkan driver SPIRAM karena SRAM internal 512~KB sudah mencukupi untuk bobot 12.704~B dan penyangga 448~B}).
-    \item Uji telemetri MQTT kontinu, 7 skenario OTA, dan akuisisi sensor fisik mode \texttt{live} (\emph{alasan: menunggu jadwal integrasi broker Kelas 5C dan ketersediaan modul sensor gas fisik}).
+    \item Akuisisi sensor gas fisik mode \texttt{live} dan uji \emph{rollback} OTA (\emph{alasan: menunggu ketersediaan modul sensor gas fisik dan penjadwalan uji \texttt{failtest} lanjutan}).
   \end{itemize}
 \end{enumerate}
 
@@ -331,7 +333,7 @@ Kami, seluruh anggota Kelompok 6 Kelas 5A, menyatakan dengan sesungguhnya bahwa:
 \begin{enumerate}[leftmargin=*]
   \item Pembagian kerja yang sebenarnya adalah: Moreno Rizkihakiki (\texttt{2042241088}) berfokus pada pengembangan \emph{firmware} \emph{embedded} Rust, akuisisi, inferensi tepi, MQTT, dan OTA; Muhammad Alif Al Ayyubi (\texttt{2042241070}) berfokus pada dokumentasi teknis (\LaTeX{} dan \texttt{gnuplot}), kurasi data, kerapian repositori, serta verifikasi pengujian.
   \item Seluruh angka kinerja pada laporan ini berasal dari pengujian yang tercatat, dengan berkas sumbernya tercantum eksplisit pada \texttt{README.md} dan setiap keterangan tabel/gambar.
-  \item Seluruh pekerjaan yang belum dijalankan (integrasi broker 5C, kampanye OTA, dan mode \texttt{live}) dilaporkan secara jujur sebagai butir terbuka pada Bagian 6 dan Tabel~\ref{tbl:matriks}.
+  \item Seluruh pekerjaan yang belum dijalankan (uji \emph{rollback} \texttt{I4}, \texttt{T-MQTT-05}, dan mode \texttt{live}) dilaporkan secara jujur sebagai butir terbuka pada Bagian 6 dan Tabel~\ref{tbl:matriks}.
   \item Seluruh pernyataan yang belum dapat diverifikasi ditandai eksplisit sebagai \texttt{[PERLU VERIFIKASI]} beserta alasannya.
   \item Arsip dan riwayat \emph{commit} repositori ini tidak memuat kata sandi, token, maupun kunci privat; tidak ada rahasia yang pernah ter-\emph{commit}.
 \end{enumerate}
@@ -339,7 +341,7 @@ Kami, seluruh anggota Kelompok 6 Kelas 5A, menyatakan dengan sesungguhnya bahwa:
 \vspace{0.8cm}
 \noindent
 \begin{tabularx}{\textwidth}{@{}XX@{}}
-Surabaya, 12 Desember 2026 & Surabaya, 12 Desember 2026 \\[1.3cm]
+Surabaya, 16 Desember 2026 & Surabaya, 16 Desember 2026 \\[1.3cm]
 \rule{5.4cm}{0.5pt} & \rule{5.4cm}{0.5pt} \\
 \textbf{Moreno Rizkihakiki} & \textbf{Muhammad Alif Al Ayyubi} \\
 {\small NRP 2042241088} & {\small NRP 2042241070} \\
@@ -348,4 +350,35 @@ Surabaya, 12 Desember 2026 & Surabaya, 12 Desember 2026 \\[1.3cm]
 
 \bibliographystyle{ieeetr}
 \bibliography{referensi}
+\clearpage
+\section{Lampiran: Bukti Pengujian Integrasi 5A--5C}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{gbr/bukti_integrasi_I2_daring.jpg}
+  \caption{Uji Integrasi \texttt{I2}: Perangkat \texttt{g06-b01} berstatus \textit{daring} pada dasbor \texttt{D1}, telemetri \textit{replay} masuk ke \texttt{D3}, dan layanan \textit{ingestion} aktif.}
+  \label{fig:bukti_i2_daring}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{gbr/bukti_integrasi_I3_ota_server.jpg}
+  \caption{Uji Integrasi \texttt{I3}: Pengiriman manifes dan seluruh potongan biner OTA dari \texttt{server\_ota.py}.}
+  \label{fig:bukti_i3_server}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{gbr/bukti_integrasi_D4_ota.png}
+  \caption{Uji Integrasi \texttt{I3}: Pemantauan status kampanye OTA pada panel \texttt{D4} dasbor 5C.}
+  \label{fig:bukti_d4_ota}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{gbr/bukti_integrasi_I6_lwt.jpg}
+  \caption{Uji Integrasi \texttt{I6}: Deteksi putus koneksi (\textit{exceeded timeout}) pada broker Mosquitto dan perubahan status \texttt{g06-b01} menjadi \textit{luring (hilang kontak / will)} pada panel \texttt{D1}.}
+  \label{fig:bukti_i6_lwt}
+\end{figure}
+
 \end{document}

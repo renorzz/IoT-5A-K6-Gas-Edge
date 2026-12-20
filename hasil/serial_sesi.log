@@ -10,7 +10,9 @@ Commands:
 
 ESP-ROM:esp32s3-20210327
 Build:Mar 27 2021
-rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOmode:DIO, clock div:2
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+mode:DIO, clock div:2
 load:0x3fce2820,len:0x158c
 load:0x403c8700,len:0xd24
 load:0x403cb700,len:0x2f34
@@ -35,82 +37,1248 @@ I (95) boot:  5 data_uci         Unknown data     01 82 00820000 00700000
 I (102) boot: End of partition table
 I (105) esp_image: segment 0: paddr=00420020 vaddr=3c060020 size=237b0h (145328) map
 I (148) esp_image: segment 1: paddr=004437d8 vaddr=3fc91a00 size=03034h ( 12340) load
-E (152) esp_image: invalid segment length 0xffffffff
-E (152) boot: OTA app partition slot 1 is not bootable
-I (154) esp_image: segment 0: paddr=00020020 vaddr=3c0e0020 size=4b96ch (309612) map
-I (238) esp_image: segment 1: paddr=0006b994 vaddr=3fc98200 size=04684h ( 18052) load
-I (243) esp_image: segment 2: paddr=00070020 vaddr=42000020 size=de5a0h (910752) map
-I (467) esp_image: segment 3: paddr=0014e5c8 vaddr=3fc9c884 size=00860h (  2144) load
-I (468) esp_image: segment 4: paddr=0014ee30 vaddr=40374000 size=141bch ( 82364) load
-I (502) boot: Loaded app from partition at offset 0x20000
-I (502) boot: Disabling RNG early entropy source...
-[0;32mI (512) cpu_start: Multicore app[0m
-[0;32mI (522) cpu_start: Pro cpu start user code[0m
-[0;32mI (522) cpu_start: cpu freq: 160000000 Hz[0m
-[0;32mI (522) app_init: Application information:[0m
-[0;32mI (525) app_init: Project name:     libespidf[0m
-[0;32mI (530) app_init: App version:      1[0m
-[0;32mI (534) app_init: Compile time:     Dec 15 2026 13:10:16[0m
-[0;32mI (540) app_init: ELF file SHA256:  33cb4e96c...[0m
-[0;32mI (546) app_init: ESP-IDF:          v5.3.3[0m
-[0;32mI (550) efuse_init: Min chip rev:     v0.0[0m
-[0;32mI (555) efuse_init: Max chip rev:     v0.99 [0m
-[0;32mI (560) efuse_init: Chip rev:         v0.2[0m
-[0;32mI (565) heap_init: Initializing. RAM available for dynamic allocation:[0m
-[0;32mI (572) heap_init: At 3FCA1428 len 000482E8 (288 KiB): RAM[0m
-[0;32mI (578) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
-[0;32mI (584) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
-[0;32mI (591) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
-[0;32mI (598) spi_flash: detected chip: generic[0m
-[0;32mI (601) spi_flash: flash io: dio[0m
-[0;33mW (606) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
-[0;32mI (616) sleep: Configure to isolate all GPIO pins in sleep state[0m
-[0;32mI (623) sleep: Enable automatic switching of GPIO sleep configuration[0m
-[0;32mI (631) main_task: Started on CPU0[0m
-[0;32mI (651) main_task: Calling app_main()[0m
-[0;32mI (671) pp: pp rom version: e7ae62f[0m
-[0;32mI (671) net80211: net80211 rom version: e7ae62f[0m
-I (681) wifi:wifi driver task: 3fcad788, prio:23, stack:6656, core=0
-I (691) wifi:wifi firmware version: b0b320f
-I (691) wifi:wifi certification version: v7.0
-I (691) wifi:config NVS flash: enabled
-I (691) wifi:config nano formating: disabled
-I (691) wifi:Init data frame dynamic rx buffer num: 32
-I (701) wifi:Init static rx mgmt buffer num: 5
-I (701) wifi:Init management short buffer num: 32
-I (711) wifi:Init dynamic tx buffer num: 32
-I (711) wifi:Init static tx FG buffer num: 2
-I (711) wifi:Init static rx buffer size: 1600
-I (721) wifi:Init static rx buffer num: 10
-I (721) wifi:Init dynamic rx buffer num: 32
-[0;32mI (731) wifi_init: rx ba win: 6[0m
-[0;32mI (731) wifi_init: accept mbox: 6[0m
-[0;32mI (731) wifi_init: tcpip mbox: 32[0m
-[0;32mI (741) wifi_init: udp mbox: 6[0m
-[0;32mI (741) wifi_init: tcp mbox: 6[0m
-[0;32mI (741) wifi_init: tcp tx win: 5760[0m
-[0;32mI (751) wifi_init: tcp rx win: 5760[0m
-[0;32mI (751) wifi_init: tcp mss: 1440[0m
-[0;32mI (761) wifi_init: WiFi IRAM OP enabled[0m
-[0;32mI (761) wifi_init: WiFi RX IRAM OP enabled[0m
-[0;32mI (771) phy_init: phy_version 700,8582a7fd,Feb 10 2025,20:13:11[0m
-I (811) wifi:mode : sta (98:c3:77:b4:7f:74)
-I (811) wifi:enable tsf
-[0;32mI (821) iot5_edge_5a::jaringan: Wi-Fi dimulai, menghubungkan ke SSID 'hypomone'...[0m
-I (3231) wifi:new:<11,0>, old:<1,0>, ap:<255,255>, sta:<11,0>, prof:1, snd_ch_cfg:0x0
-I (3231) wifi:state: init -> auth (0xb0)
-I (3251) wifi:state: auth -> assoc (0x0)
-I (3271) wifi:state: assoc -> run (0x10)
-I (3641) wifi:connected with hypomone, aid = 3, channel 11, BW20, bssid = 68:ff:7b:3d:58:0e
-I (3641) wifi:security: WPA2-PSK, phy: bgn, rssi: -72
-I (3641) wifi:pm start, type: 1
-
-I (3641) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us
-I (3651) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000
-I (3801) wifi:AP's beacon interval = 102400 us, DTIM period = 1
-I (3911) wifi:<ba-add>idx:0 (ifx:0, 68:ff:7b:3d:58:0e), tid:0, ssn:2, winSize:64
-[0;32mI (15161) esp_netif_handlers: sta ip: 192.168.0.110, mask: 255.255.255.0, gw: 192.168.0.1[0m
-[0;32mI (15161) iot5_edge_5a::jaringan: Wi-Fi terhubung dan antarmuka jaringan siap.[0m
-[0;32mI (15161) esp_idf_svc::sntp: Initializing[0m
-[0;32mI (15171) esp_idf_svc::sntp: Initialization complete[0m
-[0;32mI (15171) iot5_edge_5a::jaringan: Layanan SNTP aktif untuk sinkronisasi waktu UTC.[0m
+I (152) esp_image: segment 2: paddr=00446814 vaddr=40374000 size=09804h ( 38916) load
+I (163) esp_image: segment 3: paddr=00450020 vaddr=42000020 size=50e40h (331328) map
+I (245) esp_image: segment 4: paddr=004a0e68 vaddr=4037d804 size=04100h ( 16640) load
+I (256) boot: Loaded app from partition at offset 0x420000
+I (256) boot: Disabling RNG early entropy source...
+[0;32mI (266) cpu_start: Multicore app[0m
+[0;32mI (276) cpu_start: Pro cpu start user code[0m
+[0;32mI (276) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (276) app_init: Application information:[0m
+[0;32mI (279) app_init: Project name:     libespidf[0m
+[0;32mI (284) app_init: App version:      1[0m
+[0;32mI (288) app_init: Compile time:     Dec 11 2026 20:27:57[0m
+[0;32mI (294) app_init: ELF file SHA256:  a5629ef71...[0m
+[0;32mI (299) app_init: ESP-IDF:          v5.3.3[0m
+[0;32mI (304) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (309) efuse_init: Max chip rev:     v0.99 [0m
+[0;32mI (314) efuse_init: Chip rev:         v0.2[0m
+[0;32mI (319) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (326) heap_init: At 3FC953E0 len 00054330 (336 KiB): RAM[0m
+[0;32mI (332) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM[0m
+[0;32mI (338) heap_init: At 3FCF0000 len 00008000 (32 KiB): DRAM[0m
+[0;32mI (344) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM[0m
+[0;32mI (352) spi_flash: detected chip: generic[0m
+[0;32mI (355) spi_flash: flash io: dio[0m
+[0;33mW (360) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (370) sleep: Configure to isolate all GPIO pins in sleep state[0m
+[0;32mI (377) sleep: Enable automatic switching of GPIO sleep configuration[0m
+[0;32mI (384) main_task: Started on CPU0[0m
+[0;32mI (404) main_task: Calling app_main()[0m
+[0;32mI (2424) iot5_edge_5a: === MODE BENCH LOKAL M1/M4 (tanpa kredensial Wi-Fi/MQTT di .env) ===[0m
+[0;32mI (2424) iot5_edge_5a: Perangkat: tenant=g06, device_id=g06-b01, fw=0.1.0, slot_aktif=ota_1, model_sha256=7801c6df79cafe7504bc378fb8531eecaa3cd5a2b64146d6d51a208e8a104e88[0m
+[0;32mI (2434) iot5_edge_5a: Ukuran bobot terkompilasi: 12704 byte (batas anggaran: 65536 byte)[0m
+[0;32mI (2444) iot5_edge_5a::inferensi: UJI_ACUAN_CSV_HEADER:id,kampanye,py_gas1,papan_gas1,py_eth,papan_eth,selisih_maks_baris,latensi_us[0m
+[0;32mI (2454) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:0,0,23.344589,23.344511,6.819022,6.819024,0.000078,957[0m
+[0;32mI (2464) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:1,0,26.695433,26.695423,6.527008,6.527009,0.000010,522[0m
+[0;32mI (2474) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:2,0,294.521851,294.521973,6.230624,6.230619,0.000122,521[0m
+[0;32mI (2484) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:3,0,273.343323,273.343323,5.133923,5.133923,0.000000,525[0m
+[0;32mI (2494) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:4,0,251.050552,251.050522,6.081727,6.081728,0.000031,521[0m
+[0;32mI (2504) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:5,0,53.045082,53.045082,8.305354,8.305355,0.000001,520[0m
+[0;32mI (2514) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:6,0,16.646608,16.646648,6.261438,6.261440,0.000040,523[0m
+[0;32mI (2524) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:7,0,7.574326,7.574250,6.682471,6.682473,0.000076,524[0m
+[0;32mI (2534) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:8,0,5.290760,5.290850,6.353681,6.353681,0.000090,521[0m
+[0;32mI (2544) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:9,0,242.892197,242.892090,5.429951,5.429956,0.000107,522[0m
+[0;32mI (2554) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:10,0,40.930279,40.930363,8.149181,8.149181,0.000084,524[0m
+[0;32mI (2564) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:11,0,42.308067,42.307957,6.456542,6.456547,0.000111,521[0m
+[0;32mI (2574) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:12,0,37.027729,37.027775,6.735201,6.735200,0.000046,523[0m
+[0;32mI (2584) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:13,0,326.345001,326.344971,7.266157,7.266161,0.000031,524[0m
+[0;32mI (2594) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:14,0,72.229553,72.229683,10.657755,10.657754,0.000130,521[0m
+[0;32mI (2604) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:15,0,25.194206,25.194107,10.009100,10.009106,0.000099,521[0m
+[0;32mI (2614) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:16,0,0.000000,0.000000,10.212580,10.212580,0.000000,524[0m
+[0;32mI (2624) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:17,0,198.085449,198.085297,9.006357,9.006360,0.000153,520[0m
+[0;32mI (2634) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:18,0,244.017334,244.017380,9.319681,9.319676,0.000046,518[0m
+[0;32mI (2644) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:19,0,201.075302,201.075241,8.979468,8.979471,0.000061,524[0m
+[0;32mI (2664) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:20,0,79.072685,79.072609,10.014824,10.014825,0.000076,525[0m
+[0;32mI (2664) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:21,0,10.780870,10.780847,11.358644,11.358641,0.000024,527[0m
+[0;32mI (2674) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:22,0,241.030594,241.030670,9.863558,9.863557,0.000076,520[0m
+[0;32mI (2684) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:23,0,244.650726,244.650894,9.484912,9.484909,0.000168,525[0m
+[0;32mI (2694) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:24,0,28.284939,28.284895,11.364602,11.364605,0.000044,521[0m
+[0;32mI (2714) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:25,0,261.158417,261.158569,9.796791,9.796787,0.000153,529[0m
+[0;32mI (2724) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:26,0,267.522980,267.522980,10.003613,10.003613,0.000001,531[0m
+[0;32mI (2734) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:27,0,266.933289,266.933258,9.880755,9.880755,0.000031,522[0m
+[0;32mI (2744) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:28,0,251.343018,251.342911,3.947390,3.947395,0.000107,520[0m
+[0;32mI (2754) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:29,0,261.122803,261.122803,2.827725,2.827727,0.000001,525[0m
+[0;32mI (2764) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:30,0,0.222768,0.222766,0.753585,0.753584,0.000002,522[0m
+[0;32mI (2774) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:31,0,8.009336,8.009339,1.078628,1.078636,0.000007,521[0m
+[0;32mI (2784) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:32,0,17.519920,17.519945,1.855133,1.855136,0.000025,524[0m
+[0;32mI (2794) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:33,0,227.495255,227.495193,14.523837,14.523842,0.000061,523[0m
+[0;32mI (2804) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:34,0,231.192993,231.193115,11.504985,11.504978,0.000122,520[0m
+[0;32mI (2814) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:35,0,33.392715,33.392643,14.957273,14.957278,0.000072,525[0m
+[0;32mI (2824) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:36,0,0.000000,0.000000,10.238356,10.238355,0.000001,522[0m
+[0;32mI (2834) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:37,0,0.000000,0.000000,8.621803,8.621808,0.000005,521[0m
+[0;32mI (2844) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:38,0,0.654185,0.654185,0.000000,0.000000,0.000000,523[0m
+[0;32mI (2854) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:39,0,0.654185,0.654185,2.049218,2.049219,0.000001,523[0m
+[0;32mI (2874) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:40,0,0.000000,0.000000,10.192234,10.192234,0.000000,521[0m
+[0;32mI (2874) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:41,0,0.000000,0.000000,1.525086,1.525089,0.000004,528[0m
+[0;32mI (2884) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:42,0,0.654185,0.654185,1.258346,1.258346,0.000000,522[0m
+[0;32mI (2894) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:43,0,0.000000,0.000000,9.329233,9.329234,0.000001,525[0m
+[0;32mI (2904) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:44,0,0.000000,0.000000,6.330963,6.330963,0.000000,521[0m
+[0;32mI (2914) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:45,0,0.000000,0.000000,9.051308,9.051306,0.000002,522[0m
+[0;32mI (2924) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:46,0,4.588557,4.588544,4.687006,4.687003,0.000013,518[0m
+[0;32mI (2934) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:47,0,0.000000,0.000000,10.209655,10.209653,0.000002,527[0m
+[0;32mI (2944) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:48,0,262.905457,262.905334,8.388192,8.388197,0.000122,519[0m
+[0;32mI (2954) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:49,0,234.303696,234.303757,0.233858,0.233854,0.000061,524[0m
+[0;32mI (2964) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:50,0,240.742386,240.742340,0.000000,0.000000,0.000046,518[0m
+[0;32mI (2974) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:51,0,265.263062,265.263184,9.863981,9.863977,0.000122,529[0m
+[0;32mI (2984) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:52,0,179.518417,179.518402,1.983000,1.982998,0.000015,519[0m
+[0;32mI (2994) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:53,0,244.939590,244.939636,0.000000,0.000000,0.000046,525[0m
+[0;32mI (3004) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:54,0,0.000000,0.000000,3.995143,3.995142,0.000001,523[0m
+[0;32mI (3014) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:55,0,71.368164,71.368225,11.935508,11.935505,0.000061,524[0m
+[0;32mI (3024) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:56,0,11.459283,11.459277,2.516156,2.516155,0.000006,517[0m
+[0;32mI (3034) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:57,0,393.864075,393.864105,1.026580,1.026582,0.000031,530[0m
+[0;32mI (3044) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:58,0,0.654185,0.654185,0.921161,0.921167,0.000006,521[0m
+[0;32mI (3054) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:59,0,0.654185,0.654185,0.000000,0.000000,0.000000,524[0m
+[0;32mI (3074) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:60,1,0.000000,0.000000,0.000000,0.000000,0.000000,959[0m
+[0;32mI (3074) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:61,1,4.782519,4.782529,1.570321,1.570325,0.000010,497[0m
+[0;32mI (3084) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:62,1,0.000000,0.000000,3.321332,3.321329,0.000003,497[0m
+[0;32mI (3094) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:63,1,7.389924,7.390097,17.393192,17.393187,0.000173,504[0m
+[0;32mI (3104) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:64,1,14.674489,14.674505,9.831221,9.831222,0.000016,493[0m
+[0;32mI (3114) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:65,1,5.888040,5.888050,11.903333,11.903335,0.000010,505[0m
+[0;32mI (3124) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:66,1,0.000000,0.000000,1.243959,1.243951,0.000008,496[0m
+[0;32mI (3134) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:67,1,2.007875,2.007886,1.733614,1.733602,0.000012,504[0m
+[0;32mI (3144) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:68,1,4.915895,4.915920,2.664303,2.664302,0.000026,496[0m
+[0;32mI (3154) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:69,1,0.000000,0.000000,2.245049,2.245038,0.000011,504[0m
+[0;32mI (3164) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:70,1,10.318880,10.318838,16.118015,16.118010,0.000042,496[0m
+[0;32mI (3174) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:71,1,4.061023,4.061008,11.989097,11.989090,0.000014,504[0m
+[0;32mI (3184) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:72,1,0.000000,0.000000,0.446752,0.446758,0.000005,496[0m
+[0;32mI (3194) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:73,1,0.000000,0.000000,4.358159,4.358156,0.000003,504[0m
+[0;32mI (3204) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:74,1,0.000000,0.000000,2.718562,2.718566,0.000005,496[0m
+[0;32mI (3214) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:75,1,182.978058,182.978043,0.782407,0.782409,0.000015,505[0m
+[0;32mI (3224) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:76,1,107.969490,107.969467,7.570964,7.570964,0.000023,496[0m
+[0;32mI (3234) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:77,1,2.456574,2.456413,8.260835,8.260845,0.000160,504[0m
+[0;32mI (3244) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:78,1,4.104080,4.104068,8.669899,8.669902,0.000012,496[0m
+[0;32mI (3254) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:79,1,1.999169,1.999182,8.821653,8.821643,0.000013,505[0m
+[0;32mI (3274) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:80,1,123.593773,123.593719,8.224515,8.224514,0.000053,496[0m
+[0;32mI (3274) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:81,1,101.899124,101.899055,8.944618,8.944613,0.000069,505[0m
+[0;32mI (3284) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:82,1,103.595070,103.595001,7.767128,7.767124,0.000069,496[0m
+[0;32mI (3294) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:83,1,99.987671,99.987625,8.188922,8.188919,0.000046,504[0m
+[0;32mI (3304) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:84,1,102.574127,102.574074,8.489317,8.489318,0.000053,496[0m
+[0;32mI (3314) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:85,1,108.131966,108.131966,8.069060,8.069056,0.000005,504[0m
+[0;32mI (3324) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:86,1,0.000000,0.000000,9.464129,9.464125,0.000005,496[0m
+[0;32mI (3334) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:87,1,6.082819,6.082710,9.749394,9.749396,0.000109,505[0m
+[0;32mI (3344) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:88,1,1.811484,1.811489,9.713153,9.713146,0.000007,496[0m
+[0;32mI (3354) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:89,1,1.431760,1.431818,9.416502,9.416497,0.000057,504[0m
+[0;32mI (3364) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:90,1,4.232294,4.232308,9.737956,9.737947,0.000015,496[0m
+[0;32mI (3374) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:91,1,0.000000,0.000000,0.792751,0.792751,0.000000,508[0m
+[0;32mI (3384) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:92,1,0.000000,0.000000,2.854888,2.854890,0.000002,497[0m
+[0;32mI (3394) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:93,1,7.056663,7.056670,1.234724,1.234723,0.000008,505[0m
+[0;32mI (3404) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:94,1,8.440660,8.440562,1.553730,1.553730,0.000098,496[0m
+[0;32mI (3414) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:95,1,6.381474,6.381488,14.416512,14.416516,0.000013,505[0m
+[0;32mI (3424) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:96,1,0.000000,0.000000,0.000000,0.000000,0.000000,496[0m
+[0;32mI (3434) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:97,1,4.603055,4.602993,3.604826,3.604820,0.000062,497[0m
+[0;32mI (3444) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:98,1,11.998103,11.998101,1.279522,1.279530,0.000008,497[0m
+[0;32mI (3454) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:99,1,15.902212,15.902193,2.114797,2.114799,0.000019,503[0m
+[0;32mI (3474) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:100,1,12.052348,12.052367,1.923009,1.923005,0.000019,501[0m
+[0;32mI (3474) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:101,1,9.145707,9.145715,3.219920,3.219928,0.000008,504[0m
+[0;32mI (3484) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:102,1,154.929031,154.929123,3.122635,3.122636,0.000092,496[0m
+[0;32mI (3494) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:103,1,106.365402,106.365494,12.110961,12.110967,0.000092,504[0m
+[0;32mI (3504) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:104,1,107.595985,107.595924,9.669893,9.669890,0.000061,496[0m
+[0;32mI (3514) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:105,1,6.806030,6.806086,11.137070,11.137072,0.000056,504[0m
+[0;32mI (3524) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:106,1,3.417057,3.417013,9.534218,9.534204,0.000044,496[0m
+[0;32mI (3534) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:107,1,3.742566,3.742617,9.081511,9.081516,0.000052,505[0m
+[0;32mI (3544) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:108,1,0.833581,0.833578,9.196639,9.196647,0.000008,496[0m
+[0;32mI (3554) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:109,1,95.694214,95.694206,8.180675,8.180664,0.000010,504[0m
+[0;32mI (3564) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:110,1,111.051567,111.051476,6.775189,6.775193,0.000092,496[0m
+[0;32mI (3574) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:111,1,117.045235,117.045181,7.475964,7.475963,0.000053,511[0m
+[0;32mI (3584) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:112,1,92.326950,92.326866,8.066751,8.066747,0.000084,503[0m
+[0;32mI (3594) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:113,1,0.000000,0.000000,9.363679,9.363668,0.000010,504[0m
+[0;32mI (3604) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:114,1,46.203892,46.203846,0.000000,0.000000,0.000046,496[0m
+[0;32mI (3614) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:115,1,4.788908,4.788902,9.342772,9.342781,0.000010,505[0m
+[0;32mI (3624) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:116,1,3.711131,3.711226,12.008130,12.008128,0.000096,496[0m
+[0;32mI (3634) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:117,1,49.235291,49.235210,0.000000,0.000000,0.000080,505[0m
+[0;32mI (3644) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:118,1,149.325607,149.325638,0.000000,0.000000,0.000031,499[0m
+[0;32mI (3654) iot5_edge_5a::inferensi: UJI_ACUAN_CSV:119,1,174.307999,174.307999,0.064753,0.064748,0.000005,516[0m
+[0;32mI (3674) iot5_edge_5a: Uji vektor acuan (120 vektor): selisih_maks=0.000173 ppm, selisih_rerata=0.000022 ppm, melebihi_ambang=0, lulus=true[0m
+[0;32mI (3684) iot5_edge_5a::inferensi: BENCH_COLD_CACHE_US:919[0m
+[0;32mI (4204) iot5_edge_5a::inferensi: WAKTU_INF_CSV_HEADER:iterasi,latensi_us,cache_panas,cpu_mhz[0m
+[0;32mI (4204) iot5_edge_5a::inferensi: WAKTU_INF_CSV:0,492,true,160[0m
+[0;32mI (4214) iot5_edge_5a::inferensi: WAKTU_INF_CSV:1,492,true,160[0m
+[0;32mI (4214) iot5_edge_5a::inferensi: WAKTU_INF_CSV:2,492,true,160[0m
+[0;32mI (4224) iot5_edge_5a::inferensi: WAKTU_INF_CSV:3,492,true,160[0m
+[0;32mI (4234) iot5_edge_5a::inferensi: WAKTU_INF_CSV:4,492,true,160[0m
+[0;32mI (4234) iot5_edge_5a::inferensi: WAKTU_INF_CSV:5,492,true,160[0m
+[0;32mI (4244) iot5_edge_5a::inferensi: WAKTU_INF_CSV:6,492,true,160[0m
+[0;32mI (4254) iot5_edge_5a::inferensi: WAKTU_INF_CSV:7,493,true,160[0m
+[0;32mI (4254) iot5_edge_5a::inferensi: WAKTU_INF_CSV:8,492,true,160[0m
+[0;32mI (4264) iot5_edge_5a::inferensi: WAKTU_INF_CSV:9,492,true,160[0m
+[0;32mI (4274) iot5_edge_5a::inferensi: WAKTU_INF_CSV:10,493,true,160[0m
+[0;32mI (4274) iot5_edge_5a::inferensi: WAKTU_INF_CSV:11,492,true,160[0m
+[0;32mI (4284) iot5_edge_5a::inferensi: WAKTU_INF_CSV:12,492,true,160[0m
+[0;32mI (4294) iot5_edge_5a::inferensi: WAKTU_INF_CSV:13,492,true,160[0m
+[0;32mI (4294) iot5_edge_5a::inferensi: WAKTU_INF_CSV:14,492,true,160[0m
+[0;32mI (4304) iot5_edge_5a::inferensi: WAKTU_INF_CSV:15,492,true,160[0m
+[0;32mI (4304) iot5_edge_5a::inferensi: WAKTU_INF_CSV:16,492,true,160[0m
+[0;32mI (4314) iot5_edge_5a::inferensi: WAKTU_INF_CSV:17,492,true,160[0m
+[0;32mI (4324) iot5_edge_5a::inferensi: WAKTU_INF_CSV:18,493,true,160[0m
+[0;32mI (4324) iot5_edge_5a::inferensi: WAKTU_INF_CSV:19,500,true,160[0m
+[0;32mI (4334) iot5_edge_5a::inferensi: WAKTU_INF_CSV:20,492,true,160[0m
+[0;32mI (4344) iot5_edge_5a::inferensi: WAKTU_INF_CSV:21,492,true,160[0m
+[0;32mI (4344) iot5_edge_5a::inferensi: WAKTU_INF_CSV:22,493,true,160[0m
+[0;32mI (4354) iot5_edge_5a::inferensi: WAKTU_INF_CSV:23,493,true,160[0m
+[0;32mI (4364) iot5_edge_5a::inferensi: WAKTU_INF_CSV:24,492,true,160[0m
+[0;32mI (4374) iot5_edge_5a::inferensi: WAKTU_INF_CSV:25,492,true,160[0m
+[0;32mI (4374) iot5_edge_5a::inferensi: WAKTU_INF_CSV:26,492,true,160[0m
+[0;32mI (4384) iot5_edge_5a::inferensi: WAKTU_INF_CSV:27,492,true,160[0m
+[0;32mI (4384) iot5_edge_5a::inferensi: WAKTU_INF_CSV:28,492,true,160[0m
+[0;32mI (4394) iot5_edge_5a::inferensi: WAKTU_INF_CSV:29,493,true,160[0m
+[0;32mI (4404) iot5_edge_5a::inferensi: WAKTU_INF_CSV:30,492,true,160[0m
+[0;32mI (4404) iot5_edge_5a::inferensi: WAKTU_INF_CSV:31,492,true,160[0m
+[0;32mI (4414) iot5_edge_5a::inferensi: WAKTU_INF_CSV:32,492,true,160[0m
+[0;32mI (4424) iot5_edge_5a::inferensi: WAKTU_INF_CSV:33,492,true,160[0m
+[0;32mI (4424) iot5_edge_5a::inferensi: WAKTU_INF_CSV:34,493,true,160[0m
+[0;32mI (4434) iot5_edge_5a::inferensi: WAKTU_INF_CSV:35,493,true,160[0m
+[0;32mI (4444) iot5_edge_5a::inferensi: WAKTU_INF_CSV:36,492,true,160[0m
+[0;32mI (4444) iot5_edge_5a::inferensi: WAKTU_INF_CSV:37,492,true,160[0m
+[0;32mI (4454) iot5_edge_5a::inferensi: WAKTU_INF_CSV:38,492,true,160[0m
+[0;32mI (4464) iot5_edge_5a::inferensi: WAKTU_INF_CSV:39,501,true,160[0m
+[0;32mI (4464) iot5_edge_5a::inferensi: WAKTU_INF_CSV:40,493,true,160[0m
+[0;32mI (4474) iot5_edge_5a::inferensi: WAKTU_INF_CSV:41,492,true,160[0m
+[0;32mI (4484) iot5_edge_5a::inferensi: WAKTU_INF_CSV:42,492,true,160[0m
+[0;32mI (4484) iot5_edge_5a::inferensi: WAKTU_INF_CSV:43,492,true,160[0m
+[0;32mI (4494) iot5_edge_5a::inferensi: WAKTU_INF_CSV:44,492,true,160[0m
+[0;32mI (4504) iot5_edge_5a::inferensi: WAKTU_INF_CSV:45,492,true,160[0m
+[0;32mI (4504) iot5_edge_5a::inferensi: WAKTU_INF_CSV:46,492,true,160[0m
+[0;32mI (4514) iot5_edge_5a::inferensi: WAKTU_INF_CSV:47,493,true,160[0m
+[0;32mI (4524) iot5_edge_5a::inferensi: WAKTU_INF_CSV:48,493,true,160[0m
+[0;32mI (4524) iot5_edge_5a::inferensi: WAKTU_INF_CSV:49,492,true,160[0m
+[0;32mI (4544) iot5_edge_5a::inferensi: WAKTU_INF_CSV:50,493,true,160[0m
+[0;32mI (4544) iot5_edge_5a::inferensi: WAKTU_INF_CSV:51,493,true,160[0m
+[0;32mI (4544) iot5_edge_5a::inferensi: WAKTU_INF_CSV:52,492,true,160[0m
+[0;32mI (4554) iot5_edge_5a::inferensi: WAKTU_INF_CSV:53,492,true,160[0m
+[0;32mI (4564) iot5_edge_5a::inferensi: WAKTU_INF_CSV:54,492,true,160[0m
+[0;32mI (4564) iot5_edge_5a::inferensi: WAKTU_INF_CSV:55,492,true,160[0m
+[0;32mI (4574) iot5_edge_5a::inferensi: WAKTU_INF_CSV:56,492,true,160[0m
+[0;32mI (4584) iot5_edge_5a::inferensi: WAKTU_INF_CSV:57,492,true,160[0m
+[0;32mI (4584) iot5_edge_5a::inferensi: WAKTU_INF_CSV:58,493,true,160[0m
+[0;32mI (4594) iot5_edge_5a::inferensi: WAKTU_INF_CSV:59,501,true,160[0m
+[0;32mI (4604) iot5_edge_5a::inferensi: WAKTU_INF_CSV:60,492,true,160[0m
+[0;32mI (4604) iot5_edge_5a::inferensi: WAKTU_INF_CSV:61,492,true,160[0m
+[0;32mI (4614) iot5_edge_5a::inferensi: WAKTU_INF_CSV:62,492,true,160[0m
+[0;32mI (4614) iot5_edge_5a::inferensi: WAKTU_INF_CSV:63,492,true,160[0m
+[0;32mI (4624) iot5_edge_5a::inferensi: WAKTU_INF_CSV:64,493,true,160[0m
+[0;32mI (4634) iot5_edge_5a::inferensi: WAKTU_INF_CSV:65,493,true,160[0m
+[0;32mI (4634) iot5_edge_5a::inferensi: WAKTU_INF_CSV:66,492,true,160[0m
+[0;32mI (4644) iot5_edge_5a::inferensi: WAKTU_INF_CSV:67,492,true,160[0m
+[0;32mI (4654) iot5_edge_5a::inferensi: WAKTU_INF_CSV:68,492,true,160[0m
+[0;32mI (4654) iot5_edge_5a::inferensi: WAKTU_INF_CSV:69,492,true,160[0m
+[0;32mI (4664) iot5_edge_5a::inferensi: WAKTU_INF_CSV:70,493,true,160[0m
+[0;32mI (4674) iot5_edge_5a::inferensi: WAKTU_INF_CSV:71,492,true,160[0m
+[0;32mI (4674) iot5_edge_5a::inferensi: WAKTU_INF_CSV:72,492,true,160[0m
+[0;32mI (4684) iot5_edge_5a::inferensi: WAKTU_INF_CSV:73,492,true,160[0m
+[0;32mI (4694) iot5_edge_5a::inferensi: WAKTU_INF_CSV:74,492,true,160[0m
+[0;32mI (4704) iot5_edge_5a::inferensi: WAKTU_INF_CSV:75,492,true,160[0m
+[0;32mI (4704) iot5_edge_5a::inferensi: WAKTU_INF_CSV:76,493,true,160[0m
+[0;32mI (4714) iot5_edge_5a::inferensi: WAKTU_INF_CSV:77,493,true,160[0m
+[0;32mI (4714) iot5_edge_5a::inferensi: WAKTU_INF_CSV:78,492,true,160[0m
+[0;32mI (4724) iot5_edge_5a::inferensi: WAKTU_INF_CSV:79,492,true,160[0m
+[0;32mI (4734) iot5_edge_5a::inferensi: WAKTU_INF_CSV:80,501,true,160[0m
+[0;32mI (4734) iot5_edge_5a::inferensi: WAKTU_INF_CSV:81,493,true,160[0m
+[0;32mI (4744) iot5_edge_5a::inferensi: WAKTU_INF_CSV:82,492,true,160[0m
+[0;32mI (4754) iot5_edge_5a::inferensi: WAKTU_INF_CSV:83,492,true,160[0m
+[0;32mI (4754) iot5_edge_5a::inferensi: WAKTU_INF_CSV:84,492,true,160[0m
+[0;32mI (4764) iot5_edge_5a::inferensi: WAKTU_INF_CSV:85,492,true,160[0m
+[0;32mI (4774) iot5_edge_5a::inferensi: WAKTU_INF_CSV:86,492,true,160[0m
+[0;32mI (4774) iot5_edge_5a::inferensi: WAKTU_INF_CSV:87,492,true,160[0m
+[0;32mI (4784) iot5_edge_5a::inferensi: WAKTU_INF_CSV:88,493,true,160[0m
+[0;32mI (4794) iot5_edge_5a::inferensi: WAKTU_INF_CSV:89,493,true,160[0m
+[0;32mI (4794) iot5_edge_5a::inferensi: WAKTU_INF_CSV:90,492,true,160[0m
+[0;32mI (4804) iot5_edge_5a::inferensi: WAKTU_INF_CSV:91,492,true,160[0m
+[0;32mI (4814) iot5_edge_5a::inferensi: WAKTU_INF_CSV:92,493,true,160[0m
+[0;32mI (4814) iot5_edge_5a::inferensi: WAKTU_INF_CSV:93,493,true,160[0m
+[0;32mI (4824) iot5_edge_5a::inferensi: WAKTU_INF_CSV:94,492,true,160[0m
+[0;32mI (4834) iot5_edge_5a::inferensi: WAKTU_INF_CSV:95,492,true,160[0m
+[0;32mI (4834) iot5_edge_5a::inferensi: WAKTU_INF_CSV:96,492,true,160[0m
+[0;32mI (4844) iot5_edge_5a::inferensi: WAKTU_INF_CSV:97,492,true,160[0m
+[0;32mI (4854) iot5_edge_5a::inferensi: WAKTU_INF_CSV:98,492,true,160[0m
+[0;32mI (4854) iot5_edge_5a::inferensi: WAKTU_INF_CSV:99,492,true,160[0m
+[0;32mI (4874) iot5_edge_5a::inferensi: WAKTU_INF_CSV:100,501,true,160[0m
+[0;32mI (4874) iot5_edge_5a::inferensi: WAKTU_INF_CSV:101,492,true,160[0m
+[0;32mI (4874) iot5_edge_5a::inferensi: WAKTU_INF_CSV:102,492,true,160[0m
+[0;32mI (4884) iot5_edge_5a::inferensi: WAKTU_INF_CSV:103,492,true,160[0m
+[0;32mI (4894) iot5_edge_5a::inferensi: WAKTU_INF_CSV:104,492,true,160[0m
+[0;32mI (4894) iot5_edge_5a::inferensi: WAKTU_INF_CSV:105,493,true,160[0m
+[0;32mI (4904) iot5_edge_5a::inferensi: WAKTU_INF_CSV:106,493,true,160[0m
+[0;32mI (4914) iot5_edge_5a::inferensi: WAKTU_INF_CSV:107,492,true,160[0m
+[0;32mI (4914) iot5_edge_5a::inferensi: WAKTU_INF_CSV:108,492,true,160[0m
+[0;32mI (4924) iot5_edge_5a::inferensi: WAKTU_INF_CSV:109,492,true,160[0m
+[0;32mI (4934) iot5_edge_5a::inferensi: WAKTU_INF_CSV:110,493,true,160[0m
+[0;32mI (4934) iot5_edge_5a::inferensi: WAKTU_INF_CSV:111,492,true,160[0m
+[0;32mI (4944) iot5_edge_5a::inferensi: WAKTU_INF_CSV:112,492,true,160[0m
+[0;32mI (4954) iot5_edge_5a::inferensi: WAKTU_INF_CSV:113,492,true,160[0m
+[0;32mI (4954) iot5_edge_5a::inferensi: WAKTU_INF_CSV:114,492,true,160[0m
+[0;32mI (4964) iot5_edge_5a::inferensi: WAKTU_INF_CSV:115,492,true,160[0m
+[0;32mI (4974) iot5_edge_5a::inferensi: WAKTU_INF_CSV:116,493,true,160[0m
+[0;32mI (4974) iot5_edge_5a::inferensi: WAKTU_INF_CSV:117,493,true,160[0m
+[0;32mI (4984) iot5_edge_5a::inferensi: WAKTU_INF_CSV:118,492,true,160[0m
+[0;32mI (4994) iot5_edge_5a::inferensi: WAKTU_INF_CSV:119,492,true,160[0m
+[0;32mI (4994) iot5_edge_5a::inferensi: WAKTU_INF_CSV:120,500,true,160[0m
+[0;32mI (5004) iot5_edge_5a::inferensi: WAKTU_INF_CSV:121,492,true,160[0m
+[0;32mI (5014) iot5_edge_5a::inferensi: WAKTU_INF_CSV:122,492,true,160[0m
+[0;32mI (5014) iot5_edge_5a::inferensi: WAKTU_INF_CSV:123,493,true,160[0m
+[0;32mI (5024) iot5_edge_5a::inferensi: WAKTU_INF_CSV:124,493,true,160[0m
+[0;32mI (5044) iot5_edge_5a::inferensi: WAKTU_INF_CSV:125,492,true,160[0m
+[0;32mI (5044) iot5_edge_5a::inferensi: WAKTU_INF_CSV:126,492,true,160[0m
+[0;32mI (5044) iot5_edge_5a::inferensi: WAKTU_INF_CSV:127,492,true,160[0m
+[0;32mI (5054) iot5_edge_5a::inferensi: WAKTU_INF_CSV:128,492,true,160[0m
+[0;32mI (5054) iot5_edge_5a::inferensi: WAKTU_INF_CSV:129,492,true,160[0m
+[0;32mI (5064) iot5_edge_5a::inferensi: WAKTU_INF_CSV:130,493,true,160[0m
+[0;32mI (5074) iot5_edge_5a::inferensi: WAKTU_INF_CSV:131,492,true,160[0m
+[0;32mI (5074) iot5_edge_5a::inferensi: WAKTU_INF_CSV:132,492,true,160[0m
+[0;32mI (5084) iot5_edge_5a::inferensi: WAKTU_INF_CSV:133,492,true,160[0m
+[0;32mI (5094) iot5_edge_5a::inferensi: WAKTU_INF_CSV:134,492,true,160[0m
+[0;32mI (5094) iot5_edge_5a::inferensi: WAKTU_INF_CSV:135,493,true,160[0m
+[0;32mI (5104) iot5_edge_5a::inferensi: WAKTU_INF_CSV:136,493,true,160[0m
+[0;32mI (5114) iot5_edge_5a::inferensi: WAKTU_INF_CSV:137,492,true,160[0m
+[0;32mI (5114) iot5_edge_5a::inferensi: WAKTU_INF_CSV:138,492,true,160[0m
+[0;32mI (5124) iot5_edge_5a::inferensi: WAKTU_INF_CSV:139,492,true,160[0m
+[0;32mI (5134) iot5_edge_5a::inferensi: WAKTU_INF_CSV:140,501,true,160[0m
+[0;32mI (5134) iot5_edge_5a::inferensi: WAKTU_INF_CSV:141,493,true,160[0m
+[0;32mI (5144) iot5_edge_5a::inferensi: WAKTU_INF_CSV:142,492,true,160[0m
+[0;32mI (5154) iot5_edge_5a::inferensi: WAKTU_INF_CSV:143,492,true,160[0m
+[0;32mI (5154) iot5_edge_5a::inferensi: WAKTU_INF_CSV:144,492,true,160[0m
+[0;32mI (5164) iot5_edge_5a::inferensi: WAKTU_INF_CSV:145,492,true,160[0m
+[0;32mI (5174) iot5_edge_5a::inferensi: WAKTU_INF_CSV:146,492,true,160[0m
+[0;32mI (5174) iot5_edge_5a::inferensi: WAKTU_INF_CSV:147,492,true,160[0m
+[0;32mI (5184) iot5_edge_5a::inferensi: WAKTU_INF_CSV:148,493,true,160[0m
+[0;32mI (5194) iot5_edge_5a::inferensi: WAKTU_INF_CSV:149,493,true,160[0m
+[0;32mI (5204) iot5_edge_5a::inferensi: WAKTU_INF_CSV:150,492,true,160[0m
+[0;32mI (5204) iot5_edge_5a::inferensi: WAKTU_INF_CSV:151,492,true,160[0m
+[0;32mI (5214) iot5_edge_5a::inferensi: WAKTU_INF_CSV:152,493,true,160[0m
+[0;32mI (5214) iot5_edge_5a::inferensi: WAKTU_INF_CSV:153,493,true,160[0m
+[0;32mI (5224) iot5_edge_5a::inferensi: WAKTU_INF_CSV:154,492,true,160[0m
+[0;32mI (5234) iot5_edge_5a::inferensi: WAKTU_INF_CSV:155,492,true,160[0m
+[0;32mI (5234) iot5_edge_5a::inferensi: WAKTU_INF_CSV:156,492,true,160[0m
+[0;32mI (5244) iot5_edge_5a::inferensi: WAKTU_INF_CSV:157,492,true,160[0m
+[0;32mI (5254) iot5_edge_5a::inferensi: WAKTU_INF_CSV:158,492,true,160[0m
+[0;32mI (5254) iot5_edge_5a::inferensi: WAKTU_INF_CSV:159,492,true,160[0m
+[0;32mI (5264) iot5_edge_5a::inferensi: WAKTU_INF_CSV:160,501,true,160[0m
+[0;32mI (5274) iot5_edge_5a::inferensi: WAKTU_INF_CSV:161,492,true,160[0m
+[0;32mI (5274) iot5_edge_5a::inferensi: WAKTU_INF_CSV:162,492,true,160[0m
+[0;32mI (5284) iot5_edge_5a::inferensi: WAKTU_INF_CSV:163,492,true,160[0m
+[0;32mI (5294) iot5_edge_5a::inferensi: WAKTU_INF_CSV:164,492,true,160[0m
+[0;32mI (5294) iot5_edge_5a::inferensi: WAKTU_INF_CSV:165,493,true,160[0m
+[0;32mI (5304) iot5_edge_5a::inferensi: WAKTU_INF_CSV:166,493,true,160[0m
+[0;32mI (5314) iot5_edge_5a::inferensi: WAKTU_INF_CSV:167,492,true,160[0m
+[0;32mI (5314) iot5_edge_5a::inferensi: WAKTU_INF_CSV:168,492,true,160[0m
+[0;32mI (5324) iot5_edge_5a::inferensi: WAKTU_INF_CSV:169,492,true,160[0m
+[0;32mI (5334) iot5_edge_5a::inferensi: WAKTU_INF_CSV:170,493,true,160[0m
+[0;32mI (5334) iot5_edge_5a::inferensi: WAKTU_INF_CSV:171,492,true,160[0m
+[0;32mI (5344) iot5_edge_5a::inferensi: WAKTU_INF_CSV:172,492,true,160[0m
+[0;32mI (5354) iot5_edge_5a::inferensi: WAKTU_INF_CSV:173,492,true,160[0m
+[0;32mI (5354) iot5_edge_5a::inferensi: WAKTU_INF_CSV:174,492,true,160[0m
+[0;32mI (5374) iot5_edge_5a::inferensi: WAKTU_INF_CSV:175,492,true,160[0m
+[0;32mI (5374) iot5_edge_5a::inferensi: WAKTU_INF_CSV:176,493,true,160[0m
+[0;32mI (5374) iot5_edge_5a::inferensi: WAKTU_INF_CSV:177,493,true,160[0m
+[0;32mI (5384) iot5_edge_5a::inferensi: WAKTU_INF_CSV:178,492,true,160[0m
+[0;32mI (5394) iot5_edge_5a::inferensi: WAKTU_INF_CSV:179,492,true,160[0m
+[0;32mI (5394) iot5_edge_5a::inferensi: WAKTU_INF_CSV:180,500,true,160[0m
+[0;32mI (5404) iot5_edge_5a::inferensi: WAKTU_INF_CSV:181,492,true,160[0m
+[0;32mI (5414) iot5_edge_5a::inferensi: WAKTU_INF_CSV:182,493,true,160[0m
+[0;32mI (5414) iot5_edge_5a::inferensi: WAKTU_INF_CSV:183,492,true,160[0m
+[0;32mI (5424) iot5_edge_5a::inferensi: WAKTU_INF_CSV:184,492,true,160[0m
+[0;32mI (5434) iot5_edge_5a::inferensi: WAKTU_INF_CSV:185,492,true,160[0m
+[0;32mI (5434) iot5_edge_5a::inferensi: WAKTU_INF_CSV:186,492,true,160[0m
+[0;32mI (5444) iot5_edge_5a::inferensi: WAKTU_INF_CSV:187,492,true,160[0m
+[0;32mI (5454) iot5_edge_5a::inferensi: WAKTU_INF_CSV:188,492,true,160[0m
+[0;32mI (5454) iot5_edge_5a::inferensi: WAKTU_INF_CSV:189,492,true,160[0m
+[0;32mI (5464) iot5_edge_5a::inferensi: WAKTU_INF_CSV:190,493,true,160[0m
+[0;32mI (5474) iot5_edge_5a::inferensi: WAKTU_INF_CSV:191,492,true,160[0m
+[0;32mI (5474) iot5_edge_5a::inferensi: WAKTU_INF_CSV:192,492,true,160[0m
+[0;32mI (5484) iot5_edge_5a::inferensi: WAKTU_INF_CSV:193,493,true,160[0m
+[0;32mI (5494) iot5_edge_5a::inferensi: WAKTU_INF_CSV:194,492,true,160[0m
+[0;32mI (5494) iot5_edge_5a::inferensi: WAKTU_INF_CSV:195,492,true,160[0m
+[0;32mI (5504) iot5_edge_5a::inferensi: WAKTU_INF_CSV:196,492,true,160[0m
+[0;32mI (5514) iot5_edge_5a::inferensi: WAKTU_INF_CSV:197,492,true,160[0m
+[0;32mI (5514) iot5_edge_5a::inferensi: WAKTU_INF_CSV:198,492,true,160[0m
+[0;32mI (5524) iot5_edge_5a::inferensi: WAKTU_INF_CSV:199,492,true,160[0m
+[0;32mI (5544) iot5_edge_5a::inferensi: WAKTU_INF_CSV:200,501,true,160[0m
+[0;32mI (5544) iot5_edge_5a::inferensi: WAKTU_INF_CSV:201,492,true,160[0m
+[0;32mI (5544) iot5_edge_5a::inferensi: WAKTU_INF_CSV:202,492,true,160[0m
+[0;32mI (5554) iot5_edge_5a::inferensi: WAKTU_INF_CSV:203,492,true,160[0m
+[0;32mI (5554) iot5_edge_5a::inferensi: WAKTU_INF_CSV:204,492,true,160[0m
+[0;32mI (5564) iot5_edge_5a::inferensi: WAKTU_INF_CSV:205,493,true,160[0m
+[0;32mI (5574) iot5_edge_5a::inferensi: WAKTU_INF_CSV:206,493,true,160[0m
+[0;32mI (5574) iot5_edge_5a::inferensi: WAKTU_INF_CSV:207,492,true,160[0m
+[0;32mI (5584) iot5_edge_5a::inferensi: WAKTU_INF_CSV:208,492,true,160[0m
+[0;32mI (5594) iot5_edge_5a::inferensi: WAKTU_INF_CSV:209,492,true,160[0m
+[0;32mI (5594) iot5_edge_5a::inferensi: WAKTU_INF_CSV:210,493,true,160[0m
+[0;32mI (5604) iot5_edge_5a::inferensi: WAKTU_INF_CSV:211,492,true,160[0m
+[0;32mI (5614) iot5_edge_5a::inferensi: WAKTU_INF_CSV:212,492,true,160[0m
+[0;32mI (5614) iot5_edge_5a::inferensi: WAKTU_INF_CSV:213,492,true,160[0m
+[0;32mI (5624) iot5_edge_5a::inferensi: WAKTU_INF_CSV:214,492,true,160[0m
+[0;32mI (5634) iot5_edge_5a::inferensi: WAKTU_INF_CSV:215,492,true,160[0m
+[0;32mI (5634) iot5_edge_5a::inferensi: WAKTU_INF_CSV:216,493,true,160[0m
+[0;32mI (5644) iot5_edge_5a::inferensi: WAKTU_INF_CSV:217,493,true,160[0m
+[0;32mI (5654) iot5_edge_5a::inferensi: WAKTU_INF_CSV:218,492,true,160[0m
+[0;32mI (5654) iot5_edge_5a::inferensi: WAKTU_INF_CSV:219,492,true,160[0m
+[0;32mI (5664) iot5_edge_5a::inferensi: WAKTU_INF_CSV:220,492,true,160[0m
+[0;32mI (5674) iot5_edge_5a::inferensi: WAKTU_INF_CSV:221,501,true,160[0m
+[0;32mI (5674) iot5_edge_5a::inferensi: WAKTU_INF_CSV:222,493,true,160[0m
+[0;32mI (5684) iot5_edge_5a::inferensi: WAKTU_INF_CSV:223,492,true,160[0m
+[0;32mI (5694) iot5_edge_5a::inferensi: WAKTU_INF_CSV:224,492,true,160[0m
+[0;32mI (5704) iot5_edge_5a::inferensi: WAKTU_INF_CSV:225,492,true,160[0m
+[0;32mI (5704) iot5_edge_5a::inferensi: WAKTU_INF_CSV:226,492,true,160[0m
+[0;32mI (5714) iot5_edge_5a::inferensi: WAKTU_INF_CSV:227,492,true,160[0m
+[0;32mI (5714) iot5_edge_5a::inferensi: WAKTU_INF_CSV:228,492,true,160[0m
+[0;32mI (5724) iot5_edge_5a::inferensi: WAKTU_INF_CSV:229,493,true,160[0m
+[0;32mI (5734) iot5_edge_5a::inferensi: WAKTU_INF_CSV:230,493,true,160[0m
+[0;32mI (5734) iot5_edge_5a::inferensi: WAKTU_INF_CSV:231,492,true,160[0m
+[0;32mI (5744) iot5_edge_5a::inferensi: WAKTU_INF_CSV:232,493,true,160[0m
+[0;32mI (5754) iot5_edge_5a::inferensi: WAKTU_INF_CSV:233,493,true,160[0m
+[0;32mI (5754) iot5_edge_5a::inferensi: WAKTU_INF_CSV:234,492,true,160[0m
+[0;32mI (5764) iot5_edge_5a::inferensi: WAKTU_INF_CSV:235,492,true,160[0m
+[0;32mI (5774) iot5_edge_5a::inferensi: WAKTU_INF_CSV:236,492,true,160[0m
+[0;32mI (5774) iot5_edge_5a::inferensi: WAKTU_INF_CSV:237,492,true,160[0m
+[0;32mI (5784) iot5_edge_5a::inferensi: WAKTU_INF_CSV:238,492,true,160[0m
+[0;32mI (5794) iot5_edge_5a::inferensi: WAKTU_INF_CSV:239,492,true,160[0m
+[0;32mI (5794) iot5_edge_5a::inferensi: WAKTU_INF_CSV:240,493,true,160[0m
+[0;32mI (5804) iot5_edge_5a::inferensi: WAKTU_INF_CSV:241,501,true,160[0m
+[0;32mI (5814) iot5_edge_5a::inferensi: WAKTU_INF_CSV:242,492,true,160[0m
+[0;32mI (5814) iot5_edge_5a::inferensi: WAKTU_INF_CSV:243,492,true,160[0m
+[0;32mI (5824) iot5_edge_5a::inferensi: WAKTU_INF_CSV:244,492,true,160[0m
+[0;32mI (5834) iot5_edge_5a::inferensi: WAKTU_INF_CSV:245,492,true,160[0m
+[0;32mI (5834) iot5_edge_5a::inferensi: WAKTU_INF_CSV:246,493,true,160[0m
+[0;32mI (5844) iot5_edge_5a::inferensi: WAKTU_INF_CSV:247,492,true,160[0m
+[0;32mI (5854) iot5_edge_5a::inferensi: WAKTU_INF_CSV:248,492,true,160[0m
+[0;32mI (5854) iot5_edge_5a::inferensi: WAKTU_INF_CSV:249,492,true,160[0m
+[0;32mI (5874) iot5_edge_5a::inferensi: WAKTU_INF_CSV:250,492,true,160[0m
+[0;32mI (5874) iot5_edge_5a::inferensi: WAKTU_INF_CSV:251,493,true,160[0m
+[0;32mI (5874) iot5_edge_5a::inferensi: WAKTU_INF_CSV:252,492,true,160[0m
+[0;32mI (5884) iot5_edge_5a::inferensi: WAKTU_INF_CSV:253,492,true,160[0m
+[0;32mI (5894) iot5_edge_5a::inferensi: WAKTU_INF_CSV:254,492,true,160[0m
+[0;32mI (5894) iot5_edge_5a::inferensi: WAKTU_INF_CSV:255,492,true,160[0m
+[0;32mI (5904) iot5_edge_5a::inferensi: WAKTU_INF_CSV:256,492,true,160[0m
+[0;32mI (5914) iot5_edge_5a::inferensi: WAKTU_INF_CSV:257,493,true,160[0m
+[0;32mI (5914) iot5_edge_5a::inferensi: WAKTU_INF_CSV:258,492,true,160[0m
+[0;32mI (5924) iot5_edge_5a::inferensi: WAKTU_INF_CSV:259,492,true,160[0m
+[0;32mI (5934) iot5_edge_5a::inferensi: WAKTU_INF_CSV:260,492,true,160[0m
+[0;32mI (5944) iot5_edge_5a::inferensi: WAKTU_INF_CSV:261,500,true,160[0m
+[0;32mI (5944) iot5_edge_5a::inferensi: WAKTU_INF_CSV:262,493,true,160[0m
+[0;32mI (5954) iot5_edge_5a::inferensi: WAKTU_INF_CSV:263,493,true,160[0m
+[0;32mI (5964) iot5_edge_5a::inferensi: WAKTU_INF_CSV:264,492,true,160[0m
+[0;32mI (5964) iot5_edge_5a::inferensi: WAKTU_INF_CSV:265,492,true,160[0m
+[0;32mI (5974) iot5_edge_5a::inferensi: WAKTU_INF_CSV:266,492,true,160[0m
+[0;32mI (5984) iot5_edge_5a::inferensi: WAKTU_INF_CSV:267,492,true,160[0m
+[0;32mI (5984) iot5_edge_5a::inferensi: WAKTU_INF_CSV:268,492,true,160[0m
+[0;32mI (5994) iot5_edge_5a::inferensi: WAKTU_INF_CSV:269,492,true,160[0m
+[0;32mI (6004) iot5_edge_5a::inferensi: WAKTU_INF_CSV:270,493,true,160[0m
+[0;32mI (6004) iot5_edge_5a::inferensi: WAKTU_INF_CSV:271,493,true,160[0m
+[0;32mI (6014) iot5_edge_5a::inferensi: WAKTU_INF_CSV:272,492,true,160[0m
+[0;32mI (6024) iot5_edge_5a::inferensi: WAKTU_INF_CSV:273,492,true,160[0m
+[0;32mI (6024) iot5_edge_5a::inferensi: WAKTU_INF_CSV:274,493,true,160[0m
+[0;32mI (6044) iot5_edge_5a::inferensi: WAKTU_INF_CSV:275,493,true,160[0m
+[0;32mI (6044) iot5_edge_5a::inferensi: WAKTU_INF_CSV:276,492,true,160[0m
+[0;32mI (6044) iot5_edge_5a::inferensi: WAKTU_INF_CSV:277,492,true,160[0m
+[0;32mI (6054) iot5_edge_5a::inferensi: WAKTU_INF_CSV:278,492,true,160[0m
+[0;32mI (6064) iot5_edge_5a::inferensi: WAKTU_INF_CSV:279,492,true,160[0m
+[0;32mI (6064) iot5_edge_5a::inferensi: WAKTU_INF_CSV:280,492,true,160[0m
+[0;32mI (6074) iot5_edge_5a::inferensi: WAKTU_INF_CSV:281,501,true,160[0m
+[0;32mI (6084) iot5_edge_5a::inferensi: WAKTU_INF_CSV:282,492,true,160[0m
+[0;32mI (6084) iot5_edge_5a::inferensi: WAKTU_INF_CSV:283,492,true,160[0m
+[0;32mI (6094) iot5_edge_5a::inferensi: WAKTU_INF_CSV:284,492,true,160[0m
+[0;32mI (6104) iot5_edge_5a::inferensi: WAKTU_INF_CSV:285,492,true,160[0m
+[0;32mI (6104) iot5_edge_5a::inferensi: WAKTU_INF_CSV:286,492,true,160[0m
+[0;32mI (6114) iot5_edge_5a::inferensi: WAKTU_INF_CSV:287,493,true,160[0m
+[0;32mI (6124) iot5_edge_5a::inferensi: WAKTU_INF_CSV:288,493,true,160[0m
+[0;32mI (6124) iot5_edge_5a::inferensi: WAKTU_INF_CSV:289,492,true,160[0m
+[0;32mI (6134) iot5_edge_5a::inferensi: WAKTU_INF_CSV:290,492,true,160[0m
+[0;32mI (6144) iot5_edge_5a::inferensi: WAKTU_INF_CSV:291,493,true,160[0m
+[0;32mI (6144) iot5_edge_5a::inferensi: WAKTU_INF_CSV:292,492,true,160[0m
+[0;32mI (6154) iot5_edge_5a::inferensi: WAKTU_INF_CSV:293,492,true,160[0m
+[0;32mI (6164) iot5_edge_5a::inferensi: WAKTU_INF_CSV:294,492,true,160[0m
+[0;32mI (6164) iot5_edge_5a::inferensi: WAKTU_INF_CSV:295,492,true,160[0m
+[0;32mI (6174) iot5_edge_5a::inferensi: WAKTU_INF_CSV:296,492,true,160[0m
+[0;32mI (6184) iot5_edge_5a::inferensi: WAKTU_INF_CSV:297,493,true,160[0m
+[0;32mI (6184) iot5_edge_5a::inferensi: WAKTU_INF_CSV:298,493,true,160[0m
+[0;32mI (6194) iot5_edge_5a::inferensi: WAKTU_INF_CSV:299,492,true,160[0m
+[0;32mI (6214) iot5_edge_5a::inferensi: WAKTU_INF_CSV:300,492,true,160[0m
+[0;32mI (6214) iot5_edge_5a::inferensi: WAKTU_INF_CSV:301,500,true,160[0m
+[0;32mI (6214) iot5_edge_5a::inferensi: WAKTU_INF_CSV:302,493,true,160[0m
+[0;32mI (6224) iot5_edge_5a::inferensi: WAKTU_INF_CSV:303,493,true,160[0m
+[0;32mI (6224) iot5_edge_5a::inferensi: WAKTU_INF_CSV:304,492,true,160[0m
+[0;32mI (6234) iot5_edge_5a::inferensi: WAKTU_INF_CSV:305,492,true,160[0m
+[0;32mI (6244) iot5_edge_5a::inferensi: WAKTU_INF_CSV:306,492,true,160[0m
+[0;32mI (6244) iot5_edge_5a::inferensi: WAKTU_INF_CSV:307,492,true,160[0m
+[0;32mI (6254) iot5_edge_5a::inferensi: WAKTU_INF_CSV:308,492,true,160[0m
+[0;32mI (6264) iot5_edge_5a::inferensi: WAKTU_INF_CSV:309,492,true,160[0m
+[0;32mI (6264) iot5_edge_5a::inferensi: WAKTU_INF_CSV:310,493,true,160[0m
+[0;32mI (6274) iot5_edge_5a::inferensi: WAKTU_INF_CSV:311,493,true,160[0m
+[0;32mI (6284) iot5_edge_5a::inferensi: WAKTU_INF_CSV:312,492,true,160[0m
+[0;32mI (6284) iot5_edge_5a::inferensi: WAKTU_INF_CSV:313,492,true,160[0m
+[0;32mI (6294) iot5_edge_5a::inferensi: WAKTU_INF_CSV:314,493,true,160[0m
+[0;32mI (6304) iot5_edge_5a::inferensi: WAKTU_INF_CSV:315,493,true,160[0m
+[0;32mI (6304) iot5_edge_5a::inferensi: WAKTU_INF_CSV:316,492,true,160[0m
+[0;32mI (6314) iot5_edge_5a::inferensi: WAKTU_INF_CSV:317,492,true,160[0m
+[0;32mI (6324) iot5_edge_5a::inferensi: WAKTU_INF_CSV:318,492,true,160[0m
+[0;32mI (6324) iot5_edge_5a::inferensi: WAKTU_INF_CSV:319,492,true,160[0m
+[0;32mI (6334) iot5_edge_5a::inferensi: WAKTU_INF_CSV:320,492,true,160[0m
+[0;32mI (6344) iot5_edge_5a::inferensi: WAKTU_INF_CSV:321,501,true,160[0m
+[0;32mI (6344) iot5_edge_5a::inferensi: WAKTU_INF_CSV:322,492,true,160[0m
+[0;32mI (6354) iot5_edge_5a::inferensi: WAKTU_INF_CSV:323,492,true,160[0m
+[0;32mI (6364) iot5_edge_5a::inferensi: WAKTU_INF_CSV:324,492,true,160[0m
+[0;32mI (6374) iot5_edge_5a::inferensi: WAKTU_INF_CSV:325,492,true,160[0m
+[0;32mI (6374) iot5_edge_5a::inferensi: WAKTU_INF_CSV:326,492,true,160[0m
+[0;32mI (6384) iot5_edge_5a::inferensi: WAKTU_INF_CSV:327,493,true,160[0m
+[0;32mI (6384) iot5_edge_5a::inferensi: WAKTU_INF_CSV:328,493,true,160[0m
+[0;32mI (6394) iot5_edge_5a::inferensi: WAKTU_INF_CSV:329,492,true,160[0m
+[0;32mI (6404) iot5_edge_5a::inferensi: WAKTU_INF_CSV:330,492,true,160[0m
+[0;32mI (6404) iot5_edge_5a::inferensi: WAKTU_INF_CSV:331,493,true,160[0m
+[0;32mI (6414) iot5_edge_5a::inferensi: WAKTU_INF_CSV:332,493,true,160[0m
+[0;32mI (6424) iot5_edge_5a::inferensi: WAKTU_INF_CSV:333,492,true,160[0m
+[0;32mI (6424) iot5_edge_5a::inferensi: WAKTU_INF_CSV:334,492,true,160[0m
+[0;32mI (6434) iot5_edge_5a::inferensi: WAKTU_INF_CSV:335,492,true,160[0m
+[0;32mI (6444) iot5_edge_5a::inferensi: WAKTU_INF_CSV:336,492,true,160[0m
+[0;32mI (6444) iot5_edge_5a::inferensi: WAKTU_INF_CSV:337,492,true,160[0m
+[0;32mI (6454) iot5_edge_5a::inferensi: WAKTU_INF_CSV:338,492,true,160[0m
+[0;32mI (6464) iot5_edge_5a::inferensi: WAKTU_INF_CSV:339,493,true,160[0m
+[0;32mI (6464) iot5_edge_5a::inferensi: WAKTU_INF_CSV:340,493,true,160[0m
+[0;32mI (6474) iot5_edge_5a::inferensi: WAKTU_INF_CSV:341,500,true,160[0m
+[0;32mI (6484) iot5_edge_5a::inferensi: WAKTU_INF_CSV:342,492,true,160[0m
+[0;32mI (6484) iot5_edge_5a::inferensi: WAKTU_INF_CSV:343,492,true,160[0m
+[0;32mI (6494) iot5_edge_5a::inferensi: WAKTU_INF_CSV:344,493,true,160[0m
+[0;32mI (6504) iot5_edge_5a::inferensi: WAKTU_INF_CSV:345,493,true,160[0m
+[0;32mI (6504) iot5_edge_5a::inferensi: WAKTU_INF_CSV:346,492,true,160[0m
+[0;32mI (6514) iot5_edge_5a::inferensi: WAKTU_INF_CSV:347,492,true,160[0m
+[0;32mI (6524) iot5_edge_5a::inferensi: WAKTU_INF_CSV:348,492,true,160[0m
+[0;32mI (6524) iot5_edge_5a::inferensi: WAKTU_INF_CSV:349,492,true,160[0m
+[0;32mI (6544) iot5_edge_5a::inferensi: WAKTU_INF_CSV:350,492,true,160[0m
+[0;32mI (6544) iot5_edge_5a::inferensi: WAKTU_INF_CSV:351,493,true,160[0m
+[0;32mI (6544) iot5_edge_5a::inferensi: WAKTU_INF_CSV:352,492,true,160[0m
+[0;32mI (6554) iot5_edge_5a::inferensi: WAKTU_INF_CSV:353,492,true,160[0m
+[0;32mI (6564) iot5_edge_5a::inferensi: WAKTU_INF_CSV:354,493,true,160[0m
+[0;32mI (6564) iot5_edge_5a::inferensi: WAKTU_INF_CSV:355,493,true,160[0m
+[0;32mI (6574) iot5_edge_5a::inferensi: WAKTU_INF_CSV:356,492,true,160[0m
+[0;32mI (6584) iot5_edge_5a::inferensi: WAKTU_INF_CSV:357,492,true,160[0m
+[0;32mI (6584) iot5_edge_5a::inferensi: WAKTU_INF_CSV:358,492,true,160[0m
+[0;32mI (6594) iot5_edge_5a::inferensi: WAKTU_INF_CSV:359,492,true,160[0m
+[0;32mI (6604) iot5_edge_5a::inferensi: WAKTU_INF_CSV:360,492,true,160[0m
+[0;32mI (6604) iot5_edge_5a::inferensi: WAKTU_INF_CSV:361,501,true,160[0m
+[0;32mI (6614) iot5_edge_5a::inferensi: WAKTU_INF_CSV:362,492,true,160[0m
+[0;32mI (6624) iot5_edge_5a::inferensi: WAKTU_INF_CSV:363,492,true,160[0m
+[0;32mI (6624) iot5_edge_5a::inferensi: WAKTU_INF_CSV:364,492,true,160[0m
+[0;32mI (6634) iot5_edge_5a::inferensi: WAKTU_INF_CSV:365,492,true,160[0m
+[0;32mI (6644) iot5_edge_5a::inferensi: WAKTU_INF_CSV:366,492,true,160[0m
+[0;32mI (6644) iot5_edge_5a::inferensi: WAKTU_INF_CSV:367,493,true,160[0m
+[0;32mI (6654) iot5_edge_5a::inferensi: WAKTU_INF_CSV:368,493,true,160[0m
+[0;32mI (6664) iot5_edge_5a::inferensi: WAKTU_INF_CSV:369,492,true,160[0m
+[0;32mI (6664) iot5_edge_5a::inferensi: WAKTU_INF_CSV:370,492,true,160[0m
+[0;32mI (6674) iot5_edge_5a::inferensi: WAKTU_INF_CSV:371,492,true,160[0m
+[0;32mI (6684) iot5_edge_5a::inferensi: WAKTU_INF_CSV:372,492,true,160[0m
+[0;32mI (6684) iot5_edge_5a::inferensi: WAKTU_INF_CSV:373,492,true,160[0m
+[0;32mI (6694) iot5_edge_5a::inferensi: WAKTU_INF_CSV:374,493,true,160[0m
+[0;32mI (6714) iot5_edge_5a::inferensi: WAKTU_INF_CSV:375,493,true,160[0m
+[0;32mI (6714) iot5_edge_5a::inferensi: WAKTU_INF_CSV:376,492,true,160[0m
+[0;32mI (6714) iot5_edge_5a::inferensi: WAKTU_INF_CSV:377,492,true,160[0m
+[0;32mI (6724) iot5_edge_5a::inferensi: WAKTU_INF_CSV:378,492,true,160[0m
+[0;32mI (6724) iot5_edge_5a::inferensi: WAKTU_INF_CSV:379,492,true,160[0m
+[0;32mI (6734) iot5_edge_5a::inferensi: WAKTU_INF_CSV:380,492,true,160[0m
+[0;32mI (6744) iot5_edge_5a::inferensi: WAKTU_INF_CSV:381,492,true,160[0m
+[0;32mI (6744) iot5_edge_5a::inferensi: WAKTU_INF_CSV:382,501,true,160[0m
+[0;32mI (6754) iot5_edge_5a::inferensi: WAKTU_INF_CSV:383,492,true,160[0m
+[0;32mI (6764) iot5_edge_5a::inferensi: WAKTU_INF_CSV:384,492,true,160[0m
+[0;32mI (6764) iot5_edge_5a::inferensi: WAKTU_INF_CSV:385,492,true,160[0m
+[0;32mI (6774) iot5_edge_5a::inferensi: WAKTU_INF_CSV:386,492,true,160[0m
+[0;32mI (6784) iot5_edge_5a::inferensi: WAKTU_INF_CSV:387,493,true,160[0m
+[0;32mI (6784) iot5_edge_5a::inferensi: WAKTU_INF_CSV:388,493,true,160[0m
+[0;32mI (6794) iot5_edge_5a::inferensi: WAKTU_INF_CSV:389,492,true,160[0m
+[0;32mI (6804) iot5_edge_5a::inferensi: WAKTU_INF_CSV:390,492,true,160[0m
+[0;32mI (6804) iot5_edge_5a::inferensi: WAKTU_INF_CSV:391,492,true,160[0m
+[0;32mI (6814) iot5_edge_5a::inferensi: WAKTU_INF_CSV:392,493,true,160[0m
+[0;32mI (6824) iot5_edge_5a::inferensi: WAKTU_INF_CSV:393,492,true,160[0m
+[0;32mI (6824) iot5_edge_5a::inferensi: WAKTU_INF_CSV:394,492,true,160[0m
+[0;32mI (6834) iot5_edge_5a::inferensi: WAKTU_INF_CSV:395,492,true,160[0m
+[0;32mI (6844) iot5_edge_5a::inferensi: WAKTU_INF_CSV:396,492,true,160[0m
+[0;32mI (6844) iot5_edge_5a::inferensi: WAKTU_INF_CSV:397,492,true,160[0m
+[0;32mI (6854) iot5_edge_5a::inferensi: WAKTU_INF_CSV:398,492,true,160[0m
+[0;32mI (6864) iot5_edge_5a::inferensi: WAKTU_INF_CSV:399,492,true,160[0m
+[0;32mI (6874) iot5_edge_5a::inferensi: WAKTU_INF_CSV:400,493,true,160[0m
+[0;32mI (6874) iot5_edge_5a::inferensi: WAKTU_INF_CSV:401,493,true,160[0m
+[0;32mI (6884) iot5_edge_5a::inferensi: WAKTU_INF_CSV:402,500,true,160[0m
+[0;32mI (6884) iot5_edge_5a::inferensi: WAKTU_INF_CSV:403,492,true,160[0m
+[0;32mI (6894) iot5_edge_5a::inferensi: WAKTU_INF_CSV:404,492,true,160[0m
+[0;32mI (6904) iot5_edge_5a::inferensi: WAKTU_INF_CSV:405,493,true,160[0m
+[0;32mI (6904) iot5_edge_5a::inferensi: WAKTU_INF_CSV:406,493,true,160[0m
+[0;32mI (6914) iot5_edge_5a::inferensi: WAKTU_INF_CSV:407,492,true,160[0m
+[0;32mI (6924) iot5_edge_5a::inferensi: WAKTU_INF_CSV:408,492,true,160[0m
+[0;32mI (6924) iot5_edge_5a::inferensi: WAKTU_INF_CSV:409,492,true,160[0m
+[0;32mI (6934) iot5_edge_5a::inferensi: WAKTU_INF_CSV:410,492,true,160[0m
+[0;32mI (6944) iot5_edge_5a::inferensi: WAKTU_INF_CSV:411,492,true,160[0m
+[0;32mI (6944) iot5_edge_5a::inferensi: WAKTU_INF_CSV:412,493,true,160[0m
+[0;32mI (6954) iot5_edge_5a::inferensi: WAKTU_INF_CSV:413,492,true,160[0m
+[0;32mI (6964) iot5_edge_5a::inferensi: WAKTU_INF_CSV:414,492,true,160[0m
+[0;32mI (6964) iot5_edge_5a::inferensi: WAKTU_INF_CSV:415,492,true,160[0m
+[0;32mI (6974) iot5_edge_5a::inferensi: WAKTU_INF_CSV:416,493,true,160[0m
+[0;32mI (6984) iot5_edge_5a::inferensi: WAKTU_INF_CSV:417,493,true,160[0m
+[0;32mI (6984) iot5_edge_5a::inferensi: WAKTU_INF_CSV:418,492,true,160[0m
+[0;32mI (6994) iot5_edge_5a::inferensi: WAKTU_INF_CSV:419,492,true,160[0m
+[0;32mI (7004) iot5_edge_5a::inferensi: WAKTU_INF_CSV:420,492,true,160[0m
+[0;32mI (7004) iot5_edge_5a::inferensi: WAKTU_INF_CSV:421,492,true,160[0m
+[0;32mI (7014) iot5_edge_5a::inferensi: WAKTU_INF_CSV:422,501,true,160[0m
+[0;32mI (7024) iot5_edge_5a::inferensi: WAKTU_INF_CSV:423,492,true,160[0m
+[0;32mI (7024) iot5_edge_5a::inferensi: WAKTU_INF_CSV:424,492,true,160[0m
+[0;32mI (7044) iot5_edge_5a::inferensi: WAKTU_INF_CSV:425,492,true,160[0m
+[0;32mI (7044) iot5_edge_5a::inferensi: WAKTU_INF_CSV:426,492,true,160[0m
+[0;32mI (7044) iot5_edge_5a::inferensi: WAKTU_INF_CSV:427,492,true,160[0m
+[0;32mI (7054) iot5_edge_5a::inferensi: WAKTU_INF_CSV:428,492,true,160[0m
+[0;32mI (7064) iot5_edge_5a::inferensi: WAKTU_INF_CSV:429,493,true,160[0m
+[0;32mI (7064) iot5_edge_5a::inferensi: WAKTU_INF_CSV:430,493,true,160[0m
+[0;32mI (7074) iot5_edge_5a::inferensi: WAKTU_INF_CSV:431,492,true,160[0m
+[0;32mI (7084) iot5_edge_5a::inferensi: WAKTU_INF_CSV:432,493,true,160[0m
+[0;32mI (7084) iot5_edge_5a::inferensi: WAKTU_INF_CSV:433,493,true,160[0m
+[0;32mI (7094) iot5_edge_5a::inferensi: WAKTU_INF_CSV:434,492,true,160[0m
+[0;32mI (7104) iot5_edge_5a::inferensi: WAKTU_INF_CSV:435,492,true,160[0m
+[0;32mI (7104) iot5_edge_5a::inferensi: WAKTU_INF_CSV:436,492,true,160[0m
+[0;32mI (7114) iot5_edge_5a::inferensi: WAKTU_INF_CSV:437,492,true,160[0m
+[0;32mI (7124) iot5_edge_5a::inferensi: WAKTU_INF_CSV:438,492,true,160[0m
+[0;32mI (7124) iot5_edge_5a::inferensi: WAKTU_INF_CSV:439,492,true,160[0m
+[0;32mI (7134) iot5_edge_5a::inferensi: WAKTU_INF_CSV:440,493,true,160[0m
+[0;32mI (7144) iot5_edge_5a::inferensi: WAKTU_INF_CSV:441,493,true,160[0m
+[0;32mI (7144) iot5_edge_5a::inferensi: WAKTU_INF_CSV:442,500,true,160[0m
+[0;32mI (7154) iot5_edge_5a::inferensi: WAKTU_INF_CSV:443,492,true,160[0m
+[0;32mI (7164) iot5_edge_5a::inferensi: WAKTU_INF_CSV:444,492,true,160[0m
+[0;32mI (7164) iot5_edge_5a::inferensi: WAKTU_INF_CSV:445,492,true,160[0m
+[0;32mI (7174) iot5_edge_5a::inferensi: WAKTU_INF_CSV:446,493,true,160[0m
+[0;32mI (7184) iot5_edge_5a::inferensi: WAKTU_INF_CSV:447,492,true,160[0m
+[0;32mI (7184) iot5_edge_5a::inferensi: WAKTU_INF_CSV:448,492,true,160[0m
+[0;32mI (7194) iot5_edge_5a::inferensi: WAKTU_INF_CSV:449,492,true,160[0m
+[0;32mI (7214) iot5_edge_5a::inferensi: WAKTU_INF_CSV:450,492,true,160[0m
+[0;32mI (7214) iot5_edge_5a::inferensi: WAKTU_INF_CSV:451,492,true,160[0m
+[0;32mI (7214) iot5_edge_5a::inferensi: WAKTU_INF_CSV:452,493,true,160[0m
+[0;32mI (7224) iot5_edge_5a::inferensi: WAKTU_INF_CSV:453,492,true,160[0m
+[0;32mI (7224) iot5_edge_5a::inferensi: WAKTU_INF_CSV:454,492,true,160[0m
+[0;32mI (7234) iot5_edge_5a::inferensi: WAKTU_INF_CSV:455,492,true,160[0m
+[0;32mI (7244) iot5_edge_5a::inferensi: WAKTU_INF_CSV:456,492,true,160[0m
+[0;32mI (7244) iot5_edge_5a::inferensi: WAKTU_INF_CSV:457,492,true,160[0m
+[0;32mI (7254) iot5_edge_5a::inferensi: WAKTU_INF_CSV:458,493,true,160[0m
+[0;32mI (7264) iot5_edge_5a::inferensi: WAKTU_INF_CSV:459,493,true,160[0m
+[0;32mI (7274) iot5_edge_5a::inferensi: WAKTU_INF_CSV:460,492,true,160[0m
+[0;32mI (7274) iot5_edge_5a::inferensi: WAKTU_INF_CSV:461,492,true,160[0m
+[0;32mI (7284) iot5_edge_5a::inferensi: WAKTU_INF_CSV:462,500,true,160[0m
+[0;32mI (7294) iot5_edge_5a::inferensi: WAKTU_INF_CSV:463,492,true,160[0m
+[0;32mI (7294) iot5_edge_5a::inferensi: WAKTU_INF_CSV:464,493,true,160[0m
+[0;32mI (7304) iot5_edge_5a::inferensi: WAKTU_INF_CSV:465,493,true,160[0m
+[0;32mI (7314) iot5_edge_5a::inferensi: WAKTU_INF_CSV:466,492,true,160[0m
+[0;32mI (7314) iot5_edge_5a::inferensi: WAKTU_INF_CSV:467,492,true,160[0m
+[0;32mI (7324) iot5_edge_5a::inferensi: WAKTU_INF_CSV:468,492,true,160[0m
+[0;32mI (7334) iot5_edge_5a::inferensi: WAKTU_INF_CSV:469,492,true,160[0m
+[0;32mI (7334) iot5_edge_5a::inferensi: WAKTU_INF_CSV:470,492,true,160[0m
+[0;32mI (7344) iot5_edge_5a::inferensi: WAKTU_INF_CSV:471,492,true,160[0m
+[0;32mI (7354) iot5_edge_5a::inferensi: WAKTU_INF_CSV:472,493,true,160[0m
+[0;32mI (7354) iot5_edge_5a::inferensi: WAKTU_INF_CSV:473,492,true,160[0m
+[0;32mI (7364) iot5_edge_5a::inferensi: WAKTU_INF_CSV:474,493,true,160[0m
+[0;32mI (7384) iot5_edge_5a::inferensi: WAKTU_INF_CSV:475,493,true,160[0m
+[0;32mI (7384) iot5_edge_5a::inferensi: WAKTU_INF_CSV:476,492,true,160[0m
+[0;32mI (7384) iot5_edge_5a::inferensi: WAKTU_INF_CSV:477,492,true,160[0m
+[0;32mI (7394) iot5_edge_5a::inferensi: WAKTU_INF_CSV:478,492,true,160[0m
+[0;32mI (7394) iot5_edge_5a::inferensi: WAKTU_INF_CSV:479,492,true,160[0m
+[0;32mI (7404) iot5_edge_5a::inferensi: WAKTU_INF_CSV:480,492,true,160[0m
+[0;32mI (7414) iot5_edge_5a::inferensi: WAKTU_INF_CSV:481,492,true,160[0m
+[0;32mI (7414) iot5_edge_5a::inferensi: WAKTU_INF_CSV:482,501,true,160[0m
+[0;32mI (7424) iot5_edge_5a::inferensi: WAKTU_INF_CSV:483,492,true,160[0m
+[0;32mI (7434) iot5_edge_5a::inferensi: WAKTU_INF_CSV:484,492,true,160[0m
+[0;32mI (7434) iot5_edge_5a::inferensi: WAKTU_INF_CSV:485,492,true,160[0m
+[0;32mI (7444) iot5_edge_5a::inferensi: WAKTU_INF_CSV:486,492,true,160[0m
+[0;32mI (7454) iot5_edge_5a::inferensi: WAKTU_INF_CSV:487,493,true,160[0m
+[0;32mI (7454) iot5_edge_5a::inferensi: WAKTU_INF_CSV:488,493,true,160[0m
+[0;32mI (7464) iot5_edge_5a::inferensi: WAKTU_INF_CSV:489,492,true,160[0m
+[0;32mI (7474) iot5_edge_5a::inferensi: WAKTU_INF_CSV:490,492,true,160[0m
+[0;32mI (7474) iot5_edge_5a::inferensi: WAKTU_INF_CSV:491,492,true,160[0m
+[0;32mI (7484) iot5_edge_5a::inferensi: WAKTU_INF_CSV:492,493,true,160[0m
+[0;32mI (7494) iot5_edge_5a::inferensi: WAKTU_INF_CSV:493,492,true,160[0m
+[0;32mI (7494) iot5_edge_5a::inferensi: WAKTU_INF_CSV:494,492,true,160[0m
+[0;32mI (7504) iot5_edge_5a::inferensi: WAKTU_INF_CSV:495,492,true,160[0m
+[0;32mI (7514) iot5_edge_5a::inferensi: WAKTU_INF_CSV:496,492,true,160[0m
+[0;32mI (7514) iot5_edge_5a::inferensi: WAKTU_INF_CSV:497,492,true,160[0m
+[0;32mI (7524) iot5_edge_5a::inferensi: WAKTU_INF_CSV:498,492,true,160[0m
+[0;32mI (7534) iot5_edge_5a::inferensi: WAKTU_INF_CSV:499,493,true,160[0m
+[0;32mI (7544) iot5_edge_5a::inferensi: WAKTU_INF_CSV:500,493,true,160[0m
+[0;32mI (7544) iot5_edge_5a::inferensi: WAKTU_INF_CSV:501,492,true,160[0m
+[0;32mI (7554) iot5_edge_5a::inferensi: WAKTU_INF_CSV:502,500,true,160[0m
+[0;32mI (7554) iot5_edge_5a::inferensi: WAKTU_INF_CSV:503,492,true,160[0m
+[0;32mI (7564) iot5_edge_5a::inferensi: WAKTU_INF_CSV:504,492,true,160[0m
+[0;32mI (7574) iot5_edge_5a::inferensi: WAKTU_INF_CSV:505,493,true,160[0m
+[0;32mI (7574) iot5_edge_5a::inferensi: WAKTU_INF_CSV:506,492,true,160[0m
+[0;32mI (7584) iot5_edge_5a::inferensi: WAKTU_INF_CSV:507,492,true,160[0m
+[0;32mI (7594) iot5_edge_5a::inferensi: WAKTU_INF_CSV:508,492,true,160[0m
+[0;32mI (7594) iot5_edge_5a::inferensi: WAKTU_INF_CSV:509,492,true,160[0m
+[0;32mI (7604) iot5_edge_5a::inferensi: WAKTU_INF_CSV:510,492,true,160[0m
+[0;32mI (7614) iot5_edge_5a::inferensi: WAKTU_INF_CSV:511,492,true,160[0m
+[0;32mI (7614) iot5_edge_5a::inferensi: WAKTU_INF_CSV:512,492,true,160[0m
+[0;32mI (7624) iot5_edge_5a::inferensi: WAKTU_INF_CSV:513,493,true,160[0m
+[0;32mI (7634) iot5_edge_5a::inferensi: WAKTU_INF_CSV:514,492,true,160[0m
+[0;32mI (7634) iot5_edge_5a::inferensi: WAKTU_INF_CSV:515,492,true,160[0m
+[0;32mI (7644) iot5_edge_5a::inferensi: WAKTU_INF_CSV:516,492,true,160[0m
+[0;32mI (7654) iot5_edge_5a::inferensi: WAKTU_INF_CSV:517,492,true,160[0m
+[0;32mI (7654) iot5_edge_5a::inferensi: WAKTU_INF_CSV:518,492,true,160[0m
+[0;32mI (7664) iot5_edge_5a::inferensi: WAKTU_INF_CSV:519,492,true,160[0m
+[0;32mI (7674) iot5_edge_5a::inferensi: WAKTU_INF_CSV:520,493,true,160[0m
+[0;32mI (7674) iot5_edge_5a::inferensi: WAKTU_INF_CSV:521,493,true,160[0m
+[0;32mI (7684) iot5_edge_5a::inferensi: WAKTU_INF_CSV:522,492,true,160[0m
+[0;32mI (7694) iot5_edge_5a::inferensi: WAKTU_INF_CSV:523,500,true,160[0m
+[0;32mI (7694) iot5_edge_5a::inferensi: WAKTU_INF_CSV:524,492,true,160[0m
+[0;32mI (7714) iot5_edge_5a::inferensi: WAKTU_INF_CSV:525,492,true,160[0m
+[0;32mI (7714) iot5_edge_5a::inferensi: WAKTU_INF_CSV:526,493,true,160[0m
+[0;32mI (7714) iot5_edge_5a::inferensi: WAKTU_INF_CSV:527,493,true,160[0m
+[0;32mI (7724) iot5_edge_5a::inferensi: WAKTU_INF_CSV:528,492,true,160[0m
+[0;32mI (7734) iot5_edge_5a::inferensi: WAKTU_INF_CSV:529,492,true,160[0m
+[0;32mI (7734) iot5_edge_5a::inferensi: WAKTU_INF_CSV:530,492,true,160[0m
+[0;32mI (7744) iot5_edge_5a::inferensi: WAKTU_INF_CSV:531,492,true,160[0m
+[0;32mI (7754) iot5_edge_5a::inferensi: WAKTU_INF_CSV:532,492,true,160[0m
+[0;32mI (7754) iot5_edge_5a::inferensi: WAKTU_INF_CSV:533,493,true,160[0m
+[0;32mI (7764) iot5_edge_5a::inferensi: WAKTU_INF_CSV:534,492,true,160[0m
+[0;32mI (7774) iot5_edge_5a::inferensi: WAKTU_INF_CSV:535,492,true,160[0m
+[0;32mI (7774) iot5_edge_5a::inferensi: WAKTU_INF_CSV:536,492,true,160[0m
+[0;32mI (7784) iot5_edge_5a::inferensi: WAKTU_INF_CSV:537,492,true,160[0m
+[0;32mI (7794) iot5_edge_5a::inferensi: WAKTU_INF_CSV:538,493,true,160[0m
+[0;32mI (7794) iot5_edge_5a::inferensi: WAKTU_INF_CSV:539,492,true,160[0m
+[0;32mI (7804) iot5_edge_5a::inferensi: WAKTU_INF_CSV:540,492,true,160[0m
+[0;32mI (7814) iot5_edge_5a::inferensi: WAKTU_INF_CSV:541,492,true,160[0m
+[0;32mI (7814) iot5_edge_5a::inferensi: WAKTU_INF_CSV:542,492,true,160[0m
+[0;32mI (7824) iot5_edge_5a::inferensi: WAKTU_INF_CSV:543,501,true,160[0m
+[0;32mI (7834) iot5_edge_5a::inferensi: WAKTU_INF_CSV:544,493,true,160[0m
+[0;32mI (7834) iot5_edge_5a::inferensi: WAKTU_INF_CSV:545,492,true,160[0m
+[0;32mI (7844) iot5_edge_5a::inferensi: WAKTU_INF_CSV:546,492,true,160[0m
+[0;32mI (7854) iot5_edge_5a::inferensi: WAKTU_INF_CSV:547,492,true,160[0m
+[0;32mI (7854) iot5_edge_5a::inferensi: WAKTU_INF_CSV:548,492,true,160[0m
+[0;32mI (7864) iot5_edge_5a::inferensi: WAKTU_INF_CSV:549,492,true,160[0m
+[0;32mI (7884) iot5_edge_5a::inferensi: WAKTU_INF_CSV:550,492,true,160[0m
+[0;32mI (7884) iot5_edge_5a::inferensi: WAKTU_INF_CSV:551,493,true,160[0m
+[0;32mI (7884) iot5_edge_5a::inferensi: WAKTU_INF_CSV:552,493,true,160[0m
+[0;32mI (7894) iot5_edge_5a::inferensi: WAKTU_INF_CSV:553,492,true,160[0m
+[0;32mI (7894) iot5_edge_5a::inferensi: WAKTU_INF_CSV:554,493,true,160[0m
+[0;32mI (7904) iot5_edge_5a::inferensi: WAKTU_INF_CSV:555,492,true,160[0m
+[0;32mI (7914) iot5_edge_5a::inferensi: WAKTU_INF_CSV:556,492,true,160[0m
+[0;32mI (7914) iot5_edge_5a::inferensi: WAKTU_INF_CSV:557,492,true,160[0m
+[0;32mI (7924) iot5_edge_5a::inferensi: WAKTU_INF_CSV:558,492,true,160[0m
+[0;32mI (7934) iot5_edge_5a::inferensi: WAKTU_INF_CSV:559,492,true,160[0m
+[0;32mI (7934) iot5_edge_5a::inferensi: WAKTU_INF_CSV:560,492,true,160[0m
+[0;32mI (7944) iot5_edge_5a::inferensi: WAKTU_INF_CSV:561,492,true,160[0m
+[0;32mI (7954) iot5_edge_5a::inferensi: WAKTU_INF_CSV:562,493,true,160[0m
+[0;32mI (7954) iot5_edge_5a::inferensi: WAKTU_INF_CSV:563,500,true,160[0m
+[0;32mI (7964) iot5_edge_5a::inferensi: WAKTU_INF_CSV:564,492,true,160[0m
+[0;32mI (7974) iot5_edge_5a::inferensi: WAKTU_INF_CSV:565,492,true,160[0m
+[0;32mI (7974) iot5_edge_5a::inferensi: WAKTU_INF_CSV:566,493,true,160[0m
+[0;32mI (7984) iot5_edge_5a::inferensi: WAKTU_INF_CSV:567,493,true,160[0m
+[0;32mI (7994) iot5_edge_5a::inferensi: WAKTU_INF_CSV:568,492,true,160[0m
+[0;32mI (7994) iot5_edge_5a::inferensi: WAKTU_INF_CSV:569,492,true,160[0m
+[0;32mI (8004) iot5_edge_5a::inferensi: WAKTU_INF_CSV:570,492,true,160[0m
+[0;32mI (8014) iot5_edge_5a::inferensi: WAKTU_INF_CSV:571,492,true,160[0m
+[0;32mI (8014) iot5_edge_5a::inferensi: WAKTU_INF_CSV:572,492,true,160[0m
+[0;32mI (8024) iot5_edge_5a::inferensi: WAKTU_INF_CSV:573,493,true,160[0m
+[0;32mI (8034) iot5_edge_5a::inferensi: WAKTU_INF_CSV:574,492,true,160[0m
+[0;32mI (8044) iot5_edge_5a::inferensi: WAKTU_INF_CSV:575,492,true,160[0m
+[0;32mI (8044) iot5_edge_5a::inferensi: WAKTU_INF_CSV:576,492,true,160[0m
+[0;32mI (8054) iot5_edge_5a::inferensi: WAKTU_INF_CSV:577,492,true,160[0m
+[0;32mI (8054) iot5_edge_5a::inferensi: WAKTU_INF_CSV:578,493,true,160[0m
+[0;32mI (8064) iot5_edge_5a::inferensi: WAKTU_INF_CSV:579,492,true,160[0m
+[0;32mI (8074) iot5_edge_5a::inferensi: WAKTU_INF_CSV:580,492,true,160[0m
+[0;32mI (8074) iot5_edge_5a::inferensi: WAKTU_INF_CSV:581,492,true,160[0m
+[0;32mI (8084) iot5_edge_5a::inferensi: WAKTU_INF_CSV:582,492,true,160[0m
+[0;32mI (8094) iot5_edge_5a::inferensi: WAKTU_INF_CSV:583,501,true,160[0m
+[0;32mI (8094) iot5_edge_5a::inferensi: WAKTU_INF_CSV:584,493,true,160[0m
+[0;32mI (8104) iot5_edge_5a::inferensi: WAKTU_INF_CSV:585,492,true,160[0m
+[0;32mI (8114) iot5_edge_5a::inferensi: WAKTU_INF_CSV:586,492,true,160[0m
+[0;32mI (8114) iot5_edge_5a::inferensi: WAKTU_INF_CSV:587,492,true,160[0m
+[0;32mI (8124) iot5_edge_5a::inferensi: WAKTU_INF_CSV:588,492,true,160[0m
+[0;32mI (8134) iot5_edge_5a::inferensi: WAKTU_INF_CSV:589,492,true,160[0m
+[0;32mI (8134) iot5_edge_5a::inferensi: WAKTU_INF_CSV:590,492,true,160[0m
+[0;32mI (8144) iot5_edge_5a::inferensi: WAKTU_INF_CSV:591,493,true,160[0m
+[0;32mI (8154) iot5_edge_5a::inferensi: WAKTU_INF_CSV:592,493,true,160[0m
+[0;32mI (8154) iot5_edge_5a::inferensi: WAKTU_INF_CSV:593,492,true,160[0m
+[0;32mI (8164) iot5_edge_5a::inferensi: WAKTU_INF_CSV:594,492,true,160[0m
+[0;32mI (8174) iot5_edge_5a::inferensi: WAKTU_INF_CSV:595,493,true,160[0m
+[0;32mI (8174) iot5_edge_5a::inferensi: WAKTU_INF_CSV:596,493,true,160[0m
+[0;32mI (8184) iot5_edge_5a::inferensi: WAKTU_INF_CSV:597,492,true,160[0m
+[0;32mI (8194) iot5_edge_5a::inferensi: WAKTU_INF_CSV:598,492,true,160[0m
+[0;32mI (8194) iot5_edge_5a::inferensi: WAKTU_INF_CSV:599,492,true,160[0m
+[0;32mI (8214) iot5_edge_5a::inferensi: WAKTU_INF_CSV:600,492,true,160[0m
+[0;32mI (8214) iot5_edge_5a::inferensi: WAKTU_INF_CSV:601,492,true,160[0m
+[0;32mI (8214) iot5_edge_5a::inferensi: WAKTU_INF_CSV:602,492,true,160[0m
+[0;32mI (8224) iot5_edge_5a::inferensi: WAKTU_INF_CSV:603,501,true,160[0m
+[0;32mI (8234) iot5_edge_5a::inferensi: WAKTU_INF_CSV:604,492,true,160[0m
+[0;32mI (8234) iot5_edge_5a::inferensi: WAKTU_INF_CSV:605,492,true,160[0m
+[0;32mI (8244) iot5_edge_5a::inferensi: WAKTU_INF_CSV:606,492,true,160[0m
+[0;32mI (8254) iot5_edge_5a::inferensi: WAKTU_INF_CSV:607,492,true,160[0m
+[0;32mI (8254) iot5_edge_5a::inferensi: WAKTU_INF_CSV:608,493,true,160[0m
+[0;32mI (8264) iot5_edge_5a::inferensi: WAKTU_INF_CSV:609,493,true,160[0m
+[0;32mI (8274) iot5_edge_5a::inferensi: WAKTU_INF_CSV:610,492,true,160[0m
+[0;32mI (8274) iot5_edge_5a::inferensi: WAKTU_INF_CSV:611,492,true,160[0m
+[0;32mI (8284) iot5_edge_5a::inferensi: WAKTU_INF_CSV:612,492,true,160[0m
+[0;32mI (8294) iot5_edge_5a::inferensi: WAKTU_INF_CSV:613,493,true,160[0m
+[0;32mI (8294) iot5_edge_5a::inferensi: WAKTU_INF_CSV:614,492,true,160[0m
+[0;32mI (8304) iot5_edge_5a::inferensi: WAKTU_INF_CSV:615,492,true,160[0m
+[0;32mI (8314) iot5_edge_5a::inferensi: WAKTU_INF_CSV:616,492,true,160[0m
+[0;32mI (8314) iot5_edge_5a::inferensi: WAKTU_INF_CSV:617,492,true,160[0m
+[0;32mI (8324) iot5_edge_5a::inferensi: WAKTU_INF_CSV:618,492,true,160[0m
+[0;32mI (8334) iot5_edge_5a::inferensi: WAKTU_INF_CSV:619,492,true,160[0m
+[0;32mI (8334) iot5_edge_5a::inferensi: WAKTU_INF_CSV:620,493,true,160[0m
+[0;32mI (8344) iot5_edge_5a::inferensi: WAKTU_INF_CSV:621,493,true,160[0m
+[0;32mI (8354) iot5_edge_5a::inferensi: WAKTU_INF_CSV:622,492,true,160[0m
+[0;32mI (8354) iot5_edge_5a::inferensi: WAKTU_INF_CSV:623,500,true,160[0m
+[0;32mI (8364) iot5_edge_5a::inferensi: WAKTU_INF_CSV:624,492,true,160[0m
+[0;32mI (8384) iot5_edge_5a::inferensi: WAKTU_INF_CSV:625,493,true,160[0m
+[0;32mI (8384) iot5_edge_5a::inferensi: WAKTU_INF_CSV:626,493,true,160[0m
+[0;32mI (8384) iot5_edge_5a::inferensi: WAKTU_INF_CSV:627,492,true,160[0m
+[0;32mI (8394) iot5_edge_5a::inferensi: WAKTU_INF_CSV:628,492,true,160[0m
+[0;32mI (8394) iot5_edge_5a::inferensi: WAKTU_INF_CSV:629,492,true,160[0m
+[0;32mI (8404) iot5_edge_5a::inferensi: WAKTU_INF_CSV:630,492,true,160[0m
+[0;32mI (8414) iot5_edge_5a::inferensi: WAKTU_INF_CSV:631,492,true,160[0m
+[0;32mI (8414) iot5_edge_5a::inferensi: WAKTU_INF_CSV:632,492,true,160[0m
+[0;32mI (8424) iot5_edge_5a::inferensi: WAKTU_INF_CSV:633,493,true,160[0m
+[0;32mI (8434) iot5_edge_5a::inferensi: WAKTU_INF_CSV:634,492,true,160[0m
+[0;32mI (8434) iot5_edge_5a::inferensi: WAKTU_INF_CSV:635,492,true,160[0m
+[0;32mI (8444) iot5_edge_5a::inferensi: WAKTU_INF_CSV:636,492,true,160[0m
+[0;32mI (8454) iot5_edge_5a::inferensi: WAKTU_INF_CSV:637,493,true,160[0m
+[0;32mI (8454) iot5_edge_5a::inferensi: WAKTU_INF_CSV:638,493,true,160[0m
+[0;32mI (8464) iot5_edge_5a::inferensi: WAKTU_INF_CSV:639,492,true,160[0m
+[0;32mI (8474) iot5_edge_5a::inferensi: WAKTU_INF_CSV:640,492,true,160[0m
+[0;32mI (8474) iot5_edge_5a::inferensi: WAKTU_INF_CSV:641,492,true,160[0m
+[0;32mI (8484) iot5_edge_5a::inferensi: WAKTU_INF_CSV:642,492,true,160[0m
+[0;32mI (8494) iot5_edge_5a::inferensi: WAKTU_INF_CSV:643,501,true,160[0m
+[0;32mI (8494) iot5_edge_5a::inferensi: WAKTU_INF_CSV:644,493,true,160[0m
+[0;32mI (8504) iot5_edge_5a::inferensi: WAKTU_INF_CSV:645,493,true,160[0m
+[0;32mI (8514) iot5_edge_5a::inferensi: WAKTU_INF_CSV:646,492,true,160[0m
+[0;32mI (8514) iot5_edge_5a::inferensi: WAKTU_INF_CSV:647,492,true,160[0m
+[0;32mI (8524) iot5_edge_5a::inferensi: WAKTU_INF_CSV:648,492,true,160[0m
+[0;32mI (8534) iot5_edge_5a::inferensi: WAKTU_INF_CSV:649,492,true,160[0m
+[0;32mI (8544) iot5_edge_5a::inferensi: WAKTU_INF_CSV:650,492,true,160[0m
+[0;32mI (8544) iot5_edge_5a::inferensi: WAKTU_INF_CSV:651,492,true,160[0m
+[0;32mI (8554) iot5_edge_5a::inferensi: WAKTU_INF_CSV:652,493,true,160[0m
+[0;32mI (8554) iot5_edge_5a::inferensi: WAKTU_INF_CSV:653,493,true,160[0m
+[0;32mI (8564) iot5_edge_5a::inferensi: WAKTU_INF_CSV:654,492,true,160[0m
+[0;32mI (8574) iot5_edge_5a::inferensi: WAKTU_INF_CSV:655,492,true,160[0m
+[0;32mI (8574) iot5_edge_5a::inferensi: WAKTU_INF_CSV:656,492,true,160[0m
+[0;32mI (8584) iot5_edge_5a::inferensi: WAKTU_INF_CSV:657,492,true,160[0m
+[0;32mI (8594) iot5_edge_5a::inferensi: WAKTU_INF_CSV:658,493,true,160[0m
+[0;32mI (8604) iot5_edge_5a::inferensi: WAKTU_INF_CSV:659,493,true,160[0m
+[0;32mI (8604) iot5_edge_5a::inferensi: WAKTU_INF_CSV:660,492,true,160[0m
+[0;32mI (8614) iot5_edge_5a::inferensi: WAKTU_INF_CSV:661,492,true,160[0m
+[0;32mI (8624) iot5_edge_5a::inferensi: WAKTU_INF_CSV:662,492,true,160[0m
+[0;32mI (8624) iot5_edge_5a::inferensi: WAKTU_INF_CSV:663,492,true,160[0m
+[0;32mI (8634) iot5_edge_5a::inferensi: WAKTU_INF_CSV:664,501,true,160[0m
+[0;32mI (8644) iot5_edge_5a::inferensi: WAKTU_INF_CSV:665,493,true,160[0m
+[0;32mI (8644) iot5_edge_5a::inferensi: WAKTU_INF_CSV:666,493,true,160[0m
+[0;32mI (8654) iot5_edge_5a::inferensi: WAKTU_INF_CSV:667,492,true,160[0m
+[0;32mI (8664) iot5_edge_5a::inferensi: WAKTU_INF_CSV:668,492,true,160[0m
+[0;32mI (8664) iot5_edge_5a::inferensi: WAKTU_INF_CSV:669,492,true,160[0m
+[0;32mI (8674) iot5_edge_5a::inferensi: WAKTU_INF_CSV:670,492,true,160[0m
+[0;32mI (8684) iot5_edge_5a::inferensi: WAKTU_INF_CSV:671,492,true,160[0m
+[0;32mI (8684) iot5_edge_5a::inferensi: WAKTU_INF_CSV:672,492,true,160[0m
+[0;32mI (8694) iot5_edge_5a::inferensi: WAKTU_INF_CSV:673,493,true,160[0m
+[0;32mI (8704) iot5_edge_5a::inferensi: WAKTU_INF_CSV:674,493,true,160[0m
+[0;32mI (8714) iot5_edge_5a::inferensi: WAKTU_INF_CSV:675,492,true,160[0m
+[0;32mI (8714) iot5_edge_5a::inferensi: WAKTU_INF_CSV:676,493,true,160[0m
+[0;32mI (8724) iot5_edge_5a::inferensi: WAKTU_INF_CSV:677,492,true,160[0m
+[0;32mI (8724) iot5_edge_5a::inferensi: WAKTU_INF_CSV:678,492,true,160[0m
+[0;32mI (8734) iot5_edge_5a::inferensi: WAKTU_INF_CSV:679,492,true,160[0m
+[0;32mI (8744) iot5_edge_5a::inferensi: WAKTU_INF_CSV:680,492,true,160[0m
+[0;32mI (8744) iot5_edge_5a::inferensi: WAKTU_INF_CSV:681,492,true,160[0m
+[0;32mI (8754) iot5_edge_5a::inferensi: WAKTU_INF_CSV:682,492,true,160[0m
+[0;32mI (8764) iot5_edge_5a::inferensi: WAKTU_INF_CSV:683,492,true,160[0m
+[0;32mI (8764) iot5_edge_5a::inferensi: WAKTU_INF_CSV:684,501,true,160[0m
+[0;32mI (8774) iot5_edge_5a::inferensi: WAKTU_INF_CSV:685,492,true,160[0m
+[0;32mI (8784) iot5_edge_5a::inferensi: WAKTU_INF_CSV:686,492,true,160[0m
+[0;32mI (8784) iot5_edge_5a::inferensi: WAKTU_INF_CSV:687,492,true,160[0m
+[0;32mI (8794) iot5_edge_5a::inferensi: WAKTU_INF_CSV:688,492,true,160[0m
+[0;32mI (8804) iot5_edge_5a::inferensi: WAKTU_INF_CSV:689,493,true,160[0m
+[0;32mI (8804) iot5_edge_5a::inferensi: WAKTU_INF_CSV:690,493,true,160[0m
+[0;32mI (8814) iot5_edge_5a::inferensi: WAKTU_INF_CSV:691,492,true,160[0m
+[0;32mI (8824) iot5_edge_5a::inferensi: WAKTU_INF_CSV:692,492,true,160[0m
+[0;32mI (8824) iot5_edge_5a::inferensi: WAKTU_INF_CSV:693,492,true,160[0m
+[0;32mI (8834) iot5_edge_5a::inferensi: WAKTU_INF_CSV:694,493,true,160[0m
+[0;32mI (8844) iot5_edge_5a::inferensi: WAKTU_INF_CSV:695,492,true,160[0m
+[0;32mI (8844) iot5_edge_5a::inferensi: WAKTU_INF_CSV:696,492,true,160[0m
+[0;32mI (8854) iot5_edge_5a::inferensi: WAKTU_INF_CSV:697,492,true,160[0m
+[0;32mI (8864) iot5_edge_5a::inferensi: WAKTU_INF_CSV:698,492,true,160[0m
+[0;32mI (8864) iot5_edge_5a::inferensi: WAKTU_INF_CSV:699,492,true,160[0m
+[0;32mI (8884) iot5_edge_5a::inferensi: WAKTU_INF_CSV:700,493,true,160[0m
+[0;32mI (8884) iot5_edge_5a::inferensi: WAKTU_INF_CSV:701,492,true,160[0m
+[0;32mI (8884) iot5_edge_5a::inferensi: WAKTU_INF_CSV:702,492,true,160[0m
+[0;32mI (8894) iot5_edge_5a::inferensi: WAKTU_INF_CSV:703,492,true,160[0m
+[0;32mI (8904) iot5_edge_5a::inferensi: WAKTU_INF_CSV:704,500,true,160[0m
+[0;32mI (8904) iot5_edge_5a::inferensi: WAKTU_INF_CSV:705,493,true,160[0m
+[0;32mI (8914) iot5_edge_5a::inferensi: WAKTU_INF_CSV:706,493,true,160[0m
+[0;32mI (8924) iot5_edge_5a::inferensi: WAKTU_INF_CSV:707,492,true,160[0m
+[0;32mI (8924) iot5_edge_5a::inferensi: WAKTU_INF_CSV:708,492,true,160[0m
+[0;32mI (8934) iot5_edge_5a::inferensi: WAKTU_INF_CSV:709,492,true,160[0m
+[0;32mI (8944) iot5_edge_5a::inferensi: WAKTU_INF_CSV:710,492,true,160[0m
+[0;32mI (8944) iot5_edge_5a::inferensi: WAKTU_INF_CSV:711,492,true,160[0m
+[0;32mI (8954) iot5_edge_5a::inferensi: WAKTU_INF_CSV:712,492,true,160[0m
+[0;32mI (8964) iot5_edge_5a::inferensi: WAKTU_INF_CSV:713,493,true,160[0m
+[0;32mI (8964) iot5_edge_5a::inferensi: WAKTU_INF_CSV:714,493,true,160[0m
+[0;32mI (8974) iot5_edge_5a::inferensi: WAKTU_INF_CSV:715,492,true,160[0m
+[0;32mI (8984) iot5_edge_5a::inferensi: WAKTU_INF_CSV:716,493,true,160[0m
+[0;32mI (8984) iot5_edge_5a::inferensi: WAKTU_INF_CSV:717,492,true,160[0m
+[0;32mI (8994) iot5_edge_5a::inferensi: WAKTU_INF_CSV:718,492,true,160[0m
+[0;32mI (9004) iot5_edge_5a::inferensi: WAKTU_INF_CSV:719,492,true,160[0m
+[0;32mI (9004) iot5_edge_5a::inferensi: WAKTU_INF_CSV:720,492,true,160[0m
+[0;32mI (9014) iot5_edge_5a::inferensi: WAKTU_INF_CSV:721,492,true,160[0m
+[0;32mI (9024) iot5_edge_5a::inferensi: WAKTU_INF_CSV:722,492,true,160[0m
+[0;32mI (9024) iot5_edge_5a::inferensi: WAKTU_INF_CSV:723,492,true,160[0m
+[0;32mI (9034) iot5_edge_5a::inferensi: WAKTU_INF_CSV:724,501,true,160[0m
+[0;32mI (9054) iot5_edge_5a::inferensi: WAKTU_INF_CSV:725,492,true,160[0m
+[0;32mI (9054) iot5_edge_5a::inferensi: WAKTU_INF_CSV:726,492,true,160[0m
+[0;32mI (9054) iot5_edge_5a::inferensi: WAKTU_INF_CSV:727,492,true,160[0m
+[0;32mI (9064) iot5_edge_5a::inferensi: WAKTU_INF_CSV:728,492,true,160[0m
+[0;32mI (9064) iot5_edge_5a::inferensi: WAKTU_INF_CSV:729,492,true,160[0m
+[0;32mI (9074) iot5_edge_5a::inferensi: WAKTU_INF_CSV:730,493,true,160[0m
+[0;32mI (9084) iot5_edge_5a::inferensi: WAKTU_INF_CSV:731,493,true,160[0m
+[0;32mI (9084) iot5_edge_5a::inferensi: WAKTU_INF_CSV:732,492,true,160[0m
+[0;32mI (9094) iot5_edge_5a::inferensi: WAKTU_INF_CSV:733,492,true,160[0m
+[0;32mI (9104) iot5_edge_5a::inferensi: WAKTU_INF_CSV:734,493,true,160[0m
+[0;32mI (9104) iot5_edge_5a::inferensi: WAKTU_INF_CSV:735,492,true,160[0m
+[0;32mI (9114) iot5_edge_5a::inferensi: WAKTU_INF_CSV:736,492,true,160[0m
+[0;32mI (9124) iot5_edge_5a::inferensi: WAKTU_INF_CSV:737,492,true,160[0m
+[0;32mI (9124) iot5_edge_5a::inferensi: WAKTU_INF_CSV:738,492,true,160[0m
+[0;32mI (9134) iot5_edge_5a::inferensi: WAKTU_INF_CSV:739,492,true,160[0m
+[0;32mI (9144) iot5_edge_5a::inferensi: WAKTU_INF_CSV:740,492,true,160[0m
+[0;32mI (9144) iot5_edge_5a::inferensi: WAKTU_INF_CSV:741,493,true,160[0m
+[0;32mI (9154) iot5_edge_5a::inferensi: WAKTU_INF_CSV:742,492,true,160[0m
+[0;32mI (9164) iot5_edge_5a::inferensi: WAKTU_INF_CSV:743,492,true,160[0m
+[0;32mI (9164) iot5_edge_5a::inferensi: WAKTU_INF_CSV:744,500,true,160[0m
+[0;32mI (9174) iot5_edge_5a::inferensi: WAKTU_INF_CSV:745,493,true,160[0m
+[0;32mI (9184) iot5_edge_5a::inferensi: WAKTU_INF_CSV:746,493,true,160[0m
+[0;32mI (9184) iot5_edge_5a::inferensi: WAKTU_INF_CSV:747,492,true,160[0m
+[0;32mI (9194) iot5_edge_5a::inferensi: WAKTU_INF_CSV:748,492,true,160[0m
+[0;32mI (9204) iot5_edge_5a::inferensi: WAKTU_INF_CSV:749,492,true,160[0m
+[0;32mI (9214) iot5_edge_5a::inferensi: WAKTU_INF_CSV:750,492,true,160[0m
+[0;32mI (9214) iot5_edge_5a::inferensi: WAKTU_INF_CSV:751,492,true,160[0m
+[0;32mI (9224) iot5_edge_5a::inferensi: WAKTU_INF_CSV:752,492,true,160[0m
+[0;32mI (9224) iot5_edge_5a::inferensi: WAKTU_INF_CSV:753,493,true,160[0m
+[0;32mI (9234) iot5_edge_5a::inferensi: WAKTU_INF_CSV:754,493,true,160[0m
+[0;32mI (9244) iot5_edge_5a::inferensi: WAKTU_INF_CSV:755,492,true,160[0m
+[0;32mI (9244) iot5_edge_5a::inferensi: WAKTU_INF_CSV:756,493,true,160[0m
+[0;32mI (9254) iot5_edge_5a::inferensi: WAKTU_INF_CSV:757,492,true,160[0m
+[0;32mI (9264) iot5_edge_5a::inferensi: WAKTU_INF_CSV:758,492,true,160[0m
+[0;32mI (9264) iot5_edge_5a::inferensi: WAKTU_INF_CSV:759,492,true,160[0m
+[0;32mI (9274) iot5_edge_5a::inferensi: WAKTU_INF_CSV:760,492,true,160[0m
+[0;32mI (9284) iot5_edge_5a::inferensi: WAKTU_INF_CSV:761,492,true,160[0m
+[0;32mI (9284) iot5_edge_5a::inferensi: WAKTU_INF_CSV:762,492,true,160[0m
+[0;32mI (9294) iot5_edge_5a::inferensi: WAKTU_INF_CSV:763,492,true,160[0m
+[0;32mI (9304) iot5_edge_5a::inferensi: WAKTU_INF_CSV:764,501,true,160[0m
+[0;32mI (9304) iot5_edge_5a::inferensi: WAKTU_INF_CSV:765,492,true,160[0m
+[0;32mI (9314) iot5_edge_5a::inferensi: WAKTU_INF_CSV:766,492,true,160[0m
+[0;32mI (9324) iot5_edge_5a::inferensi: WAKTU_INF_CSV:767,492,true,160[0m
+[0;32mI (9324) iot5_edge_5a::inferensi: WAKTU_INF_CSV:768,492,true,160[0m
+[0;32mI (9334) iot5_edge_5a::inferensi: WAKTU_INF_CSV:769,493,true,160[0m
+[0;32mI (9344) iot5_edge_5a::inferensi: WAKTU_INF_CSV:770,493,true,160[0m
+[0;32mI (9344) iot5_edge_5a::inferensi: WAKTU_INF_CSV:771,492,true,160[0m
+[0;32mI (9354) iot5_edge_5a::inferensi: WAKTU_INF_CSV:772,492,true,160[0m
+[0;32mI (9364) iot5_edge_5a::inferensi: WAKTU_INF_CSV:773,492,true,160[0m
+[0;32mI (9364) iot5_edge_5a::inferensi: WAKTU_INF_CSV:774,493,true,160[0m
+[0;32mI (9384) iot5_edge_5a::inferensi: WAKTU_INF_CSV:775,492,true,160[0m
+[0;32mI (9384) iot5_edge_5a::inferensi: WAKTU_INF_CSV:776,492,true,160[0m
+[0;32mI (9384) iot5_edge_5a::inferensi: WAKTU_INF_CSV:777,492,true,160[0m
+[0;32mI (9394) iot5_edge_5a::inferensi: WAKTU_INF_CSV:778,492,true,160[0m
+[0;32mI (9404) iot5_edge_5a::inferensi: WAKTU_INF_CSV:779,492,true,160[0m
+[0;32mI (9404) iot5_edge_5a::inferensi: WAKTU_INF_CSV:780,493,true,160[0m
+[0;32mI (9414) iot5_edge_5a::inferensi: WAKTU_INF_CSV:781,492,true,160[0m
+[0;32mI (9424) iot5_edge_5a::inferensi: WAKTU_INF_CSV:782,492,true,160[0m
+[0;32mI (9424) iot5_edge_5a::inferensi: WAKTU_INF_CSV:783,492,true,160[0m
+[0;32mI (9434) iot5_edge_5a::inferensi: WAKTU_INF_CSV:784,500,true,160[0m
+[0;32mI (9444) iot5_edge_5a::inferensi: WAKTU_INF_CSV:785,492,true,160[0m
+[0;32mI (9444) iot5_edge_5a::inferensi: WAKTU_INF_CSV:786,493,true,160[0m
+[0;32mI (9454) iot5_edge_5a::inferensi: WAKTU_INF_CSV:787,493,true,160[0m
+[0;32mI (9464) iot5_edge_5a::inferensi: WAKTU_INF_CSV:788,492,true,160[0m
+[0;32mI (9464) iot5_edge_5a::inferensi: WAKTU_INF_CSV:789,492,true,160[0m
+[0;32mI (9474) iot5_edge_5a::inferensi: WAKTU_INF_CSV:790,492,true,160[0m
+[0;32mI (9484) iot5_edge_5a::inferensi: WAKTU_INF_CSV:791,492,true,160[0m
+[0;32mI (9484) iot5_edge_5a::inferensi: WAKTU_INF_CSV:792,492,true,160[0m
+[0;32mI (9494) iot5_edge_5a::inferensi: WAKTU_INF_CSV:793,492,true,160[0m
+[0;32mI (9504) iot5_edge_5a::inferensi: WAKTU_INF_CSV:794,493,true,160[0m
+[0;32mI (9504) iot5_edge_5a::inferensi: WAKTU_INF_CSV:795,492,true,160[0m
+[0;32mI (9514) iot5_edge_5a::inferensi: WAKTU_INF_CSV:796,492,true,160[0m
+[0;32mI (9524) iot5_edge_5a::inferensi: WAKTU_INF_CSV:797,492,true,160[0m
+[0;32mI (9524) iot5_edge_5a::inferensi: WAKTU_INF_CSV:798,493,true,160[0m
+[0;32mI (9534) iot5_edge_5a::inferensi: WAKTU_INF_CSV:799,492,true,160[0m
+[0;32mI (9554) iot5_edge_5a::inferensi: WAKTU_INF_CSV:800,492,true,160[0m
+[0;32mI (9554) iot5_edge_5a::inferensi: WAKTU_INF_CSV:801,492,true,160[0m
+[0;32mI (9554) iot5_edge_5a::inferensi: WAKTU_INF_CSV:802,492,true,160[0m
+[0;32mI (9564) iot5_edge_5a::inferensi: WAKTU_INF_CSV:803,492,true,160[0m
+[0;32mI (9564) iot5_edge_5a::inferensi: WAKTU_INF_CSV:804,492,true,160[0m
+[0;32mI (9574) iot5_edge_5a::inferensi: WAKTU_INF_CSV:805,501,true,160[0m
+[0;32mI (9584) iot5_edge_5a::inferensi: WAKTU_INF_CSV:806,492,true,160[0m
+[0;32mI (9584) iot5_edge_5a::inferensi: WAKTU_INF_CSV:807,492,true,160[0m
+[0;32mI (9594) iot5_edge_5a::inferensi: WAKTU_INF_CSV:808,492,true,160[0m
+[0;32mI (9604) iot5_edge_5a::inferensi: WAKTU_INF_CSV:809,492,true,160[0m
+[0;32mI (9604) iot5_edge_5a::inferensi: WAKTU_INF_CSV:810,493,true,160[0m
+[0;32mI (9614) iot5_edge_5a::inferensi: WAKTU_INF_CSV:811,493,true,160[0m
+[0;32mI (9624) iot5_edge_5a::inferensi: WAKTU_INF_CSV:812,492,true,160[0m
+[0;32mI (9624) iot5_edge_5a::inferensi: WAKTU_INF_CSV:813,492,true,160[0m
+[0;32mI (9634) iot5_edge_5a::inferensi: WAKTU_INF_CSV:814,492,true,160[0m
+[0;32mI (9644) iot5_edge_5a::inferensi: WAKTU_INF_CSV:815,493,true,160[0m
+[0;32mI (9644) iot5_edge_5a::inferensi: WAKTU_INF_CSV:816,492,true,160[0m
+[0;32mI (9654) iot5_edge_5a::inferensi: WAKTU_INF_CSV:817,492,true,160[0m
+[0;32mI (9664) iot5_edge_5a::inferensi: WAKTU_INF_CSV:818,492,true,160[0m
+[0;32mI (9664) iot5_edge_5a::inferensi: WAKTU_INF_CSV:819,492,true,160[0m
+[0;32mI (9674) iot5_edge_5a::inferensi: WAKTU_INF_CSV:820,492,true,160[0m
+[0;32mI (9684) iot5_edge_5a::inferensi: WAKTU_INF_CSV:821,492,true,160[0m
+[0;32mI (9684) iot5_edge_5a::inferensi: WAKTU_INF_CSV:822,493,true,160[0m
+[0;32mI (9694) iot5_edge_5a::inferensi: WAKTU_INF_CSV:823,493,true,160[0m
+[0;32mI (9704) iot5_edge_5a::inferensi: WAKTU_INF_CSV:824,492,true,160[0m
+[0;32mI (9714) iot5_edge_5a::inferensi: WAKTU_INF_CSV:825,500,true,160[0m
+[0;32mI (9714) iot5_edge_5a::inferensi: WAKTU_INF_CSV:826,492,true,160[0m
+[0;32mI (9724) iot5_edge_5a::inferensi: WAKTU_INF_CSV:827,493,true,160[0m
+[0;32mI (9724) iot5_edge_5a::inferensi: WAKTU_INF_CSV:828,493,true,160[0m
+[0;32mI (9734) iot5_edge_5a::inferensi: WAKTU_INF_CSV:829,492,true,160[0m
+[0;32mI (9744) iot5_edge_5a::inferensi: WAKTU_INF_CSV:830,492,true,160[0m
+[0;32mI (9744) iot5_edge_5a::inferensi: WAKTU_INF_CSV:831,492,true,160[0m
+[0;32mI (9754) iot5_edge_5a::inferensi: WAKTU_INF_CSV:832,492,true,160[0m
+[0;32mI (9764) iot5_edge_5a::inferensi: WAKTU_INF_CSV:833,492,true,160[0m
+[0;32mI (9764) iot5_edge_5a::inferensi: WAKTU_INF_CSV:834,492,true,160[0m
+[0;32mI (9774) iot5_edge_5a::inferensi: WAKTU_INF_CSV:835,493,true,160[0m
+[0;32mI (9784) iot5_edge_5a::inferensi: WAKTU_INF_CSV:836,492,true,160[0m
+[0;32mI (9784) iot5_edge_5a::inferensi: WAKTU_INF_CSV:837,492,true,160[0m
+[0;32mI (9794) iot5_edge_5a::inferensi: WAKTU_INF_CSV:838,492,true,160[0m
+[0;32mI (9804) iot5_edge_5a::inferensi: WAKTU_INF_CSV:839,493,true,160[0m
+[0;32mI (9804) iot5_edge_5a::inferensi: WAKTU_INF_CSV:840,492,true,160[0m
+[0;32mI (9814) iot5_edge_5a::inferensi: WAKTU_INF_CSV:841,492,true,160[0m
+[0;32mI (9824) iot5_edge_5a::inferensi: WAKTU_INF_CSV:842,492,true,160[0m
+[0;32mI (9824) iot5_edge_5a::inferensi: WAKTU_INF_CSV:843,492,true,160[0m
+[0;32mI (9834) iot5_edge_5a::inferensi: WAKTU_INF_CSV:844,492,true,160[0m
+[0;32mI (9844) iot5_edge_5a::inferensi: WAKTU_INF_CSV:845,501,true,160[0m
+[0;32mI (9844) iot5_edge_5a::inferensi: WAKTU_INF_CSV:846,492,true,160[0m
+[0;32mI (9854) iot5_edge_5a::inferensi: WAKTU_INF_CSV:847,492,true,160[0m
+[0;32mI (9864) iot5_edge_5a::inferensi: WAKTU_INF_CSV:848,492,true,160[0m
+[0;32mI (9864) iot5_edge_5a::inferensi: WAKTU_INF_CSV:849,492,true,160[0m
+[0;32mI (9884) iot5_edge_5a::inferensi: WAKTU_INF_CSV:850,492,true,160[0m
+[0;32mI (9884) iot5_edge_5a::inferensi: WAKTU_INF_CSV:851,492,true,160[0m
+[0;32mI (9884) iot5_edge_5a::inferensi: WAKTU_INF_CSV:852,493,true,160[0m
+[0;32mI (9894) iot5_edge_5a::inferensi: WAKTU_INF_CSV:853,493,true,160[0m
+[0;32mI (9904) iot5_edge_5a::inferensi: WAKTU_INF_CSV:854,492,true,160[0m
+[0;32mI (9904) iot5_edge_5a::inferensi: WAKTU_INF_CSV:855,493,true,160[0m
+[0;32mI (9914) iot5_edge_5a::inferensi: WAKTU_INF_CSV:856,493,true,160[0m
+[0;32mI (9924) iot5_edge_5a::inferensi: WAKTU_INF_CSV:857,492,true,160[0m
+[0;32mI (9924) iot5_edge_5a::inferensi: WAKTU_INF_CSV:858,492,true,160[0m
+[0;32mI (9934) iot5_edge_5a::inferensi: WAKTU_INF_CSV:859,492,true,160[0m
+[0;32mI (9944) iot5_edge_5a::inferensi: WAKTU_INF_CSV:860,492,true,160[0m
+[0;32mI (9954) iot5_edge_5a::inferensi: WAKTU_INF_CSV:861,492,true,160[0m
+[0;32mI (9954) iot5_edge_5a::inferensi: WAKTU_INF_CSV:862,492,true,160[0m
+[0;32mI (9964) iot5_edge_5a::inferensi: WAKTU_INF_CSV:863,493,true,160[0m
+[0;32mI (9974) iot5_edge_5a::inferensi: WAKTU_INF_CSV:864,493,true,160[0m
+[0;32mI (9974) iot5_edge_5a::inferensi: WAKTU_INF_CSV:865,500,true,160[0m
+[0;32mI (9984) iot5_edge_5a::inferensi: WAKTU_INF_CSV:866,492,true,160[0m
+[0;32mI (9994) iot5_edge_5a::inferensi: WAKTU_INF_CSV:867,492,true,160[0m
+[0;32mI (9994) iot5_edge_5a::inferensi: WAKTU_INF_CSV:868,493,true,160[0m
+[0;32mI (10004) iot5_edge_5a::inferensi: WAKTU_INF_CSV:869,493,true,160[0m
+[0;32mI (10014) iot5_edge_5a::inferensi: WAKTU_INF_CSV:870,492,true,160[0m
+[0;32mI (10014) iot5_edge_5a::inferensi: WAKTU_INF_CSV:871,492,true,160[0m
+[0;32mI (10024) iot5_edge_5a::inferensi: WAKTU_INF_CSV:872,492,true,160[0m
+[0;32mI (10034) iot5_edge_5a::inferensi: WAKTU_INF_CSV:873,492,true,160[0m
+[0;32mI (10034) iot5_edge_5a::inferensi: WAKTU_INF_CSV:874,492,true,160[0m
+[0;32mI (10054) iot5_edge_5a::inferensi: WAKTU_INF_CSV:875,493,true,160[0m
+[0;32mI (10054) iot5_edge_5a::inferensi: WAKTU_INF_CSV:876,492,true,160[0m
+[0;32mI (10054) iot5_edge_5a::inferensi: WAKTU_INF_CSV:877,492,true,160[0m
+[0;32mI (10064) iot5_edge_5a::inferensi: WAKTU_INF_CSV:878,493,true,160[0m
+[0;32mI (10074) iot5_edge_5a::inferensi: WAKTU_INF_CSV:879,493,true,160[0m
+[0;32mI (10074) iot5_edge_5a::inferensi: WAKTU_INF_CSV:880,492,true,160[0m
+[0;32mI (10084) iot5_edge_5a::inferensi: WAKTU_INF_CSV:881,492,true,160[0m
+[0;32mI (10094) iot5_edge_5a::inferensi: WAKTU_INF_CSV:882,492,true,160[0m
+[0;32mI (10094) iot5_edge_5a::inferensi: WAKTU_INF_CSV:883,492,true,160[0m
+[0;32mI (10104) iot5_edge_5a::inferensi: WAKTU_INF_CSV:884,492,true,160[0m
+[0;32mI (10114) iot5_edge_5a::inferensi: WAKTU_INF_CSV:885,501,true,160[0m
+[0;32mI (10114) iot5_edge_5a::inferensi: WAKTU_INF_CSV:886,492,true,160[0m
+[0;32mI (10124) iot5_edge_5a::inferensi: WAKTU_INF_CSV:887,492,true,160[0m
+[0;32mI (10134) iot5_edge_5a::inferensi: WAKTU_INF_CSV:888,492,true,160[0m
+[0;32mI (10134) iot5_edge_5a::inferensi: WAKTU_INF_CSV:889,492,true,160[0m
+[0;32mI (10144) iot5_edge_5a::inferensi: WAKTU_INF_CSV:890,492,true,160[0m
+[0;32mI (10154) iot5_edge_5a::inferensi: WAKTU_INF_CSV:891,493,true,160[0m
+[0;32mI (10154) iot5_edge_5a::inferensi: WAKTU_INF_CSV:892,493,true,160[0m
+[0;32mI (10164) iot5_edge_5a::inferensi: WAKTU_INF_CSV:893,492,true,160[0m
+[0;32mI (10174) iot5_edge_5a::inferensi: WAKTU_INF_CSV:894,492,true,160[0m
+[0;32mI (10174) iot5_edge_5a::inferensi: WAKTU_INF_CSV:895,493,true,160[0m
+[0;32mI (10184) iot5_edge_5a::inferensi: WAKTU_INF_CSV:896,492,true,160[0m
+[0;32mI (10194) iot5_edge_5a::inferensi: WAKTU_INF_CSV:897,492,true,160[0m
+[0;32mI (10194) iot5_edge_5a::inferensi: WAKTU_INF_CSV:898,492,true,160[0m
+[0;32mI (10204) iot5_edge_5a::inferensi: WAKTU_INF_CSV:899,492,true,160[0m
+[0;32mI (10224) iot5_edge_5a::inferensi: WAKTU_INF_CSV:900,492,true,160[0m
+[0;32mI (10224) iot5_edge_5a::inferensi: WAKTU_INF_CSV:901,493,true,160[0m
+[0;32mI (10224) iot5_edge_5a::inferensi: WAKTU_INF_CSV:902,493,true,160[0m
+[0;32mI (10234) iot5_edge_5a::inferensi: WAKTU_INF_CSV:903,492,true,160[0m
+[0;32mI (10244) iot5_edge_5a::inferensi: WAKTU_INF_CSV:904,492,true,160[0m
+[0;32mI (10244) iot5_edge_5a::inferensi: WAKTU_INF_CSV:905,500,true,160[0m
+[0;32mI (10254) iot5_edge_5a::inferensi: WAKTU_INF_CSV:906,493,true,160[0m
+[0;32mI (10264) iot5_edge_5a::inferensi: WAKTU_INF_CSV:907,493,true,160[0m
+[0;32mI (10264) iot5_edge_5a::inferensi: WAKTU_INF_CSV:908,492,true,160[0m
+[0;32mI (10274) iot5_edge_5a::inferensi: WAKTU_INF_CSV:909,492,true,160[0m
+[0;32mI (10284) iot5_edge_5a::inferensi: WAKTU_INF_CSV:910,492,true,160[0m
+[0;32mI (10284) iot5_edge_5a::inferensi: WAKTU_INF_CSV:911,492,true,160[0m
+[0;32mI (10294) iot5_edge_5a::inferensi: WAKTU_INF_CSV:912,492,true,160[0m
+[0;32mI (10304) iot5_edge_5a::inferensi: WAKTU_INF_CSV:913,492,true,160[0m
+[0;32mI (10304) iot5_edge_5a::inferensi: WAKTU_INF_CSV:914,493,true,160[0m
+[0;32mI (10314) iot5_edge_5a::inferensi: WAKTU_INF_CSV:915,493,true,160[0m
+[0;32mI (10324) iot5_edge_5a::inferensi: WAKTU_INF_CSV:916,493,true,160[0m
+[0;32mI (10324) iot5_edge_5a::inferensi: WAKTU_INF_CSV:917,493,true,160[0m
+[0;32mI (10334) iot5_edge_5a::inferensi: WAKTU_INF_CSV:918,492,true,160[0m
+[0;32mI (10344) iot5_edge_5a::inferensi: WAKTU_INF_CSV:919,492,true,160[0m
+[0;32mI (10344) iot5_edge_5a::inferensi: WAKTU_INF_CSV:920,492,true,160[0m
+[0;32mI (10354) iot5_edge_5a::inferensi: WAKTU_INF_CSV:921,492,true,160[0m
+[0;32mI (10364) iot5_edge_5a::inferensi: WAKTU_INF_CSV:922,492,true,160[0m
+[0;32mI (10364) iot5_edge_5a::inferensi: WAKTU_INF_CSV:923,492,true,160[0m
+[0;32mI (10374) iot5_edge_5a::inferensi: WAKTU_INF_CSV:924,493,true,160[0m
+[0;32mI (10394) iot5_edge_5a::inferensi: WAKTU_INF_CSV:925,501,true,160[0m
+[0;32mI (10394) iot5_edge_5a::inferensi: WAKTU_INF_CSV:926,492,true,160[0m
+[0;32mI (10394) iot5_edge_5a::inferensi: WAKTU_INF_CSV:927,492,true,160[0m
+[0;32mI (10404) iot5_edge_5a::inferensi: WAKTU_INF_CSV:928,492,true,160[0m
+[0;32mI (10404) iot5_edge_5a::inferensi: WAKTU_INF_CSV:929,493,true,160[0m
+[0;32mI (10414) iot5_edge_5a::inferensi: WAKTU_INF_CSV:930,493,true,160[0m
+[0;32mI (10424) iot5_edge_5a::inferensi: WAKTU_INF_CSV:931,492,true,160[0m
+[0;32mI (10434) iot5_edge_5a::inferensi: WAKTU_INF_CSV:932,492,true,160[0m
+[0;32mI (10434) iot5_edge_5a::inferensi: WAKTU_INF_CSV:933,492,true,160[0m
+[0;32mI (10444) iot5_edge_5a::inferensi: WAKTU_INF_CSV:934,492,true,160[0m
+[0;32mI (10454) iot5_edge_5a::inferensi: WAKTU_INF_CSV:935,493,true,160[0m
+[0;32mI (10454) iot5_edge_5a::inferensi: WAKTU_INF_CSV:936,492,true,160[0m
+[0;32mI (10464) iot5_edge_5a::inferensi: WAKTU_INF_CSV:937,492,true,160[0m
+[0;32mI (10474) iot5_edge_5a::inferensi: WAKTU_INF_CSV:938,492,true,160[0m
+[0;32mI (10474) iot5_edge_5a::inferensi: WAKTU_INF_CSV:939,492,true,160[0m
+[0;32mI (10484) iot5_edge_5a::inferensi: WAKTU_INF_CSV:940,493,true,160[0m
+[0;32mI (10494) iot5_edge_5a::inferensi: WAKTU_INF_CSV:941,493,true,160[0m
+[0;32mI (10494) iot5_edge_5a::inferensi: WAKTU_INF_CSV:942,492,true,160[0m
+[0;32mI (10504) iot5_edge_5a::inferensi: WAKTU_INF_CSV:943,492,true,160[0m
+[0;32mI (10514) iot5_edge_5a::inferensi: WAKTU_INF_CSV:944,492,true,160[0m
+[0;32mI (10514) iot5_edge_5a::inferensi: WAKTU_INF_CSV:945,492,true,160[0m
+[0;32mI (10524) iot5_edge_5a::inferensi: WAKTU_INF_CSV:946,492,true,160[0m
+[0;32mI (10534) iot5_edge_5a::inferensi: WAKTU_INF_CSV:947,492,true,160[0m
+[0;32mI (10534) iot5_edge_5a::inferensi: WAKTU_INF_CSV:948,492,true,160[0m
+[0;32mI (10544) iot5_edge_5a::inferensi: WAKTU_INF_CSV:949,492,true,160[0m
+[0;32mI (10564) iot5_edge_5a::inferensi: WAKTU_INF_CSV:950,492,true,160[0m
+[0;32mI (10564) iot5_edge_5a::inferensi: WAKTU_INF_CSV:951,492,true,160[0m
+[0;32mI (10564) iot5_edge_5a::inferensi: WAKTU_INF_CSV:952,492,true,160[0m
+[0;32mI (10574) iot5_edge_5a::inferensi: WAKTU_INF_CSV:953,493,true,160[0m
+[0;32mI (10574) iot5_edge_5a::inferensi: WAKTU_INF_CSV:954,493,true,160[0m
+[0;32mI (10584) iot5_edge_5a::inferensi: WAKTU_INF_CSV:955,492,true,160[0m
+[0;32mI (10594) iot5_edge_5a::inferensi: WAKTU_INF_CSV:956,493,true,160[0m
+[0;32mI (10594) iot5_edge_5a::inferensi: WAKTU_INF_CSV:957,493,true,160[0m
+[0;32mI (10604) iot5_edge_5a::inferensi: WAKTU_INF_CSV:958,492,true,160[0m
+[0;32mI (10614) iot5_edge_5a::inferensi: WAKTU_INF_CSV:959,492,true,160[0m
+[0;32mI (10614) iot5_edge_5a::inferensi: WAKTU_INF_CSV:960,492,true,160[0m
+[0;32mI (10624) iot5_edge_5a::inferensi: WAKTU_INF_CSV:961,492,true,160[0m
+[0;32mI (10634) iot5_edge_5a::inferensi: WAKTU_INF_CSV:962,492,true,160[0m
+[0;32mI (10634) iot5_edge_5a::inferensi: WAKTU_INF_CSV:963,493,true,160[0m
+[0;32mI (10644) iot5_edge_5a::inferensi: WAKTU_INF_CSV:964,493,true,160[0m
+[0;32mI (10654) iot5_edge_5a::inferensi: WAKTU_INF_CSV:965,492,true,160[0m
+[0;32mI (10664) iot5_edge_5a::inferensi: WAKTU_INF_CSV:966,500,true,160[0m
+[0;32mI (10664) iot5_edge_5a::inferensi: WAKTU_INF_CSV:967,492,true,160[0m
+[0;32mI (10674) iot5_edge_5a::inferensi: WAKTU_INF_CSV:968,493,true,160[0m
+[0;32mI (10684) iot5_edge_5a::inferensi: WAKTU_INF_CSV:969,493,true,160[0m
+[0;32mI (10684) iot5_edge_5a::inferensi: WAKTU_INF_CSV:970,492,true,160[0m
+[0;32mI (10694) iot5_edge_5a::inferensi: WAKTU_INF_CSV:971,492,true,160[0m
+[0;32mI (10704) iot5_edge_5a::inferensi: WAKTU_INF_CSV:972,492,true,160[0m
+[0;32mI (10704) iot5_edge_5a::inferensi: WAKTU_INF_CSV:973,492,true,160[0m
+[0;32mI (10714) iot5_edge_5a::inferensi: WAKTU_INF_CSV:974,492,true,160[0m
+[0;32mI (10734) iot5_edge_5a::inferensi: WAKTU_INF_CSV:975,492,true,160[0m
+[0;32mI (10734) iot5_edge_5a::inferensi: WAKTU_INF_CSV:976,493,true,160[0m
+[0;32mI (10734) iot5_edge_5a::inferensi: WAKTU_INF_CSV:977,492,true,160[0m
+[0;32mI (10744) iot5_edge_5a::inferensi: WAKTU_INF_CSV:978,492,true,160[0m
+[0;32mI (10744) iot5_edge_5a::inferensi: WAKTU_INF_CSV:979,493,true,160[0m
+[0;32mI (10754) iot5_edge_5a::inferensi: WAKTU_INF_CSV:980,493,true,160[0m
+[0;32mI (10764) iot5_edge_5a::inferensi: WAKTU_INF_CSV:981,492,true,160[0m
+[0;32mI (10764) iot5_edge_5a::inferensi: WAKTU_INF_CSV:982,492,true,160[0m
+[0;32mI (10774) iot5_edge_5a::inferensi: WAKTU_INF_CSV:983,492,true,160[0m
+[0;32mI (10784) iot5_edge_5a::inferensi: WAKTU_INF_CSV:984,492,true,160[0m
+[0;32mI (10784) iot5_edge_5a::inferensi: WAKTU_INF_CSV:985,492,true,160[0m
+[0;32mI (10794) iot5_edge_5a::inferensi: WAKTU_INF_CSV:986,501,true,160[0m
+[0;32mI (10804) iot5_edge_5a::inferensi: WAKTU_INF_CSV:987,492,true,160[0m
+[0;32mI (10804) iot5_edge_5a::inferensi: WAKTU_INF_CSV:988,492,true,160[0m
+[0;32mI (10814) iot5_edge_5a::inferensi: WAKTU_INF_CSV:989,492,true,160[0m
+[0;32mI (10824) iot5_edge_5a::inferensi: WAKTU_INF_CSV:990,492,true,160[0m
+[0;32mI (10824) iot5_edge_5a::inferensi: WAKTU_INF_CSV:991,492,true,160[0m
+[0;32mI (10834) iot5_edge_5a::inferensi: WAKTU_INF_CSV:992,493,true,160[0m
+[0;32mI (10844) iot5_edge_5a::inferensi: WAKTU_INF_CSV:993,493,true,160[0m
+[0;32mI (10844) iot5_edge_5a::inferensi: WAKTU_INF_CSV:994,492,true,160[0m
+[0;32mI (10854) iot5_edge_5a::inferensi: WAKTU_INF_CSV:995,492,true,160[0m
+[0;32mI (10864) iot5_edge_5a::inferensi: WAKTU_INF_CSV:996,493,true,160[0m
+[0;32mI (10874) iot5_edge_5a::inferensi: WAKTU_INF_CSV:997,492,true,160[0m
+[0;32mI (10874) iot5_edge_5a::inferensi: WAKTU_INF_CSV:998,492,true,160[0m
+[0;32mI (10884) iot5_edge_5a::inferensi: WAKTU_INF_CSV:999,492,true,160[0m
+[0;32mI (10904) iot5_edge_5a: Benchmark inferensi lokal (1000x, cache_panas=true, cpu=160 MHz): median=492 us, p95=493 us, maks=501 us[0m
+[0;32mI (10904) iot5_edge_5a: BENCH_M4_SELESAI[0m
+[0;32mI (10904) iot5_edge_5a: [replay #0] sumber=Some("D3:vektor_acuan:id000:kamp0"), co=23.345 ppm, ch4=0.000 ppm, c2h4=6.819 ppm, latensi=594 us[0m
+[0;32mI (15924) iot5_edge_5a: [replay #1] sumber=Some("D3:vektor_acuan:id001:kamp0"), co=26.695 ppm, ch4=0.000 ppm, c2h4=6.527 ppm, latensi=552 us[0m
+[0;32mI (20924) iot5_edge_5a: [replay #2] sumber=Some("D3:vektor_acuan:id002:kamp0"), co=294.522 ppm, ch4=0.000 ppm, c2h4=6.231 ppm, latensi=557 us[0m
+[0;32mI (25924) iot5_edge_5a: [replay #3] sumber=Some("D3:vektor_acuan:id003:kamp0"), co=273.343 ppm, ch4=0.000 ppm, c2h4=5.134 ppm, latensi=530 us[0m
+[0;32mI (30924) iot5_edge_5a: [replay #4] sumber=Some("D3:vektor_acuan:id004:kamp0"), co=251.051 ppm, ch4=0.000 ppm, c2h4=6.082 ppm, latensi=538 us[0m
+[0;32mI (35924) iot5_edge_5a: [replay #5] sumber=Some("D3:vektor_acuan:id005:kamp0"), co=53.045 ppm, ch4=0.000 ppm, c2h4=8.305 ppm, latensi=546 us[0m
+[0;32mI (40924) iot5_edge_5a: [replay #6] sumber=Some("D3:vektor_acuan:id006:kamp0"), co=16.647 ppm, ch4=0.000 ppm, c2h4=6.261 ppm, latensi=543 us[0m
+[0;32mI (45924) iot5_edge_5a: [replay #7] sumber=Some("D3:vektor_acuan:id007:kamp0"), co=7.574 ppm, ch4=0.000 ppm, c2h4=6.682 ppm, latensi=546 us[0m
+[0;32mI (50924) iot5_edge_5a: [replay #8] sumber=Some("D3:vektor_acuan:id008:kamp0"), co=5.291 ppm, ch4=0.000 ppm, c2h4=6.354 ppm, latensi=557 us[0m
+[0;32mI (55924) iot5_edge_5a: [replay #9] sumber=Some("D3:vektor_acuan:id009:kamp0"), co=242.892 ppm, ch4=0.000 ppm, c2h4=5.430 ppm, latensi=530 us[0m
+[0;32mI (60924) iot5_edge_5a: [replay #10] sumber=Some("D3:vektor_acuan:id010:kamp0"), co=40.930 ppm, ch4=0.000 ppm, c2h4=8.149 ppm, latensi=539 us[0m
+[0;32mI (65924) iot5_edge_5a: [replay #11] sumber=Some("D3:vektor_acuan:id011:kamp0"), co=42.308 ppm, ch4=0.000 ppm, c2h4=6.457 ppm, latensi=530 us[0m
+[0;32mI (70924) iot5_edge_5a: [replay #12] sumber=Some("D3:vektor_acuan:id012:kamp0"), co=37.028 ppm, ch4=0.000 ppm, c2h4=6.735 ppm, latensi=555 us[0m
+[0;32mI (75924) iot5_edge_5a: [replay #13] sumber=Some("D3:vektor_acuan:id013:kamp0"), co=326.345 ppm, ch4=0.000 ppm, c2h4=7.266 ppm, latensi=535 us[0m
+[0;32mI (80924) iot5_edge_5a: [replay #14] sumber=Some("D3:vektor_acuan:id014:kamp0"), co=72.230 ppm, ch4=0.000 ppm, c2h4=10.658 ppm, latensi=539 us[0m
+[0;32mI (85924) iot5_edge_5a: [replay #15] sumber=Some("D3:vektor_acuan:id015:kamp0"), co=25.194 ppm, ch4=0.000 ppm, c2h4=10.009 ppm, latensi=530 us[0m
+[0;32mI (90924) iot5_edge_5a: [replay #16] sumber=Some("D3:vektor_acuan:id016:kamp0"), co=0.000 ppm, ch4=0.000 ppm, c2h4=10.213 ppm, latensi=539 us[0m
+[0;32mI (95924) iot5_edge_5a: [replay #17] sumber=Some("D3:vektor_acuan:id017:kamp0"), co=198.085 ppm, ch4=0.000 ppm, c2h4=9.006 ppm, latensi=545 us[0m
+[0;32mI (100924) iot5_edge_5a: [replay #18] sumber=Some("D3:vektor_acuan:id018:kamp0"), co=244.017 ppm, ch4=0.000 ppm, c2h4=9.320 ppm, latensi=543 us[0m
+[0;32mI (105924) iot5_edge_5a: [replay #19] sumber=Some("D3:vektor_acuan:id019:kamp0"), co=201.075 ppm, ch4=0.000 ppm, c2h4=8.979 ppm, latensi=530 us[0m
+[0;32mI (110924) iot5_edge_5a: [replay #20] sumber=Some("D3:vektor_acuan:id020:kamp0"), co=79.073 ppm, ch4=0.000 ppm, c2h4=10.015 ppm, latensi=553 us[0m
+[0;32mI (115924) iot5_edge_5a: [replay #21] sumber=Some("D3:vektor_acuan:id021:kamp0"), co=10.781 ppm, ch4=0.000 ppm, c2h4=11.359 ppm, latensi=535 us[0m
+[0;32mI (120924) iot5_edge_5a: [replay #22] sumber=Some("D3:vektor_acuan:id022:kamp0"), co=241.031 ppm, ch4=0.000 ppm, c2h4=9.864 ppm, latensi=539 us[0m
+[0;32mI (125924) iot5_edge_5a: [replay #23] sumber=Some("D3:vektor_acuan:id023:kamp0"), co=244.651 ppm, ch4=0.000 ppm, c2h4=9.485 ppm, latensi=548 us[0m
+[0;32mI (130924) iot5_edge_5a: [replay #24] sumber=Some("D3:vektor_acuan:id024:kamp0"), co=28.285 ppm, ch4=0.000 ppm, c2h4=11.365 ppm, latensi=543 us[0m
+[0;32mI (135924) iot5_edge_5a: [replay #25] sumber=Some("D3:vektor_acuan:id025:kamp0"), co=261.159 ppm, ch4=0.000 ppm, c2h4=9.797 ppm, latensi=530 us[0m
+[0;32mI (140924) iot5_edge_5a: [replay #26] sumber=Some("D3:vektor_acuan:id026:kamp0"), co=267.523 ppm, ch4=0.000 ppm, c2h4=10.004 ppm, latensi=553 us[0m
+[0;32mI (145924) iot5_edge_5a: [replay #27] sumber=Some("D3:vektor_acuan:id027:kamp0"), co=266.933 ppm, ch4=0.000 ppm, c2h4=9.881 ppm, latensi=535 us[0m
+[0;32mI (150924) iot5_edge_5a: [replay #28] sumber=Some("D3:vektor_acuan:id028:kamp0"), co=251.343 ppm, ch4=0.000 ppm, c2h4=3.947 ppm, latensi=539 us[0m
+[0;32mI (155924) iot5_edge_5a: [replay #29] sumber=Some("D3:vektor_acuan:id029:kamp0"), co=261.123 ppm, ch4=0.000 ppm, c2h4=2.828 ppm, latensi=530 us[0m
+[0;32mI (160924) iot5_edge_5a: [replay #30] sumber=Some("D3:vektor_acuan:id030:kamp0"), co=0.223 ppm, ch4=0.000 ppm, c2h4=0.754 ppm, latensi=539 us[0m
+[0;32mI (165924) iot5_edge_5a: [replay #31] sumber=Some("D3:vektor_acuan:id031:kamp0"), co=8.009 ppm, ch4=0.000 ppm, c2h4=1.079 ppm, latensi=548 us[0m
+[0;32mI (170924) iot5_edge_5a: [replay #32] sumber=Some("D3:vektor_acuan:id032:kamp0"), co=17.520 ppm, ch4=0.000 ppm, c2h4=1.855 ppm, latensi=543 us[0m
+[0;32mI (175924) iot5_edge_5a: [replay #33] sumber=Some("D3:vektor_acuan:id033:kamp0"), co=227.495 ppm, ch4=0.000 ppm, c2h4=14.524 ppm, latensi=530 us[0m
+[0;32mI (180924) iot5_edge_5a: [replay #34] sumber=Some("D3:vektor_acuan:id034:kamp0"), co=231.193 ppm, ch4=0.000 ppm, c2h4=11.505 ppm, latensi=539 us[0m
+[0;32mI (185924) iot5_edge_5a: [replay #35] sumber=Some("D3:vektor_acuan:id035:kamp0"), co=33.393 ppm, ch4=0.000 ppm, c2h4=14.957 ppm, latensi=530 us[0m
+[0;32mI (190924) iot5_edge_5a: [replay #36] sumber=Some("D3:vektor_acuan:id036:kamp0"), co=0.000 ppm, ch4=0.000 ppm, c2h4=10.238 ppm, latensi=539 us[0m
+[0;32mI (195924) iot5_edge_5a: [replay #37] sumber=Some("D3:vektor_acuan:id037:kamp0"), co=0.000 ppm, ch4=0.000 ppm, c2h4=8.622 ppm, latensi=530 us[0m
+[0;32mI (200924) iot5_edge_5a: [replay #38] sumber=Some("D3:vektor_acuan:id038:kamp0"), co=0.654 ppm, ch4=0.000 ppm, c2h4=0.000 ppm, latensi=539 us[0m
+[0;32mI (205924) iot5_edge_5a: [replay #39] sumber=Some("D3:vektor_acuan:id039:kamp0"), co=0.654 ppm, ch4=0.000 ppm, c2h4=2.049 ppm, latensi=530 us[0m
+[0;32mI (210924) iot5_edge_5a: [replay #40] sumber=Some("D3:vektor_acuan:id040:kamp0"), co=0.000 ppm, ch4=0.000 ppm, c2h4=10.192 ppm, latensi=539 us[0m
+[0;32mI (215924) iot5_edge_5a: [replay #41] sumber=Some("D3:vektor_acuan:id041:kamp0"), co=0.000 ppm, ch4=0.000 ppm, c2h4=1.525 ppm, latensi=532 us[0m
+[0;32mI (220924) iot5_edge_5a: [replay #42] sumber=Some("D3:vektor_acuan:id042:kamp0"), co=0.654 ppm, ch4=0.000 ppm, c2h4=1.258 ppm, latensi=539 us[0m
+[0;32mI (225924) iot5_edge_5a: [replay #43] sumber=Some("D3:vektor_acuan:id043:kamp0"), co=0.000 ppm, ch4=0.000 ppm, c2h4=9.329 ppm, latensi=530 us[0m
+[0;32mI (230924) iot5_edge_5a: [replay #44] sumber=Some("D3:vektor_acuan:id044:kamp0"), co=0.000 ppm, ch4=0.000 ppm, c2h4=6.331 ppm, latensi=539 us[0m
+[0;32mI (235924) iot5_edge_5a: [replay #45] sumber=Some("D3:vektor_acuan:id045:kamp0"), co=0.000 ppm, ch4=0.000 ppm, c2h4=9.051 ppm, latensi=530 us[0m
+[0;32mI (240924) iot5_edge_5a: [replay #46] sumber=Some("D3:vektor_acuan:id046:kamp0"), co=4.589 ppm, ch4=0.000 ppm, c2h4=4.687 ppm, latensi=539 us[0m
+[0;32mI (245924) iot5_edge_5a: [replay #47] sumber=Some("D3:vektor_acuan:id047:kamp0"), co=0.000 ppm, ch4=0.000 ppm, c2h4=10.210 ppm, latensi=545 us[0m
+[0;32mI (250924) iot5_edge_5a: [replay #48] sumber=Some("D3:vektor_acuan:id048:kamp0"), co=262.905 ppm, ch4=0.000 ppm, c2h4=8.388 ppm, latensi=544 us[0m
+[0;32mI (255924) iot5_edge_5a: [replay #49] sumber=Some("D3:vektor_acuan:id049:kamp0"), co=234.304 ppm, ch4=0.000 ppm, c2h4=0.234 ppm, latensi=532 us[0m
+[0;32mI (260924) iot5_edge_5a: [replay #50] sumber=Some("D3:vektor_acuan:id050:kamp0"), co=240.742 ppm, ch4=0.000 ppm, c2h4=0.000 ppm, latensi=542 us[0m
+[0;32mI (265924) iot5_edge_5a: [replay #51] sumber=Some("D3:vektor_acuan:id051:kamp0"), co=265.263 ppm, ch4=0.000 ppm, c2h4=9.864 ppm, latensi=529 us[0m
+[0;32mI (270924) iot5_edge_5a: [replay #52] sumber=Some("D3:vektor_acuan:id052:kamp0"), co=179.518 ppm, ch4=0.000 ppm, c2h4=1.983 ppm, latensi=542 us[0m
+[0;32mI (275924) iot5_edge_5a: [replay #53] sumber=Some("D3:vektor_acuan:id053:kamp0"), co=244.940 ppm, ch4=0.000 ppm, c2h4=0.000 ppm, latensi=545 us[0m
+[0;32mI (280924) iot5_edge_5a: [replay #54] sumber=Some("D3:vektor_acuan:id054:kamp0"), co=0.000 ppm, ch4=0.000 ppm, c2h4=3.995 ppm, latensi=543 us[0m
+[0;32mI (285924) iot5_edge_5a: [replay #55] sumber=Some("D3:vektor_acuan:id055:kamp0"), co=71.368 ppm, ch4=0.000 ppm, c2h4=11.936 ppm, latensi=530 us[0m
+[0;32mI (290924) iot5_edge_5a: [replay #56] sumber=Some("D3:vektor_acuan:id056:kamp0"), co=11.459 ppm, ch4=0.000 ppm, c2h4=2.516 ppm, latensi=553 us[0m
+[0;32mI (295924) iot5_edge_5a: [replay #57] sumber=Some("D3:vektor_acuan:id057:kamp0"), co=393.864 ppm, ch4=0.000 ppm, c2h4=1.027 ppm, latensi=535 us[0m
+[0;32mI (300924) iot5_edge_5a: [replay #58] sumber=Some("D3:vektor_acuan:id058:kamp0"), co=0.654 ppm, ch4=0.000 ppm, c2h4=0.921 ppm, latensi=555 us[0m
+[0;32mI (305924) iot5_edge_5a: [replay #59] sumber=Some("D3:vektor_acuan:id059:kamp0"), co=0.654 ppm, ch4=0.000 ppm, c2h4=0.000 ppm, latensi=536 us[0m
+[0;32mI (310924) iot5_edge_5a: [replay #60] sumber=Some("D3:vektor_acuan:id060:kamp1"), co=0.000 ppm, ch4=0.000 ppm, c2h4=0.000 ppm, latensi=928 us[0m
+[0;32mI (315924) iot5_edge_5a: [replay #61] sumber=Some("D3:vektor_acuan:id061:kamp1"), co=0.000 ppm, ch4=4.783 ppm, c2h4=1.570 ppm, latensi=491 us[0m
+[0;32mI (320924) iot5_edge_5a: [replay #62] sumber=Some("D3:vektor_acuan:id062:kamp1"), co=0.000 ppm, ch4=0.000 ppm, c2h4=3.321 ppm, latensi=509 us[0m
+[0;32mI (325924) iot5_edge_5a: [replay #63] sumber=Some("D3:vektor_acuan:id063:kamp1"), co=0.000 ppm, ch4=7.390 ppm, c2h4=17.393 ppm, latensi=503 us[0m
+[0;32mI (330924) iot5_edge_5a: [replay #64] sumber=Some("D3:vektor_acuan:id064:kamp1"), co=0.000 ppm, ch4=14.675 ppm, c2h4=9.831 ppm, latensi=499 us[0m
+[0;32mI (335924) iot5_edge_5a: [replay #65] sumber=Some("D3:vektor_acuan:id065:kamp1"), co=0.000 ppm, ch4=5.888 ppm, c2h4=11.903 ppm, latensi=508 us[0m
+[0;32mI (340924) iot5_edge_5a: [replay #66] sumber=Some("D3:vektor_acuan:id066:kamp1"), co=0.000 ppm, ch4=0.000 ppm, c2h4=1.244 ppm, latensi=499 us[0m
+[0;32mI (345924) iot5_edge_5a: [replay #67] sumber=Some("D3:vektor_acuan:id067:kamp1"), co=0.000 ppm, ch4=2.008 ppm, c2h4=1.734 ppm, latensi=507 us[0m
+[0;32mI (350924) iot5_edge_5a: [replay #68] sumber=Some("D3:vektor_acuan:id068:kamp1"), co=0.000 ppm, ch4=4.916 ppm, c2h4=2.664 ppm, latensi=498 us[0m
+[0;32mI (355924) iot5_edge_5a: [replay #69] sumber=Some("D3:vektor_acuan:id069:kamp1"), co=0.000 ppm, ch4=0.000 ppm, c2h4=2.245 ppm, latensi=504 us[0m
+[0;32mI (360924) iot5_edge_5a: [replay #70] sumber=Some("D3:vektor_acuan:id070:kamp1"), co=0.000 ppm, ch4=10.319 ppm, c2h4=16.118 ppm, latensi=500 us[0m
+[0;32mI (365924) iot5_edge_5a: [replay #71] sumber=Some("D3:vektor_acuan:id071:kamp1"), co=0.000 ppm, ch4=4.061 ppm, c2h4=11.989 ppm, latensi=505 us[0m
+[0;32mI (370924) iot5_edge_5a: [replay #72] sumber=Some("D3:vektor_acuan:id072:kamp1"), co=0.000 ppm, ch4=0.000 ppm, c2h4=0.447 ppm, latensi=498 us[0m
+[0;32mI (375924) iot5_edge_5a: [replay #73] sumber=Some("D3:vektor_acuan:id073:kamp1"), co=0.000 ppm, ch4=0.000 ppm, c2h4=4.358 ppm, latensi=503 us[0m
+[0;32mI (380924) iot5_edge_5a: [replay #74] sumber=Some("D3:vektor_acuan:id074:kamp1"), co=0.000 ppm, ch4=0.000 ppm, c2h4=2.719 ppm, latensi=498 us[0m
+[0;32mI (385924) iot5_edge_5a: [replay #75] sumber=Some("D3:vektor_acuan:id075:kamp1"), co=0.000 ppm, ch4=182.978 ppm, c2h4=0.782 ppm, latensi=508 us[0m
+[0;32mI (390924) iot5_edge_5a: [replay #76] sumber=Some("D3:vektor_acuan:id076:kamp1"), co=0.000 ppm, ch4=107.969 ppm, c2h4=7.571 ppm, latensi=498 us[0m
+[0;32mI (395924) iot5_edge_5a: [replay #77] sumber=Some("D3:vektor_acuan:id077:kamp1"), co=0.000 ppm, ch4=2.456 ppm, c2h4=8.261 ppm, latensi=509 us[0m
+[0;32mI (400924) iot5_edge_5a: [replay #78] sumber=Some("D3:vektor_acuan:id078:kamp1"), co=0.000 ppm, ch4=4.104 ppm, c2h4=8.670 ppm, latensi=501 us[0m
+[0;32mI (405924) iot5_edge_5a: [replay #79] sumber=Some("D3:vektor_acuan:id079:kamp1"), co=0.000 ppm, ch4=1.999 ppm, c2h4=8.822 ppm, latensi=503 us[0m
+[0;32mI (410924) iot5_edge_5a: [replay #80] sumber=Some("D3:vektor_acuan:id080:kamp1"), co=0.000 ppm, ch4=123.594 ppm, c2h4=8.225 ppm, latensi=503 us[0m
+[0;32mI (415924) iot5_edge_5a: [replay #81] sumber=Some("D3:vektor_acuan:id081:kamp1"), co=0.000 ppm, ch4=101.899 ppm, c2h4=8.945 ppm, latensi=508 us[0m
+[0;32mI (420924) iot5_edge_5a: [replay #82] sumber=Some("D3:vektor_acuan:id082:kamp1"), co=0.000 ppm, ch4=103.595 ppm, c2h4=7.767 ppm, latensi=498 us[0m
+[0;32mI (425924) iot5_edge_5a: [replay #83] sumber=Some("D3:vektor_acuan:id083:kamp1"), co=0.000 ppm, ch4=99.988 ppm, c2h4=8.189 ppm, latensi=507 us[0m
+[0;32mI (430924) iot5_edge_5a: [replay #84] sumber=Some("D3:vektor_acuan:id084:kamp1"), co=0.000 ppm, ch4=102.574 ppm, c2h4=8.489 ppm, latensi=498 us[0m
+[0;32mI (435924) iot5_edge_5a: [replay #85] sumber=Some("D3:vektor_acuan:id085:kamp1"), co=0.000 ppm, ch4=108.132 ppm, c2h4=8.069 ppm, latensi=502 us[0m
+[0;32mI (440924) iot5_edge_5a: [replay #86] sumber=Some("D3:vektor_acuan:id086:kamp1"), co=0.000 ppm, ch4=0.000 ppm, c2h4=9.464 ppm, latensi=498 us[0m

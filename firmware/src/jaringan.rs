@@ -119,6 +119,8 @@ pub fn buat_klien_mqtt(
         keep_alive_interval: Some(Duration::from_secs(30)),
         reconnect_timeout: Some(Duration::from_secs(5)),
         network_timeout: Duration::from_secs(10),
+        buffer_size: 8192,
+        out_buffer_size: 2048,
         username,
         password,
         crt_bundle_attach: if pakai_tls {
